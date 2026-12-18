@@ -193,6 +193,13 @@ canonicalize 到 phase 0 → 读帧、harvest、save_state("hrc-s0") → nodes=[
 
 输出验证：`hrc compile` 收到的 PNG 必须能被 `hrc_core::decode_png` 解出并记录到 meta（尺寸、digest、alpha coverage、backend）。
 
+4. **可选像素画放大器（2026-12-19 加入）**：`backend="xbrz"` / `"scalefx"` 在 **matte@1x + bleed** 之后对
+   RGBA 做放大（xBRZ 是 alpha-aware 的 C++ reference driver；ScaleFX-rs 输出 9× 再 Lanczos 到目标倍率）。
+   它们只替换 `upscale` 阶段，保留 matte/alpha 阶段；二进制缺失或运行失败会回退 native 并在 notes 记录。
+   二进制查找顺序：`HRC_XBRZ_BIN` / `HRC_SCALEFX_BIN` → `worker/bin/xbrz_driver` / `worker/bin/scalefx-rs` → PATH。
+   `hrc sam-ingest --upscaler scalefx|xbrz|native|vtracer` 选择 SAM 整帧 mask 切块后 `/compile` 的放大器；
+   默认仍为 `native` 以保持零依赖可运行。**这些不是“无 matte 整帧放大”**——仍是资产库的透明精灵路径。
+
 ## 8. 为什么不做感知哈希做运行期查表
 
 - 2D 帧里没有 depth / motion vector / 稳定时序信息，实时超分在 2D 帧上容易闪烁、有延迟、有“塑料感”。

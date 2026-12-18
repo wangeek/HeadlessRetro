@@ -19,7 +19,12 @@ Availability reported by /health is discovered with importlib.util.find_spec onl
 from __future__ import annotations
 
 import importlib.util
+import os
+import shutil
+import subprocess
+import tempfile
 import threading
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -28,6 +33,8 @@ __all__ = [
     "BackendUnavailable",
     "backend_availability",
     "vtracer_upscale",
+    "xbrz_upscale",
+    "scalefx_upscale",
     "sam_matte",
     "reset_sam_model",
 ]
@@ -52,12 +59,34 @@ def _has(module: str) -> bool:
         return False
 
 
+def _find_binary(env_var: str, name: str) -> Path | None:
+    """Find optional helper binary: env var, worker/bin/<name>, PATH."""
+    candidates: list[Path] = []
+    override = os.environ.get(env_var)
+    if override:
+        candidates.append(Path(override))
+    # Deployed worker layout: <deploy>/hrc_worker/backends.py -> <deploy>/bin/<name>
+    here = Path(__file__).resolve().parents[1] / "bin" / name
+    candidates.append(here)
+    if os.name == "nt" and not name.lower().endswith(".exe"):
+        candidates.append(here.with_name(name + ".exe"))
+    found = shutil.which(name)
+    if found:
+        candidates.append(Path(found))
+    for c in candidates:
+        if c.is_file():
+            return c
+    return None
+
+
 def backend_availability() -> dict[str, dict[str, Any]]:
     """Cheap capability report for the health endpoint (no module imports)."""
     vtracer = _has("vtracer")
     raster = _has("cairosvg") or _has("resvg_py")
     sam3 = _has("sam3")
     torch = _has("torch")
+    xbrz = _find_binary("HRC_XBRZ_BIN", "xbrz_driver")
+    scalefx = _find_binary("HRC_SCALEFX_BIN", "scalefx-rs")
     try:
         from .sam_litetext import sam_litetext_status
 
@@ -83,6 +112,22 @@ def backend_availability() -> dict[str, dict[str, Any]]:
             ),
         },
         "sam3_litetext": sam_litetext,
+        "xbrz": {
+            "available": xbrz is not None,
+            "detail": (
+                f"xBRZ reference driver found at {xbrz} (alpha-aware, CPU, 2..6x)"
+                if xbrz
+                else "missing xbrz_driver; set HRC_XBRZ_BIN or put it in worker/bin/xbrz_driver"
+            ),
+        },
+        "scalefx": {
+            "available": scalefx is not None,
+            "detail": (
+                f"ScaleFX-rs CLI found at {scalefx} (RGBA; 9x then Lanczos to target scale)"
+                if scalefx
+                else "missing scalefx-rs; set HRC_SCALEFX_BIN or put it in worker/bin/scalefx-rs"
+            ),
+        },
     }
 
 
@@ -169,6 +214,104 @@ def _config_accepts(vtracer: Any, key: str) -> bool:
         return key in sig.parameters
     except (TypeError, ValueError):
         return True
+
+
+# ---------------------------------------------------------------------------
+# xBRZ (alpha-aware reference driver) and ScaleFX-rs (9x RGBA upscaler)
+# ---------------------------------------------------------------------------
+
+
+def xbrz_upscale(rgba: np.ndarray, scale: int) -> np.ndarray:
+    """Upscale a *matted* RGBA tile with the xBRZ reference C++ driver.
+
+    The driver takes raw RGBA8 bytes; alpha is part of xBRZ's colour comparison.
+    Callers must pass a 1x-bled foreground colour map under the alpha edge (the
+    normal pipeline matte does this), otherwise transparent-black pixels would
+    darken the edge. Supports integer factors 2..6.
+    """
+    arr = np.asarray(rgba, dtype=np.uint8)
+    if arr.ndim != 3 or arr.shape[2] != 4:
+        raise BackendUnavailable("xBRZ expects HxWx4 RGBA uint8 input")
+    if not (2 <= int(scale) <= 6):
+        raise BackendUnavailable(f"xBRZ supports scale 2..6, got {scale}")
+    exe = _find_binary("HRC_XBRZ_BIN", "xbrz_driver")
+    if exe is None:
+        raise BackendUnavailable(
+            "xBRZ driver not found (set HRC_XBRZ_BIN or put xbrz_driver in worker/bin/)"
+        )
+    h, w = arr.shape[:2]
+    with tempfile.TemporaryDirectory(prefix="hrc-xbrz-") as tmp:
+        src = Path(tmp) / "in.rgba"
+        dst = Path(tmp) / "out.rgba"
+        arr.tofile(src)
+        try:
+            proc = subprocess.run(
+                [str(exe), str(src), str(dst), str(w), str(h), str(int(scale))],
+                capture_output=True,
+                text=True,
+                timeout=300,
+            )
+        except Exception as exc:  # noqa: BLE001
+            raise BackendUnavailable(f"xBRZ driver failed to run: {exc}") from exc
+        if proc.returncode != 0 or not dst.exists():
+            raise BackendUnavailable(
+                f"xBRZ driver failed (exit {proc.returncode}): {proc.stderr.strip()[:300]}"
+            )
+        out = np.fromfile(dst, dtype=np.uint8)
+    expect = w * h * scale * scale * 4
+    if out.size != expect:
+        raise BackendUnavailable(
+            f"xBRZ output size {out.size} != expected {expect}"
+        )
+    return np.ascontiguousarray(out.reshape(h * scale, w * scale, 4))
+
+
+def scalefx_upscale(rgba: np.ndarray, scale: int) -> np.ndarray:
+    """Upscale a matted RGBA tile with the standalone ScaleFX-rs CLI.
+
+    The CLI always emits 9x (``scale9x``). For other target factors we LANCZOS
+    resample the 9x RGBA output down/up to ``w*scale x h*scale``. Alpha is part
+    of RGBA and is preserved by the CLI; callers should still verify edges on
+    their game frames.
+    """
+    arr = np.asarray(rgba, dtype=np.uint8)
+    if arr.ndim != 3 or arr.shape[2] != 4:
+        raise BackendUnavailable("ScaleFX expects HxWx4 RGBA uint8 input")
+    if int(scale) < 1 or int(scale) > 16:
+        raise BackendUnavailable(f"ScaleFX target scale must be 1..16, got {scale}")
+    exe = _find_binary("HRC_SCALEFX_BIN", "scalefx-rs")
+    if exe is None:
+        raise BackendUnavailable(
+            "ScaleFX-rs not found (set HRC_SCALEFX_BIN or put scalefx-rs in worker/bin/)"
+        )
+    from PIL import Image
+
+    h, w = arr.shape[:2]
+    with tempfile.TemporaryDirectory(prefix="hrc-scalefx-") as tmp:
+        src = Path(tmp) / "in.png"
+        dst = Path(tmp) / "out9.png"
+        Image.fromarray(arr, "RGBA").save(src)
+        try:
+            proc = subprocess.run(
+                [str(exe), str(src), str(dst)],
+                capture_output=True,
+                text=True,
+                timeout=300,
+            )
+        except Exception as exc:  # noqa: BLE001
+            raise BackendUnavailable(f"ScaleFX-rs failed to run: {exc}") from exc
+        if proc.returncode != 0 or not dst.exists():
+            raise BackendUnavailable(
+                f"ScaleFX-rs failed (exit {proc.returncode}): {proc.stderr.strip()[:300]}"
+            )
+        img = Image.open(dst).convert("RGBA")
+        if img.size != (w * 9, h * 9):
+            raise BackendUnavailable(
+                f"ScaleFX-rs unexpected output size {img.size}, expected {(w * 9, h * 9)}"
+            )
+        if int(scale) != 9:
+            img = img.resize((w * int(scale), h * int(scale)), Image.Resampling.LANCZOS)
+        return np.asarray(img, dtype=np.uint8).copy()
 
 
 # ---------------------------------------------------------------------------

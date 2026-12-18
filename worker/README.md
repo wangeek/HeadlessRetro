@@ -140,3 +140,11 @@ POST /sam3/matte
 - 这只把 **matte** 跑通了。从 mask 到 `hd/<hash>.png` 的接法（按帧的 SAM mask 切块 → 写 hd → hash 入库）还没接到 `hrc compile` 里：
   计划是把整帧蒙版 + 原帧切块 → 1x bleed → 平滑放大，用 `set_hd` 存为 `auto_draft`；那是下一步。
 
+
+## 2026-12-19 追加：`xbrz` / `scalefx` 放大器
+
+- `backend="xbrz"` / `"scalefx"` 与 native/vtracer 一样只替换 **matte+bleed 之后** 的 upscale 环节（不是无 matte 整帧）。
+- 二进制查找：`HRC_XBRZ_BIN` / `HRC_SCALEFX_BIN` → `worker/bin/xbrz_driver` / `worker/bin/scalefx-rs` → PATH。
+  缺二进制或失败会回退 native 并在 `notes` 写明原因。
+- xBRZ：C++ reference driver，RGBA 输入，scale 2..6；ScaleFX-rs：CLI 总是 9×，其他目标倍率 Lanczos 缩放。
+- `/health` 的 `backends` 新增这两项。CLI 侧：`hrc sam-ingest ... --upscaler scalefx|xbrz`。

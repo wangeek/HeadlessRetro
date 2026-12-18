@@ -157,3 +157,11 @@ hrc sam-ingest --game-id sword --assets assets\sword --dir work\sword\frames_sam
 **边界**：SAM 仅用于整帧找到 mask；tile 层还是 native 的 alpha 平滑放大。没有用 SAM 的时序/video 记忆。蒙版质量
 没有 ground truth 校验，仅以 score/bbox 目视；`character` 在 SWORD 30000 帧分出 4 个候选，可信度中上。
 下一步可以对 `work/sword/enterloopB_159.png` 等更多插画采样并调 prompt/阈值。
+
+## 2026-12-19 续：matte-first 资产链接入 xBRZ / ScaleFX
+
+`hrc sam-ingest` 新增 `--upscaler native|xbrz|scalefx|vtracer`。实际跑 `--upscaler scalefx --limit 3` 后，
+`assets/SWORD` 361 个资产里 **23 个 `sam3_litetext+scalefx`、338 个 `native`**；
+`hrc overlay --assets assets\sword` → 1280×800、`tile hits 140/140 (100%)`，输出
+`preview/sword_scalefx/hd.png`（此前 xbrz 同款在 `preview/sword_xbrz/hd.png`）。
+Worker `elapsed_ms` 均值：native 4.6ms、ScaleFX 10.3ms、xBRZ 76.9ms（32×32 SAM 前抠 tile）。

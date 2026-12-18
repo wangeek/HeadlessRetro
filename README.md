@@ -303,6 +303,20 @@ HeadlessRetro/
 > （先 upscale 再加 alpha 的示例也会有背景彩边，违背 1× bleed 设计。）修正后的流水线选型见 [docs/UPSCALE_LAB.md](docs/UPSCALE_LAB.md) 文末
 > “架构校正：为什么抠图是必需资产步骤”。
 
+### 2026-12-19 续 6：matte-first 资产链接入 xBRZ / ScaleFX（完整链路实跑）
+
+- Worker 新 backend：**`xbrz`**（alpha-aware C++ driver，2–6×）与 **`scalefx`**（ScaleFX-rs 9×→Lanczos 到目标倍率）。
+  两者都在 **matte@1x → bleed@1x** 之后放大（不是无 matte 整帧路线）；缺二进制时回退 native 并在 notes 说明。
+- `hrc sam-ingest` 新增 **`--upscaler native|xbrz|scalefx|vtracer`**，把“整帧 SAM3-LiteText mask → tile alpha →
+  `/compile` 指定放大器 → `set_hd` → `hrc overlay`”接成一条链。Worker 已部署到 GPU 服务器并重启：
+  `/health` 的 `xbrz`、`scalefx` 均为 `available=true`；二进制位于 `~/hrc_tools/hrc_worker_deploy/bin/`。
+- **SWORD 实跑**（`work/sword/frames_sample` 前 3 帧，8 masks / 46 tile claims，written 26 / unchanged 20 / failed 0）：
+  `hrc sam-ingest ... --upscaler scalefx` → `assets/SWORD` 中 **23 个 `sam3_litetext+scalefx` + 338 个 `native`**；
+  `hrc overlay --assets assets\sword` → **tile hits 140/140（100%）**，1280×800 → [preview/sword_scalefx/hd.png](preview/sword_scalefx/hd.png)。
+  xBRZ 版本的同款预览也留存：[preview/sword_xbrz/hd.png](preview/sword_xbrz/hd.png)。
+- 单 tile Worker `elapsed_ms` 均值（同批 32×32 SAM 前抠块）：native 4.6ms、**ScaleFX 10.3ms**、xBRZ 76.9ms；
+  3 帧 SAM-ingest 总耗时 scalefx 3.4s（暖机） vs xbrz 9.8s（含 SAM 调用与 HTTP 往返）。
+
 ## 许可
 
 MIT（本仓库原创代码）。引用的上游项目（DOSBox Staging、DOSBox-X、SAM 3.1、VTracer…）各有自己的许可，见 [docs/RESEARCH.md](docs/RESEARCH.md)。

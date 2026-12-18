@@ -1,0 +1,21 @@
+{
+  "frames_rendered": 2,
+  "sprites_in_table": 361,
+  "tiles_total": 140,
+  "tile_hits": 140,
+  "tile_misses": 0,
+  "tile_hit_rate": 1.0,
+  "render_ms_mean": 8.04595,
+  "render_ms_p95": 10.730599999999999,
+  "render_ms_max": 10.730599999999999,
+  "render_ms_last": 10.730599999999999,
+  "refresh_events": [],
+  "asset_total": 361,
+  "asset_with_hd": 361,
+  "asset_manual_verified": 0,
+  "raw_frame": "preview\\sword_scalefx\\raw.png",
+  "hd_frame": "preview\\sword_scalefx\\hd.png",
+  "nearest_frame": "preview\\sword_scalefx\\nearest.png",
+  "tile_size": 32,
+  "scale": 4
+}

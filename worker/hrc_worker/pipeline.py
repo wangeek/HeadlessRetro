@@ -35,7 +35,7 @@ __all__ = [
     "decode_png",
 ]
 
-SUPPORTED_BACKENDS = ("native", "vtracer", "sam")
+SUPPORTED_BACKENDS = ("native", "vtracer", "sam", "xbrz", "scalefx")
 SUPPORTED_STYLES = ("flat", "soft")
 
 
@@ -155,6 +155,31 @@ def compile_array(raw_rgba: np.ndarray, options: CompileOptions | None = None) -
             used = "vtracer+hrc-alpha"
         except backends.BackendUnavailable as exc:
             notes.append(f"vtracer unavailable; fell back to native vectoriser ({exc})")
+    elif options.backend in ("xbrz", "scalefx"):
+        # RGB under the alpha edge is already colour-bled at 1x (matte.rgb).
+        # Do NOT use MatteResult.to_rgba() here: it zeroes transparent RGB, which
+        # would make xBRZ/ScaleFX code the edge against black. Pass the bled map.
+        try:
+            alpha_u8 = np.clip(np.rint(matte.alpha * 255.0), 0, 255).astype(np.uint8)
+            src_rgba = np.dstack([matte.rgb, alpha_u8])
+            if options.backend == "xbrz":
+                up = backends.xbrz_upscale(src_rgba, options.scale)
+            else:
+                up = backends.scalefx_upscale(src_rgba, options.scale)
+            if up.shape[:2] != (h * options.scale, w * options.scale):
+                raise backends.BackendUnavailable(
+                    f"{options.backend} output {up.shape[1]}x{up.shape[0]} != "
+                    f"{w * options.scale}x{h * options.scale}"
+                )
+            rgba = up.copy()
+            rgba[rgba[:, :, 3] == 0] = 0
+            used = options.backend
+            notes.append(
+                f"{options.backend} upscale on the 1x matte+bled colour map "
+                f"(scale={options.scale}; alpha from {options.backend})"
+            )
+        except backends.BackendUnavailable as exc:
+            notes.append(f"{options.backend} unavailable; fell back to native upscaler ({exc})")
     if rgba is None:
         native = upscale_native(
             matte.rgb, matte.alpha, options.scale, style=options.style, sharpness=options.sharpness

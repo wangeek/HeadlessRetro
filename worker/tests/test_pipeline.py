@@ -229,6 +229,10 @@ class ServerTests(unittest.TestCase):
         self.assertTrue(data["backends"]["native"]["available"])
         self.assertIn("sam3_litetext", data["backends"])
         self.assertIn("available", data["backends"]["sam3_litetext"])
+        self.assertIn("xbrz", data["backends"])
+        self.assertIn("scalefx", data["backends"])
+        self.assertIn("available", data["backends"]["xbrz"])
+        self.assertIn("available", data["backends"]["scalefx"])
 
     def test_sam3_matte_unavailable_is_a_clean_json_error(self):
         # On a plain numpy+Pillow machine (or without the model) the endpoint must

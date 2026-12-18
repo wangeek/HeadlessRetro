@@ -5,7 +5,7 @@
   "scale": 4,
   "hash_scheme": "hrc-block-v1/blake3-128",
   "created_at": "2026-12-18T17:33:23Z",
-  "updated_at": "2026-12-18T17:44:55Z",
+  "updated_at": "2026-12-18T19:36:46Z",
   "assets": {
     "00392d2b9d928bda9db581472915ed32": {
       "hash": "00392d2b9d928bda9db581472915ed32",
@@ -27,21 +27,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "33a9c12664ab4d679b66c446c018516ee2f28af5d270b041e95849c25dc140aa",
-      "hd_digest": "2afdf6f1604d2caebcb6532ed81bd9e2bae8a339a1676cede45241219fb1b1a8",
+      "hd_digest": "5bf19d431c7c2d745437333f50fc4ba64e6f2787f08998bad8077254cd2fdd36",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 3,
-        "alpha_coverage": 0.69928,
+        "elapsed_ms": 15,
+        "alpha_coverage": 0.697876,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "003dd9ef63f984d2ee3608f29a47abb6": {
       "hash": "003dd9ef63f984d2ee3608f29a47abb6",
@@ -1755,21 +1756,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "2e249bacaa942e68bdb1364ec9ddf6a9079843a03a36505193e52d4ea33a68b9",
-      "hd_digest": "4142d7ad13b2a97cce9e79093269469b22db495f2ef4d3666f80f14159afa71a",
+      "hd_digest": "d7e2547e01766d5e7232170ab69a421ce2b56e9a63cd5e65bb2fd31b55b8e9ee",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 4,
-        "alpha_coverage": 0.052673,
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.05188,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "2d0b194b7cab76343699190112f62e21": {
       "hash": "2d0b194b7cab76343699190112f62e21",
@@ -4887,21 +4889,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "406ce4f06931f875a976311ac5edd60b6f3b47ecb0b463e62df8cdb95fa77668",
-      "hd_digest": "5191275cea5581fd4fbae601e8d749ad4da5310c8150a7db5ca8170d3a1f1ad9",
+      "hd_digest": "6496e9d99484aab16ff4a9198a4efb71da87df07b1c54664f12e6a26273c0a27",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 4,
-        "alpha_coverage": 0.229431,
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.228027,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "65aaca7829a05ddec55c9db2c9c9f8c8": {
       "hash": "65aaca7829a05ddec55c9db2c9c9f8c8",
@@ -5175,21 +5178,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "8e772e57139ffa01147c9fc65b62572a2950ee2422e994d14cccbbcc863e5d39",
-      "hd_digest": "1f65d4e146e015a336007de43aeb76ecb50c462a1d71ee3b7e500c0a4fcf7408",
+      "hd_digest": "822622f32a018a6007c5357accfe33129092e978c3ce1adf21e590dc08c4bd08",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 10,
-        "alpha_coverage": 0.019348,
+        "elapsed_ms": 15,
+        "alpha_coverage": 0.017761,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "6b52051c6dd06d6eea765f9ffe0c60b5": {
       "hash": "6b52051c6dd06d6eea765f9ffe0c60b5",
@@ -5283,21 +5287,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "31985c345843932f4bee4e7e1fa400938a49a65f61c70c045f54c8b71ade4281",
-      "hd_digest": "f9c13e345c4422f22f9e5b9a749d11887f2cb06db023fc9267d02952839212c5",
+      "hd_digest": "dfece606a5b9acbadf7b06254057aa7003ec5c33a90b51b753b29f332e7a5c72",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 3,
-        "alpha_coverage": 0.667053,
+        "elapsed_ms": 20,
+        "alpha_coverage": 0.665894,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "6c25910a275d38307c7b34ccd0f6162b": {
       "hash": "6c25910a275d38307c7b34ccd0f6162b",
@@ -5895,21 +5900,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "0975a0706f76755f4cabd625af7767a971142c9cc923f248861afd756b3d2ab6",
-      "hd_digest": "015075f361b62765bc483afb5642209760a101df4098cfea28dc55f3c46086a2",
+      "hd_digest": "9063594a86a14135f5e49d3245430003a7496061de6e08785796a14a44498ca3",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 3,
-        "alpha_coverage": 0.670044,
+        "elapsed_ms": 10,
+        "alpha_coverage": 0.668884,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "74455dc9fc6da2964efc5e1664253fb8": {
       "hash": "74455dc9fc6da2964efc5e1664253fb8",
@@ -5931,21 +5937,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "7f6ae14473d195b2f77b64c45f9a4705834b7ae6d992b469e1fb6db8863b975c",
-      "hd_digest": "33788b537378c0e82d60932ecf60a57063ac283fbb186a95df77a029103e7ffd",
+      "hd_digest": "cc0473e7d314e25917b376ec4b91013926a0a298c7ed8ab7f30d91b5bae96847",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.659241,
+        "elapsed_ms": 15,
+        "alpha_coverage": 0.656921,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "74e2cfa0a483069b2b452f931668f2d7": {
       "hash": "74e2cfa0a483069b2b452f931668f2d7",
@@ -6399,21 +6406,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "4515a699edebc6383eabdf1c91f5ff3066083da1e59ec9e0139572e3ae3a93f6",
-      "hd_digest": "bef7cec123f356359218a432b65ff74ac5a6ac8a65259826f00abc25d6e50530",
+      "hd_digest": "7e95f2ba90c9e747569f0b401bad2fd282b952ed7d790cb9fa10c881e6cd1519",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 7,
-        "alpha_coverage": 0.061401,
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.060547,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "82c77478d31e57c5d1bc0189fd774b36": {
       "hash": "82c77478d31e57c5d1bc0189fd774b36",
@@ -6867,21 +6875,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "de5b69923c9edba89e8c4f4b4873060e228c7225cef6fbaf1476d0c1ab3778ae",
-      "hd_digest": "18da90143619abb947dafea7f161f9abbb9eb32f2d2b7aa3c9a1ffddcdd26588",
+      "hd_digest": "e22b1377ef74d2849fc513dcc8b6f06b32877431afb8fe9522228d3ceb36d25e",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 2,
-        "alpha_coverage": 0.162964,
+        "elapsed_ms": 7,
+        "alpha_coverage": 0.161377,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "8d3204e3d5facd4992bd87431a64257a": {
       "hash": "8d3204e3d5facd4992bd87431a64257a",
@@ -7911,21 +7920,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "30e64b1acda1f09431f0bb689d54051d577c48310d9c648c22e5b54246560b39",
-      "hd_digest": "950e2424559f29096d8ca2dd9973c9c001683468a7274a992023ad37b7196247",
+      "hd_digest": "305708af060519ccff96aeed9c5ff784f0e981a4e10d1d6eb5341bd0b8e1d0f0",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.126953,
+        "elapsed_ms": 8,
+        "alpha_coverage": 0.125916,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "a88afe406678447b2a50d9235e48c133": {
       "hash": "a88afe406678447b2a50d9235e48c133",
@@ -7947,21 +7957,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "541a79773f648bf5da895ec2604ae0c0ce37da07e793fdafdbedc9a3006fa0ab",
-      "hd_digest": "ec841e0fec45d315248418a3a6989fe9cd50eda08c7a1da7a8002d489f5331a3",
+      "hd_digest": "812d541c315b7cddb1e94f907034bdbd568a7eeb2ea40830bf372589d43f7e54",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 2,
-        "alpha_coverage": 0.792908,
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.79126,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5398 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5398 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:55Z"
+      "updated_at": "2026-12-18T19:36:46Z"
     },
     "a9a5cfb5bc5b75c592e23849f12ad912": {
       "hash": "a9a5cfb5bc5b75c592e23849f12ad912",
@@ -8163,21 +8174,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "a2f0f18a9421b89c48f6465612fa29025f91b05d489cd53357b5ac080e93083d",
-      "hd_digest": "c04ee20c820653b50d94528a49c28ea835c745b3d9fafa4c0d0325315ef91946",
+      "hd_digest": "71aa4593cb6f553359ad79e78769ec0aff8b1182db84c86b6e7720b0d5a75816",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.246033,
+        "elapsed_ms": 8,
+        "alpha_coverage": 0.245361,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "aec0a52d8dae971647dfbc73e15bdfd3": {
       "hash": "aec0a52d8dae971647dfbc73e15bdfd3",
@@ -9243,21 +9255,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "1be809191c86667d5e446156ddfa39e53e36349d229b821396192d78c9b34142",
-      "hd_digest": "b0f99b9b7fed283586cec6b6579e7415af2652118c0a5afebfcbdbc017ed5920",
+      "hd_digest": "ad2a50c0dbf047a6d5a59b7d706aaec7febd3180484439fc337fa037423e6e80",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.046692,
+        "elapsed_ms": 12,
+        "alpha_coverage": 0.045166,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "c0fddfba431a408fcbbbcdf1fb0dfba8": {
       "hash": "c0fddfba431a408fcbbbcdf1fb0dfba8",
@@ -9459,21 +9472,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "f876add8e394ae4aa24595af4f456ead054c729c148a04fcb14d98ded7c33eec",
-      "hd_digest": "acc1bbd3680ef586371d808ca739962b7c9ccd93a39bd7b53cb11bf51e82e21f",
+      "hd_digest": "2a313800b13edcfc3f6ff5dc126f22cbb4a4839eaaa4428873cc2f9155a0aa05",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 3,
-        "alpha_coverage": 0.742554,
+        "elapsed_ms": 15,
+        "alpha_coverage": 0.739746,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "c2f0cdf562feebfc769a7c0e15b47ea5": {
       "hash": "c2f0cdf562feebfc769a7c0e15b47ea5",
@@ -9531,21 +9545,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "33a971e20f6e31fe99f1472e9e2e2a8eb74f58f2bb066950a63bcc2085814984",
-      "hd_digest": "6b60777eea541bb1d8aa6bcc49d331f7b4ad6e82729da5f61652ce18388844bd",
+      "hd_digest": "a50e484aae12bd6905eac8c11114884d54bd279019bfeec5374558b4b5bf35f4",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 2,
-        "alpha_coverage": 0.658081,
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.655579,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:55Z"
+      "updated_at": "2026-12-18T19:36:46Z"
     },
     "c3cdddfd0ef4d279630e6fe6c5c090f9": {
       "hash": "c3cdddfd0ef4d279630e6fe6c5c090f9",
@@ -10395,21 +10410,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "44c689ce0a7aeed4bdad9f92eb70c5ccdd2fa538573c0b6145e5b27319ce0618",
-      "hd_digest": "e7f33d5ce5d6a6b6a675f6d16562e67da05085345ad66391636e33ada9d4b3cc",
+      "hd_digest": "c15ed6fe811a860cbc3183aa7d3f317357d88be8cf8c94981a96e76a65411ff2",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 4,
-        "alpha_coverage": 0.409241,
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.408325,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "d22afb10cf8ae1c12d015b80878858f2": {
       "hash": "d22afb10cf8ae1c12d015b80878858f2",
@@ -10575,21 +10591,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "aa274ef79d957e7c02ba430833e51734b4979dda978ed2caef20cf0f0f933498",
-      "hd_digest": "beb6e3bb89d281b36f109c22c660756a84e82674339114b4aaf6ea68e968988d",
+      "hd_digest": "db38acd02b632dfa9e50e47524a8f1a412062297ebb684d52cde9c1b14fdc5d3",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.049683,
+        "elapsed_ms": 10,
+        "alpha_coverage": 0.048401,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "d52d557801c6bf18b8b05fd788aaaa90": {
       "hash": "d52d557801c6bf18b8b05fd788aaaa90",
@@ -10863,21 +10880,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "5123a3f441d5eaa0f5f34dcad6a9bf1a457c4741c51c3f1e5218bcc717ca8e1d",
-      "hd_digest": "eb6a5a28cb8f5fd6c9a6f10be46b5b1cf195d460d129062ccdf5d1c1e3dc4da1",
+      "hd_digest": "b35518cc3e8524bba1f0c6eb77d64196b0a3478f2ab430a07aba261cdb8128a8",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 2,
-        "alpha_coverage": 0.874207,
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.872742,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "da1bc68fb8084e989ab901337e116cbb": {
       "hash": "da1bc68fb8084e989ab901337e116cbb",
@@ -11043,21 +11061,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "73cd41973d1c419b0befa3581f3a5f5f730e642548e1656e6fa26015602fddfc",
-      "hd_digest": "d31759901f88589859ed388ea1c6e1133edfb31755bc41975570f7bcd5763de5",
+      "hd_digest": "dde8b62d05955642d189d07fb100de9e4dfedc420e34a52d3a55a6a740af1034",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 7,
-        "alpha_coverage": 0.051697,
+        "elapsed_ms": 19,
+        "alpha_coverage": 0.050293,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "dc875aedae173b791ae2d566228743d8": {
       "hash": "dc875aedae173b791ae2d566228743d8",
@@ -11331,21 +11350,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "37071747b84aae9b306403a534496ec0fee76d37051069e3ae558c292f66f83a",
-      "hd_digest": "ae663e4806d9146bac81a7433d297637a4297cacc24f43cfa2063a2e42c75036",
+      "hd_digest": "e3f310f3cfde66bc291777d3f3470f25c893e0940f6f0c5911024c889809f56b",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.057556,
+        "elapsed_ms": 7,
+        "alpha_coverage": 0.056885,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "e2af5f7ea8d0442c2ec6e2d1249e5d52": {
       "hash": "e2af5f7ea8d0442c2ec6e2d1249e5d52",
@@ -11367,21 +11387,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "93358eeb0bba9076ec59e4dae8d83c1a12d2b536418bfb00daba51ae0939722a",
-      "hd_digest": "dd0ed322965fc20adc53f81a64158d56d2d2c2cb536fa614c9da96015bc47725",
+      "hd_digest": "db7c876a3626dea78c931a68379f952596b64cb89d51709f8db1efd949d3e4b0",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 9,
-        "alpha_coverage": 0.109314,
+        "elapsed_ms": 28,
+        "alpha_coverage": 0.108398,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.7031 area=1153 bbox=[164, 8, 200, 82]"
+          "SAM3-LiteText prompt=\"character\" score=0.7031 area=1153 bbox=[164, 8, 200, 82]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "e30c2c4e5eb0044091bfa95f50f0e4e8": {
       "hash": "e30c2c4e5eb0044091bfa95f50f0e4e8",
@@ -11835,21 +11856,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "85c782b8ede785edb3e76c608929a692e8462181d15dfee23e316a0bcfc9e7d2",
-      "hd_digest": "8a75aed7ce051d8b22526d8183d82544debbde68cf583bd6a7d12464ab47a675",
+      "hd_digest": "212e5e2ac4c186cb2827a2c7f1e690c58c3934f206076c73cd820736a87c2393",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 1,
-        "alpha_coverage": 0.526306,
+        "elapsed_ms": 13,
+        "alpha_coverage": 0.523193,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]"
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:55Z"
+      "updated_at": "2026-12-18T19:36:46Z"
     },
     "ebf3236e9b842c4ac3a0415fb3e0d9f6": {
       "hash": "ebf3236e9b842c4ac3a0415fb3e0d9f6",
@@ -12087,21 +12109,22 @@
       "last_seen_frame": 9,
       "seen_count": 15,
       "raw_digest": "05704d02023f1029d22d43173aa620ff9c99907378188f228b8fbb1038435201",
-      "hd_digest": "b74b860198bfb806b2bdb14620aee5a3a2bf3edade794e71352c6357bee32def",
+      "hd_digest": "1f16fb2a9a04058da771e84eb903473b9da2bc3ccd71bb735304c4f61c40b8da",
       "hd_width": 128,
       "hd_height": 128,
       "worker": {
-        "backend": "sam3_litetext+native",
+        "backend": "sam3_litetext+scalefx",
         "version": "0.1.0",
-        "elapsed_ms": 5,
-        "alpha_coverage": 0.10437,
+        "elapsed_ms": 16,
+        "alpha_coverage": 0.102356,
         "notes": [
-          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]"
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
         ]
       },
       "verified": null,
       "created_at": "2026-12-18T17:33:23Z",
-      "updated_at": "2026-12-18T17:44:53Z"
+      "updated_at": "2026-12-18T19:36:44Z"
     },
     "f2204fd3408349386382fd4ae00dd685": {
       "hash": "f2204fd3408349386382fd4ae00dd685",

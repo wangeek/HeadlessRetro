@@ -173,6 +173,9 @@ struct SamIngestArgs {
     mask_threshold: f64,
     #[arg(long, default_value_t = 4)]
     max_masks: usize,
+    /// Upscaler backend used by /compile after the SAM alpha cutout: native | xbrz | scalefx | vtracer
+    #[arg(long, default_value = "native")]
+    upscaler: String,
     #[arg(long)]
     limit: Option<usize>,
 }
@@ -692,21 +695,23 @@ fn cmd_sam_ingest(a: SamIngestArgs) -> Result<i32> {
                     tile_size: tile,
                     scale,
                     raw_png: &precut_png,
-                    backend: Some("native"),
+                    backend: Some(a.upscaler.as_str()),
                     style: None,
                     prompt: None,
                 };
                 match worker::compile_asset(&a.worker, &req) {
                     Ok(ok) => {
+                        let mut notes = vec![format!(
+                            "SAM3-LiteText prompt={:?} score={:.4} area={} bbox={:?}",
+                            a.prompt, m.score, m.area, m.bbox
+                        )];
+                        notes.extend(ok.notes);
                         let info = WorkerInfo {
-                            backend: "sam3_litetext+native".into(),
+                            backend: format!("sam3_litetext+{}", ok.backend),
                             version: ok.version,
                             elapsed_ms: ok.elapsed_ms,
                             alpha_coverage: ok.alpha_coverage,
-                            notes: vec![format!(
-                                "SAM3-LiteText prompt={:?} score={:.4} area={} bbox={:?}",
-                                a.prompt, m.score, m.area, m.bbox
-                            )],
+                            notes,
                         };
                         match store.set_hd(&key, &ok.hd_png, info)? {
                             HdOutcome::Written => written += 1,

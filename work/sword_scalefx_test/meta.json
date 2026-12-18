@@ -1,0 +1,1982 @@
+{
+  "schema": 1,
+  "game_id": "sword",
+  "tile_size": 32,
+  "scale": 4,
+  "hash_scheme": "hrc-block-v1/blake3-128",
+  "created_at": "2026-12-18T19:35:47Z",
+  "updated_at": "2026-12-18T19:35:48Z",
+  "assets": {
+    "00392d2b9d928bda9db581472915ed32": {
+      "hash": "00392d2b9d928bda9db581472915ed32",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "33a9c12664ab4d679b66c446c018516ee2f28af5d270b041e95849c25dc140aa",
+      "hd_digest": "5bf19d431c7c2d745437333f50fc4ba64e6f2787f08998bad8077254cd2fdd36",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 17,
+        "alpha_coverage": 0.697876,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "01a57cd98da07e96b54f31d4ae73fab0": {
+      "hash": "01a57cd98da07e96b54f31d4ae73fab0",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "0afca38dcbf1ce15293efe1691e2b182e3266c99c706db190aee5c6e47644954",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "0fb2c1b1fe26a6c9fc0ce7def158ba14": {
+      "hash": "0fb2c1b1fe26a6c9fc0ce7def158ba14",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "a4dc592ecb65357216121e07a4eb1e55835e33eac3d4db8bd40853b64401cac7",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "263c2c49cf16c58dc4e94969efff7136": {
+      "hash": "263c2c49cf16c58dc4e94969efff7136",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "d0543feed1a68948b84ae928cafa84e2fc0154afc1cceea7af2c4b173e1df569",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "296fdc7890ad0714b2cfe1dd0d857059": {
+      "hash": "296fdc7890ad0714b2cfe1dd0d857059",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 288,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "5967fd7e2903c651be964e05b5b8088d490d9ec313d22b1970eb03a281ee9f92",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "2beb241803e5a0c032479bcf5a773f6f": {
+      "hash": "2beb241803e5a0c032479bcf5a773f6f",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "d562da68547e5dcb0529b61bc67f6a18f872afc967b2e09f19396b7c431ab24d",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "2cc2ede4777769f322a788f7b36c7893": {
+      "hash": "2cc2ede4777769f322a788f7b36c7893",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "2e249bacaa942e68bdb1364ec9ddf6a9079843a03a36505193e52d4ea33a68b9",
+      "hd_digest": "d7e2547e01766d5e7232170ab69a421ce2b56e9a63cd5e65bb2fd31b55b8e9ee",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 7,
+        "alpha_coverage": 0.05188,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "2d66296b0cc94379a31b9b279714f833": {
+      "hash": "2d66296b0cc94379a31b9b279714f833",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "4bfd1c15bd642538db4b59ada59dc77da78d1ab1278d6fa698de11d0215723a9",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "2e01d40cb4a63b808aac863577d8d4bd": {
+      "hash": "2e01d40cb4a63b808aac863577d8d4bd",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 0,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "cab98ff3c8ec3f1fdac777b0d8cbd19c1f2c1f3211c2308e6bd4f12be84e3a1d",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "36315a8e871f2bb1447aaf4cbd7de7b3": {
+      "hash": "36315a8e871f2bb1447aaf4cbd7de7b3",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 0,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "12edde5a0b2f7f9a26edfcec0df9bbecc56783a0ec6df1cf83836d5c623062a7",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "3d826b17f5e33cfdb34238651f0f6ecf": {
+      "hash": "3d826b17f5e33cfdb34238651f0f6ecf",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "eaf20001a6a354ab2eda1eda596f59948207acfc6c5515e146d88e114b19a873",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "3ed35d47e3f20d510605f772c29fe896": {
+      "hash": "3ed35d47e3f20d510605f772c29fe896",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "496d009f207cca6aeaa5d7a5b6e730e34a664815319ed4e79e353429f4c8c103",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "41160487b55b8ff27ecf3332f94f7526": {
+      "hash": "41160487b55b8ff27ecf3332f94f7526",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "6cabaef6b45c9c92b4c73d159b482a7734d7eae8d17ea99b122f36879e721e8e",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "4a2c958a6ecbaefccebd1655cc00f69b": {
+      "hash": "4a2c958a6ecbaefccebd1655cc00f69b",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "13f58fb5b7d97d0412d96e40b577eefbbe5356ecccbb9926f499a679b4401cfb",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "4e55f5f7660ae1ee6b3222b977135538": {
+      "hash": "4e55f5f7660ae1ee6b3222b977135538",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "95a133cd6685b8bb1c107274eb9511e7aab7e295af9d07cba412f452e9f89cff",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "516bc9c6cc8f39b64882a078eec79a0f": {
+      "hash": "516bc9c6cc8f39b64882a078eec79a0f",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "1ffcc10acc5b36b87ff25041fd024d522a5ec1f9ffeb63ee4fc788fd603679ea",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "59085e2f41d9752b2a8cc977419aaca1": {
+      "hash": "59085e2f41d9752b2a8cc977419aaca1",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "45501650b77b2a5c148012cdc760082097a48d4c08d5867f2e2db41cf81690c4",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "61350d3ee5e6b45882f073d8a7175c62": {
+      "hash": "61350d3ee5e6b45882f073d8a7175c62",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "fb9630ce2eee38f9a4b4665e37cdd745f7fe2d1e759472f23f1e2e002b8364ae",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "6594691721ed0e998ac5040dfeb92cfa": {
+      "hash": "6594691721ed0e998ac5040dfeb92cfa",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "406ce4f06931f875a976311ac5edd60b6f3b47ecb0b463e62df8cdb95fa77668",
+      "hd_digest": "6496e9d99484aab16ff4a9198a4efb71da87df07b1c54664f12e6a26273c0a27",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.228027,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "6b0d54e3239158baf99a3fb4d3259fbc": {
+      "hash": "6b0d54e3239158baf99a3fb4d3259fbc",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "0eb2136d1e64a0e2bdfee0f3e1304bff42a5596fa81f128b4de81620cb955785",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "6b2ec40a5dbd99b926ac376debfa3d62": {
+      "hash": "6b2ec40a5dbd99b926ac376debfa3d62",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "8e772e57139ffa01147c9fc65b62572a2950ee2422e994d14cccbbcc863e5d39",
+      "hd_digest": "822622f32a018a6007c5357accfe33129092e978c3ce1adf21e590dc08c4bd08",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.017761,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "6b52051c6dd06d6eea765f9ffe0c60b5": {
+      "hash": "6b52051c6dd06d6eea765f9ffe0c60b5",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "bde7929ee6c95992834590f02655d8bba3000cb95fcd01e3c600772b5c726690",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "6bb25f99959bd5a1dc0cafebabed698f": {
+      "hash": "6bb25f99959bd5a1dc0cafebabed698f",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "31985c345843932f4bee4e7e1fa400938a49a65f61c70c045f54c8b71ade4281",
+      "hd_digest": "dfece606a5b9acbadf7b06254057aa7003ec5c33a90b51b753b29f332e7a5c72",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 12,
+        "alpha_coverage": 0.665894,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "6e6bd7f00179454bb628448ce853286d": {
+      "hash": "6e6bd7f00179454bb628448ce853286d",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "23d25dc196ee870f69ef2046d9cd719aa60832d099b2105178bb14b5232eb5f4",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "7374c28d3ee6e5ae6408ab4c1ae6b009": {
+      "hash": "7374c28d3ee6e5ae6408ab4c1ae6b009",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "0975a0706f76755f4cabd625af7767a971142c9cc923f248861afd756b3d2ab6",
+      "hd_digest": "9063594a86a14135f5e49d3245430003a7496061de6e08785796a14a44498ca3",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 10,
+        "alpha_coverage": 0.668884,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "74455dc9fc6da2964efc5e1664253fb8": {
+      "hash": "74455dc9fc6da2964efc5e1664253fb8",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "7f6ae14473d195b2f77b64c45f9a4705834b7ae6d992b469e1fb6db8863b975c",
+      "hd_digest": "cc0473e7d314e25917b376ec4b91013926a0a298c7ed8ab7f30d91b5bae96847",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.656921,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "7897e60dc621dcc72b1309f58c74f8bd": {
+      "hash": "7897e60dc621dcc72b1309f58c74f8bd",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 288,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "984be1e30315cafd8c6a5ebf862ec2a30f8c78b3d73335aae17b35ed1843b4d7",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "81d1c6551f68cf5dc3a6e10726498939": {
+      "hash": "81d1c6551f68cf5dc3a6e10726498939",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "4515a699edebc6383eabdf1c91f5ff3066083da1e59ec9e0139572e3ae3a93f6",
+      "hd_digest": "7e95f2ba90c9e747569f0b401bad2fd282b952ed7d790cb9fa10c881e6cd1519",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.060547,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "87d3311ccd9de6e68d7ec19862804d04": {
+      "hash": "87d3311ccd9de6e68d7ec19862804d04",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "90aba99c6d04e7bc4e7c1579f52d443b959da00fc36b656df58f7f832a7314a9",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "8cbe61c258754cf66a63812d72b9f1c4": {
+      "hash": "8cbe61c258754cf66a63812d72b9f1c4",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "de5b69923c9edba89e8c4f4b4873060e228c7225cef6fbaf1476d0c1ab3778ae",
+      "hd_digest": "e22b1377ef74d2849fc513dcc8b6f06b32877431afb8fe9522228d3ceb36d25e",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 7,
+        "alpha_coverage": 0.161377,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "a396a6bc66bffd986b099d02ecd1a92e": {
+      "hash": "a396a6bc66bffd986b099d02ecd1a92e",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "7cfea497ccebd70f47d8e9c0514a67b69c3fd4b7029ece47888d3993e1e6d9fe",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "a7b18d195c83027b4d01f7943fc9984a": {
+      "hash": "a7b18d195c83027b4d01f7943fc9984a",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "095fbdb44bd623ffac77850bc3219bae23e040e09644ab96598a65776d3b59d5",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "a844e4673b54d25eddc5fa6a67349872": {
+      "hash": "a844e4673b54d25eddc5fa6a67349872",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "30e64b1acda1f09431f0bb689d54051d577c48310d9c648c22e5b54246560b39",
+      "hd_digest": "305708af060519ccff96aeed9c5ff784f0e981a4e10d1d6eb5341bd0b8e1d0f0",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 8,
+        "alpha_coverage": 0.125916,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "a88afe406678447b2a50d9235e48c133": {
+      "hash": "a88afe406678447b2a50d9235e48c133",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "541a79773f648bf5da895ec2604ae0c0ce37da07e793fdafdbedc9a3006fa0ab",
+      "hd_digest": "cf034ec822f5401a63b36d1e86cbc3e4f28c94285d253f9fa4d64b2bde0f1d85",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.7901,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "ad5375e6a1a4b1b8f7df815b900b9f57": {
+      "hash": "ad5375e6a1a4b1b8f7df815b900b9f57",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "a2f0f18a9421b89c48f6465612fa29025f91b05d489cd53357b5ac080e93083d",
+      "hd_digest": "71aa4593cb6f553359ad79e78769ec0aff8b1182db84c86b6e7720b0d5a75816",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 7,
+        "alpha_coverage": 0.245361,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "b997efffe622c5e8a441227b366225f7": {
+      "hash": "b997efffe622c5e8a441227b366225f7",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 256,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "1fc761405a7c9b664922cf2b806aa987d061abe5bc0579d48aa702d427a71921",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "bba831b08ccbbfb3c5fca4df06623f2e": {
+      "hash": "bba831b08ccbbfb3c5fca4df06623f2e",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 288,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "cc07df0eba94ea994017f2bd2ba4dc8d3685a257d8c6685760b2275ad794d457",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "bcaf4e1fe194a5283ab1fd93639dee04": {
+      "hash": "bcaf4e1fe194a5283ab1fd93639dee04",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "7ae6e17e577c3f8d6d09dc3622f1149968fad9455c56fd89425a7807598f8141",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "bf91c8b960a184b527ef7d86964ce3c0": {
+      "hash": "bf91c8b960a184b527ef7d86964ce3c0",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "1be809191c86667d5e446156ddfa39e53e36349d229b821396192d78c9b34142",
+      "hd_digest": "ad2a50c0dbf047a6d5a59b7d706aaec7febd3180484439fc337fa037423e6e80",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.045166,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "c1fe7b3448f74e9a5d515c834f43088e": {
+      "hash": "c1fe7b3448f74e9a5d515c834f43088e",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "ea41035d523c469859508bb60ae1bf689904a1fbfc8ea74c4bec062be93b82c5",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "c2b86def538c320eefeda6845104bbc9": {
+      "hash": "c2b86def538c320eefeda6845104bbc9",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "f876add8e394ae4aa24595af4f456ead054c729c148a04fcb14d98ded7c33eec",
+      "hd_digest": "2a313800b13edcfc3f6ff5dc126f22cbb4a4839eaaa4428873cc2f9155a0aa05",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 16,
+        "alpha_coverage": 0.739746,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "c35fa284403be522b2cd7309b4e5acc0": {
+      "hash": "c35fa284403be522b2cd7309b4e5acc0",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "33a971e20f6e31fe99f1472e9e2e2a8eb74f58f2bb066950a63bcc2085814984",
+      "hd_digest": "1201e8b1e2a4b141ed246150814c101c05f5163451424aa23b1e86874ff25af8",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 8,
+        "alpha_coverage": 0.656799,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "c3e4ea5415f96d81690e5ad63f250bd4": {
+      "hash": "c3e4ea5415f96d81690e5ad63f250bd4",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "6f56ca823d160e238423c10b2b2390cd74fde9c2110916ec047200099c94672b",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "c713e20e5313f9ecffce76bbbbe92dd2": {
+      "hash": "c713e20e5313f9ecffce76bbbbe92dd2",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "1139b4b869bad1f308f651a6b74d596eb5b436f203a379f193f7181ef7831995",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "d184650f44897404edb452f555df7832": {
+      "hash": "d184650f44897404edb452f555df7832",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "44c689ce0a7aeed4bdad9f92eb70c5ccdd2fa538573c0b6145e5b27319ce0618",
+      "hd_digest": "c15ed6fe811a860cbc3183aa7d3f317357d88be8cf8c94981a96e76a65411ff2",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.408325,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "d22afb10cf8ae1c12d015b80878858f2": {
+      "hash": "d22afb10cf8ae1c12d015b80878858f2",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "4b8d37728886a2d9ddaaf191cf70da96b0c5b6ed0a3ecf5f55aa3b135723fb48",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "d43027ba137b31752418cd06a6c9d36c": {
+      "hash": "d43027ba137b31752418cd06a6c9d36c",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "279d513112103f7da41b3b0625cd5894ca5a8997e6b793cc8aa3f6c44b7d1e4d",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "d4c7ad7e083cc22351c7cc4a8d301ba6": {
+      "hash": "d4c7ad7e083cc22351c7cc4a8d301ba6",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "01f2d11dd7b5202d42ad81e07ef3bef582a41b1d3fd22fde310b143a82103bc5",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "d4e2d6140632d20fd6744773e8ace912": {
+      "hash": "d4e2d6140632d20fd6744773e8ace912",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 224,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "aa274ef79d957e7c02ba430833e51734b4979dda978ed2caef20cf0f0f933498",
+      "hd_digest": "db38acd02b632dfa9e50e47524a8f1a412062297ebb684d52cde9c1b14fdc5d3",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 11,
+        "alpha_coverage": 0.048401,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "d9201fb21ac1768d57636d0773700cc1": {
+      "hash": "d9201fb21ac1768d57636d0773700cc1",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 64
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "600258465457bd2b241fc20db89d407a4c54212c83fcb48c5cd59a37b56f4131",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "da17ce42c88d2bdf4d73ac7c07aa5617": {
+      "hash": "da17ce42c88d2bdf4d73ac7c07aa5617",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 160,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "5123a3f441d5eaa0f5f34dcad6a9bf1a457c4741c51c3f1e5218bcc717ca8e1d",
+      "hd_digest": "b35518cc3e8524bba1f0c6eb77d64196b0a3478f2ab430a07aba261cdb8128a8",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 8,
+        "alpha_coverage": 0.872742,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "da1bc68fb8084e989ab901337e116cbb": {
+      "hash": "da1bc68fb8084e989ab901337e116cbb",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 0,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 8,
+      "raw_digest": "8466b43c08af5bfcf7eb81085f82a6fba5c66fee1c230310adb6954cd7768273",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "da24b73f8aa0c9e4bf726a7c4c24fdd2": {
+      "hash": "da24b73f8aa0c9e4bf726a7c4c24fdd2",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "155be2504cd1b823e396d4f3019c43bfcd58d3bb0f18fa0df74e3052b4c9b3dc",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "dc6a263f986edbd290b57fdc104de10e": {
+      "hash": "dc6a263f986edbd290b57fdc104de10e",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "73cd41973d1c419b0befa3581f3a5f5f730e642548e1656e6fa26015602fddfc",
+      "hd_digest": "dde8b62d05955642d189d07fb100de9e4dfedc420e34a52d3a55a6a740af1034",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 14,
+        "alpha_coverage": 0.050293,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "e12cceea914b73226047473f2de2b04f": {
+      "hash": "e12cceea914b73226047473f2de2b04f",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "37071747b84aae9b306403a534496ec0fee76d37051069e3ae558c292f66f83a",
+      "hd_digest": "e3f310f3cfde66bc291777d3f3470f25c893e0940f6f0c5911024c889809f56b",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 7,
+        "alpha_coverage": 0.056885,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "e2af5f7ea8d0442c2ec6e2d1249e5d52": {
+      "hash": "e2af5f7ea8d0442c2ec6e2d1249e5d52",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 0
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "93358eeb0bba9076ec59e4dae8d83c1a12d2b536418bfb00daba51ae0939722a",
+      "hd_digest": "db7c876a3626dea78c931a68379f952596b64cb89d51709f8db1efd949d3e4b0",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 16,
+        "alpha_coverage": 0.108398,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.7031 area=1153 bbox=[164, 8, 200, 82]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "eb8e5a10ad56b4f3fd402b104678c990": {
+      "hash": "eb8e5a10ad56b4f3fd402b104678c990",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 64,
+        "y": 32
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "85c782b8ede785edb3e76c608929a692e8462181d15dfee23e316a0bcfc9e7d2",
+      "hd_digest": "2ca2fbc35270a3d2d43b5d7b9b37667652c764ea17bae82aec6d0fa7da6aeb0a",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 9,
+        "alpha_coverage": 0.522461,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.9141 area=3210 bbox=[68, 8, 138, 105]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "eea7eeec000ff69acc28a2c71f339a51": {
+      "hash": "eea7eeec000ff69acc28a2c71f339a51",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 0,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "da12f04733b0abf4a91abcf4e9647666fed7ebe27370a6cb0db69a4000115b63",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "f12fdcafbd0ae9324ad73823d918038a": {
+      "hash": "f12fdcafbd0ae9324ad73823d918038a",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 128
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "05704d02023f1029d22d43173aa620ff9c99907378188f228b8fbb1038435201",
+      "hd_digest": "1f16fb2a9a04058da771e84eb903473b9da2bc3ccd71bb735304c4f61c40b8da",
+      "hd_width": 128,
+      "hd_height": 128,
+      "worker": {
+        "backend": "sam3_litetext+scalefx",
+        "version": "0.1.0",
+        "elapsed_ms": 10,
+        "alpha_coverage": 0.102356,
+        "notes": [
+          "SAM3-LiteText prompt=\"character\" score=0.8750 area=5397 bbox=[113, 25, 233, 139]",
+          "scalefx upscale on the 1x matte+bled colour map (scale=4; alpha from scalefx)"
+        ]
+      },
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:48Z"
+    },
+    "fc322f76301b6902a93780ec83fe3160": {
+      "hash": "fc322f76301b6902a93780ec83fe3160",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 192,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "988eb6a58511a82e51cb3f8f840456b4c0d6d5b66880c325eaca56f8efc517a2",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "fcbcf481aa694ce021aec2c5bd1634e4": {
+      "hash": "fcbcf481aa694ce021aec2c5bd1634e4",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 32,
+        "y": 96
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "6599ea391e6c3b8392ef236a2ad0ff7cf62f3af464a185d6c9c8e77cbcfbce2d",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "fcea7a30b34355e5edaf0f9fc7c3b749": {
+      "hash": "fcea7a30b34355e5edaf0f9fc7c3b749",
+      "width": 32,
+      "height": 8,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 96,
+        "y": 192
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "7f232b1cfea78eb2a719b07276bb7b22643cee7a5a8e798aa90ef255f4df9654",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    },
+    "fddfbc6c8a44dbf456d6246820708255": {
+      "hash": "fddfbc6c8a44dbf456d6246820708255",
+      "width": 32,
+      "height": 32,
+      "scale": 4,
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "status": "auto_draft",
+      "source": {
+        "game_id": "sword",
+        "frame": 0,
+        "x": 128,
+        "y": 160
+      },
+      "first_seen_frame": 0,
+      "last_seen_frame": 0,
+      "seen_count": 1,
+      "raw_digest": "e48d784ce6c8a5be27a6a6ac1a03d31b1c92b83346ccbadb095564113c0f28e5",
+      "hd_digest": null,
+      "hd_width": null,
+      "hd_height": null,
+      "worker": null,
+      "verified": null,
+      "created_at": "2026-12-18T19:35:47Z",
+      "updated_at": "2026-12-18T19:35:47Z"
+    }
+  }
+}

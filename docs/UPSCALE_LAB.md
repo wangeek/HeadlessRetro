@@ -222,3 +222,20 @@ moss 这类小图崩溃、SVG 体积巨大（100MB 级），不能作为默认�
 3. **整帧 ScaleFX/xBRZ/VTracer**只做为：RGB 放大算法选型、整帧预览/对照、或未来“整帧 HD 参考图”；**不是资产库的替代品**。
 4. 因此最终结论改为：**matte 是必需的；抠图模型（文本 prompt → SAM3-LiteText，box → SAM2.1）是复杂游戏帧的核心工具**；
    确定性帧差/泛洪是首选的低成本分支，不能覆盖全部场景。
+
+---
+
+## 实现状态（2026-12-19 续）：matte-first 资产链已接入 xBRZ / ScaleFX
+
+- `worker/hrc_worker/backends.py` 新增 `xbrz_upscale` / `scalefx_upscale`，`/health` 增加 `xbrz`、`scalefx` 两项可用性；
+  `pipeline.py` 的 `SUPPORTED_BACKENDS` 加入这两个值。Stage 顺序仍是 `extract_matte (含 precut alpha) @1x → bleed → upscaler`
+  ——**不是无 matte 整帧**。输入给放大器的 RGBA 用 `matte.rgb`（已 bleed）而不是 `to_rgba()`（它会清零透明 RGB）。
+- 二进制：服务器 worker/bin/ 下 `xbrz_driver`、`scalefx-rs`；查找顺序 `HRC_XBRZ_BIN`/`HRC_SCALEFX_BIN` → worker/bin → PATH；
+  缺二进制或失败→回退 native（notes 记录原因）。xBRZ 仅支持 2..6×；ScaleFX 始终输出 9× 再 Lanczos 到目标倍率。
+- CLI：`hrc sam-ingest ... --upscaler scalefx|xbrz|native|vtracer`（默认 native）。
+  实测 main library `assets/SWORD`：**23 个 `sam3_litetext+scalefx` + 338 个 `native`**（3 帧，8 masks，46 tile claims，
+  written 26 / unchanged 20 / failed 0）；`hrc overlay` → **tile hits 140/140 (100%)**，输出 `preview/sword_scalefx/hd.png`。
+  同批 xBRZ 预览留档 `preview/sword_xbrz/hd.png`（后又被 scalefx 覆盖前生成，独立目录）。
+- 性能（Worker `worker.elapsed_ms` 均值，同批 32×32 SAM 前抠 tile）：native **4.6ms**、ScaleFX **10.3ms**、xBRZ **76.9ms**；
+  3 帧 sam-ingest 墙钟：scalefx 3.4s（暖机） / xbrz 9.8s。
+- 单元测试 worker 20 项通过；Rust `cargo build --release --offline -p hrc-cli` 成功。
