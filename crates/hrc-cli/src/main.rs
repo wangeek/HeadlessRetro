@@ -11,11 +11,13 @@ mod session;
 mod worker;
 
 use anyhow::{bail, Context, Result};
+use base64::Engine as _;
 use clap::{Args, Parser, Subcommand};
 use explore::{default_actions, parse_action_list, CrawlConfig};
 use hrc_core::assets::{AssetChange, AssetStatus, AssetStore};
 use hrc_core::util::write_atomic;
 use hrc_core::io::encode_png;
+use hrc_core::io::decode_png;
 use hrc_core::OverlayRuntime;
 use session::Session;
 use std::collections::HashSet;
@@ -59,6 +61,10 @@ enum Command {
     Crawl(CrawlArgs),
     /// Full compile: crawl + block dedupe + worker HD drafts
     Compile(CompileArgs),
+    /// Ingest captured PNG frames (e.g. from `hrc capture`) into an asset library; dedupe by block hash
+    Ingest(IngestArgs),
+    /// Frame-level SAM3-LiteText matte (GPU worker /sam3/matte) -> per-tile precut HD via /compile
+    SamIngest(SamIngestArgs),
     /// Runtime overlay preview: hash lookup, HD composite and stats
     Overlay(OverlayArgs),
     /// Inspect / verify / lock an asset library
@@ -112,6 +118,63 @@ struct RustdosArgs {
     /// Optional rust-dos log file path
     #[arg(long)]
     log: Option<PathBuf>,
+}
+
+#[derive(Args, Debug)]
+struct IngestArgs {
+    /// Game id recorded in meta.json
+    #[arg(long)]
+    game_id: String,
+    /// Asset library directory (default: assets/<game_id>)
+    #[arg(long)]
+    assets: Option<PathBuf>,
+    /// Directory of raw low-resolution PNG frames (sorted by file name)
+    #[arg(long)]
+    dir: PathBuf,
+    #[arg(long)]
+    tile: Option<u32>,
+    #[arg(long)]
+    scale: Option<u32>,
+    /// Optional worker URL: immediately compile all pending blocks after ingesting
+    #[arg(long)]
+    worker: Option<String>,
+    #[arg(long)]
+    backend: Option<String>,
+    #[arg(long)]
+    style: Option<String>,
+    #[arg(long)]
+    prompt: Option<String>,
+    /// Frame number assigned to the first file (default 0)
+    #[arg(long, default_value_t = 0)]
+    frame_base: u64,
+    /// Only ingest the first N PNG files
+    #[arg(long)]
+    limit: Option<usize>,
+}
+
+#[derive(Args, Debug)]
+struct SamIngestArgs {
+    #[arg(long)]
+    game_id: String,
+    #[arg(long)]
+    assets: Option<PathBuf>,
+    /// Directory of raw frames (same PNGs used for `hrc ingest`)
+    #[arg(long)]
+    dir: PathBuf,
+    /// GPU worker base URL with /sam3/matte (e.g. http://172.17.10.17:8787)
+    #[arg(long)]
+    worker: String,
+    /// Text concept for SAM3-LiteText (e.g. "character")
+    #[arg(long)]
+    prompt: String,
+    #[arg(long, default_value_t = 0.5)]
+    threshold: f64,
+    #[arg(long, default_value_t = 0.5)]
+    mask_threshold: f64,
+    #[arg(long, default_value_t = 4)]
+    max_masks: usize,
+    #[arg(long)]
+    limit: Option<usize>,
 }
 
 #[derive(Args, Debug)]
@@ -297,6 +360,8 @@ fn run(cli: Cli) -> Result<i32> {
         Command::Probe(a) => cmd_probe(a),
         Command::Serve(a) => cmd_serve(a),
         Command::Rustdos(a) => cmd_rustdos(a),
+        Command::Ingest(a) => cmd_ingest(a),
+        Command::SamIngest(a) => cmd_sam_ingest(a),
         Command::Conformance(a) => cmd_conformance(a),
         Command::Capture(a) => cmd_capture(a),
         Command::Crawl(a) => cmd_crawl(a),
@@ -436,6 +501,244 @@ fn cmd_rustdos(a: RustdosArgs) -> Result<i32> {
     ));
     hrc_protocol::serve_tcp(listener, shared)?;
     Ok(0)
+}
+
+fn cmd_ingest(a: IngestArgs) -> Result<i32> {
+    let dir = a.assets.clone().unwrap_or_else(|| default_assets_dir(&a.game_id));
+    let mut store = open_library(&dir, &a.game_id, a.tile, a.scale)?;
+    let mut files: Vec<PathBuf> = fs::read_dir(&a.dir)
+        .with_context(|| format!("reading frame directory {}", a.dir.display()))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| {
+            p.is_file()
+                && p.extension()
+                    .map(|e| e.eq_ignore_ascii_case("png"))
+                    .unwrap_or(false)
+        })
+        .collect();
+    files.sort();
+    if let Some(limit) = a.limit {
+        files.truncate(limit);
+    }
+    if files.is_empty() {
+        bail!("no PNG frames found in {}", a.dir.display());
+    }
+    let (mut frames, mut new_blocks) = (0u64, 0u64);
+    {
+        let mut harvester = explore::Harvester::new(&mut store);
+        for (i, path) in files.iter().enumerate() {
+            let bytes = fs::read(path).with_context(|| format!("reading frame {}", path.display()))?;
+            let frame = decode_png(&bytes).with_context(|| format!("decoding frame {}", path.display()))?;
+            if i == 0 {
+                println!("first frame: {}x{} RGBA", frame.width, frame.height);
+            }
+            new_blocks += harvester.harvest(&frame, a.frame_base + i as u64)? as u64;
+            frames += 1;
+        }
+    }
+    store.flush()?;
+    let st = store.stats();
+    println!(
+        "ingest   : {} frames from {} -> {} new blocks | library {} assets | {} with hd | {} pending",
+        frames,
+        a.dir.display(),
+        new_blocks,
+        st.total,
+        st.with_hd,
+        st.pending
+    );
+    if let Some(worker) = &a.worker {
+        let health = worker::health(worker)
+            .with_context(|| format!("checking worker at {worker}: start it or omit --worker"))?;
+        println!(
+            "worker   : {} v{} at {}",
+            health.service.unwrap_or_else(|| "hrc-worker".into()),
+            health.version.unwrap_or_else(|| "?".into()),
+            worker
+        );
+        let stats = explore::compile_pending(
+            &mut store,
+            worker,
+            a.backend.as_deref(),
+            a.style.as_deref(),
+            a.prompt.as_deref(),
+            false,
+            |i, total, _| {
+                if i == 1 || i % 100 == 0 || i == total {
+                    println!("worker   : compiled {i}/{total} pending assets");
+                }
+            },
+        )?;
+        println!(
+            "compile  : tried {} pending | written {} | unchanged {} | locked-skipped {} | failed {}",
+            stats.attempted, stats.written, stats.unchanged, stats.locked, stats.failed
+        );
+        for e in stats.errors.iter().take(10) {
+            eprintln!("worker error: {e}");
+        }
+        if stats.failed > 0 {
+            return Ok(1);
+        }
+    }
+    let st = store.stats();
+    println!(
+        "done     : {} assets | {} with hd | {} pending | {} auto_draft | {} manual_verified",
+        st.total, st.with_hd, st.pending, st.auto_draft, st.manual_verified
+    );
+    Ok(0)
+}
+
+fn cmd_sam_ingest(a: SamIngestArgs) -> Result<i32> {
+    use hrc_core::assets::{HdOutcome, WorkerInfo};
+    let dir = a.assets.clone().unwrap_or_else(|| default_assets_dir(&a.game_id));
+    if !AssetStore::exists(&dir) {
+        bail!(
+            "asset library {} does not exist; run `hrc ingest --game-id {} --assets {} --dir {}` first",
+            dir.display(),
+            a.game_id,
+            dir.display(),
+            a.dir.display()
+        );
+    }
+    let mut store = AssetStore::open(&dir)?;
+    if store.meta.game_id != a.game_id {
+        bail!("library {} belongs to game {:?}, not {:?}", dir.display(), store.meta.game_id, a.game_id);
+    }
+    let tile = store.meta.tile_size;
+    let scale = store.meta.scale;
+    let mut files: Vec<PathBuf> = fs::read_dir(&a.dir)
+        .with_context(|| format!("reading frame directory {}", a.dir.display()))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_file() && p.extension().map(|e| e.eq_ignore_ascii_case("png")).unwrap_or(false))
+        .collect();
+    files.sort();
+    if let Some(limit) = a.limit {
+        files.truncate(limit);
+    }
+    if files.is_empty() {
+        bail!("no PNG frames found in {}", a.dir.display());
+    }
+    let (mut masks_total, mut tiles_considered, mut written, mut unchanged, mut locked, mut failed) =
+        (0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
+
+    for (i, path) in files.iter().enumerate() {
+        let png = fs::read(path).with_context(|| format!("reading frame {}", path.display()))?;
+        let frame = decode_png(&png).with_context(|| format!("decoding frame {}", path.display()))?;
+        let reply = match worker::sam3_matte(&a.worker, &png, &a.prompt, a.threshold, a.mask_threshold, a.max_masks) {
+            Ok(r) => r,
+            Err(e) => {
+                eprintln!("[sam-ingest] {}: {e:#}", path.display());
+                failed += 1;
+                continue;
+            }
+        };
+        masks_total += reply.masks.len();
+        let scores: Vec<f64> = reply.masks.iter().map(|m| (m.score * 1000.0).round() / 1000.0).collect();
+        println!(
+            "frame {:>3}: {:<24} {} masks scores={:?}",
+            i,
+            path.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default(),
+            reply.masks.len(),
+            scores
+        );
+        let grid = hrc_core::tile_grid(&frame, tile)?;
+        let mut claimed = vec![false; grid.len()];
+        for (mi, m) in reply.masks.iter().enumerate() {
+            let mask_bytes = base64::engine::general_purpose::STANDARD
+                .decode(m.mask_png.as_bytes())
+                .with_context(|| format!("mask #{mi} mask_png is not base64"))?;
+            let mf = decode_png(&mask_bytes).with_context(|| format!("decoding mask #{mi} PNG"))?;
+            if mf.width != frame.width || mf.height != frame.height {
+                eprintln!("[sam-ingest] mask #{mi} size {}x{} != frame {}x{}", mf.width, mf.height, frame.width, frame.height);
+                failed += 1;
+                continue;
+            }
+            let mut tiles_this = 0usize;
+            for (ti, t) in grid.iter().enumerate() {
+                if claimed[ti] {
+                    continue;
+                }
+                // Any pixel with mask alpha >= 16 claims the tile for this (highest-score) mask.
+                let mut any = false;
+                'scan: for yy in t.y..t.y + t.height {
+                    for xx in t.x..t.x + t.width {
+                        if mf.rgba[(((yy * mf.width + xx) as usize) * 4)] >= 16 {
+                            any = true;
+                            break 'scan;
+                        }
+                    }
+                }
+                if !any {
+                    continue;
+                }
+                claimed[ti] = true;
+                tiles_this += 1;
+                tiles_considered += 1;
+                let Some(block) = frame.crop(t.x, t.y, t.width, t.height) else { continue };
+                let mut rgba = block.rgba;
+                for yy in 0..t.height {
+                    for xx in 0..t.width {
+                        let a = mf.rgba[(((t.y + yy) * mf.width + (t.x + xx)) as usize) * 4];
+                        let o = ((yy * t.width + xx) as usize) * 4 + 3;
+                        rgba[o] = a;
+                    }
+                }
+                let precut = hrc_core::Frame::from_raw(t.width, t.height, rgba);
+                let precut_png = hrc_core::io::encode_png(&precut)?;
+                let key = t.hash.to_hex();
+                let req = worker::CompileRequest {
+                    asset_id: &key,
+                    game_id: &a.game_id,
+                    tile_size: tile,
+                    scale,
+                    raw_png: &precut_png,
+                    backend: Some("native"),
+                    style: None,
+                    prompt: None,
+                };
+                match worker::compile_asset(&a.worker, &req) {
+                    Ok(ok) => {
+                        let info = WorkerInfo {
+                            backend: "sam3_litetext+native".into(),
+                            version: ok.version,
+                            elapsed_ms: ok.elapsed_ms,
+                            alpha_coverage: ok.alpha_coverage,
+                            notes: vec![format!(
+                                "SAM3-LiteText prompt={:?} score={:.4} area={} bbox={:?}",
+                                a.prompt, m.score, m.area, m.bbox
+                            )],
+                        };
+                        match store.set_hd(&key, &ok.hd_png, info)? {
+                            HdOutcome::Written => written += 1,
+                            HdOutcome::Unchanged => unchanged += 1,
+                            HdOutcome::Locked => locked += 1,
+                        }
+                    }
+                    Err(e) => {
+                        failed += 1;
+                        eprintln!("[sam-ingest] compile {key} failed: {e:#}");
+                    }
+                }
+            }
+            if tiles_this > 0 {
+                println!(
+                    "        mask #{mi} score {:.3} area {} bbox {:?}: {} tiles claimed",
+                    m.score, m.area, m.bbox, tiles_this
+                );
+            }
+        }
+        store.flush()?;
+    }
+    let st = store.stats();
+    println!(
+        "sam-ingest: {} frames | {} masks | {} tiles with SAM alpha | written {} unchanged {} locked {} failed {}",
+        files.len(), masks_total, tiles_considered, written, unchanged, locked, failed
+    );
+    println!(
+        "library  : {} assets | {} with hd | {} pending | {} auto_draft | {} manual_verified",
+        st.total, st.with_hd, st.pending, st.auto_draft, st.manual_verified
+    );
+    Ok(if failed > 0 { 1 } else { 0 })
 }
 
 fn cmd_conformance(a: ConformanceArgs) -> Result<i32> {

@@ -78,3 +78,82 @@ SDL_VIDEO_DRIVER=dummy  rust-dos.exe --no-config -d <copy> --debug-server 127.0.
 - 继续接 `hrc compile` 之前需要为 SWORD 设计输入/等待策略（长过场；目前看到 logo→黑→红底过场），确认菜单/开始游戏的按键。
 - 有了原生 320×200 帧，就可以正式开始 `hrc compile` 的采样：tile=16 → 20×13=260 块/帧（若用 32 → 10×7=70）。**尚未对 SWORD 生成资产库/HD**。
 - 备选：DOSBox-X 2026.12.01 也能跑 SWORD（未测），但我们已选择 rust-dos 路线。
+
+## 2026-12-19 续：采样 → 资产库 → SAM 蒙版 → 预览
+
+### 关键帧与交互
+
+在 rust-dos 里用 `hrc rustdos --boot-ms 30000` 直接到 30000ms，得到一张 **320×200 的插画对话页**（蓝色武士等，对话文字
+「妖魔有邪異之力保護…」）。在 30000ms 画面 `tap Enter` 后文本变化（说明点击/按键有效）。继续用 `scripts/_sword_press.py`
+（debug helper）在 30000ms 后重复 tap Enter + step，就看到更多插画：红底妖魔、楊承武庭院练剑等；到 emu 98600ms 仍在剧情
+对话（`work/sword/enterloopB_159.png`）。**还没走到游戏主菜单/可玩场景**；过场非常长。
+
+`scripts/hrc_remote.py` 是 hrc/1 的小命令行客户端（hello / step / shot / key / save / load），用于这些手动探索。
+
+### 采样与资产库
+
+从已保存的 320×200 native 帧中挑了 11 张到 `work/sword/frames_sample/`，然后：
+
+```powershell
+hrc ingest --game-id sword --assets assets\sword --dir work\sword\frames_sample --tile 32 --scale 4
+# -> 11 frames, 361 new blocks, library 361 assets pending
+hrc ingest ... --worker http://172.17.10.17:8787 --backend native
+# -> 361/361 written, 0 failed, 约 11.8s (GPU 服务器上的 worker native 后端)
+```
+
+⚠️ Windows 大小写不敏感：`assets\sword` 就是 `assets\SWORD`。资产库的 `raw/`、`hd/`、`meta.json` 被加在**原游戏目录里**
+（原游戏文件一个字节没改；`assets/SWORD` 仍是 rust-dos -d 用的源——但我们的运行副本在 `work/sword/rustdos/c`，不受影响）。
+`meta.json`: tile_size=32, scale=4, 361 assets（全员 auto_draft，hd 0.57MB）。
+pixels: 每帧 10×7=70 块（320×200）。
+
+### 预览
+
+在同一桥（boot 30000）上：
+
+```powershell
+hrc capture --container tcp://127.0.0.1:7802 --out work\sword\frames_30000 --frames 5   # 30000..30040ms，1 distinct（静态）
+hrc overlay --container tcp://127.0.0.1:7802 --assets assets\sword --actions "wait:1" --out preview\sword_sam
+# -> 2 frames rendered, 361 HD sprites in table, tile hits 140/140 (100%), mean 16.7ms
+```
+
+输出 `preview/sword_sam/{hd,raw,nearest}.png`（hd 1280×800）与 report.json。**HD 相比 nearest 只有 1.5% 像素差 >8
+（mean abs 0.74/255）**——与 moss 一样，目前只是边缘平滑级的提升，不是明显重绘。之前（SAM 写入前）在 30000 同状态用 native
+HD 预览曾为 72.9% 命中（因为步进到的 30050/30070 帧不在当时样本里）；把 `frames_30000`（0 新块——说明与样本相同）加进来并
+重跑后 100%。现在 `preview/sword`（旧 native 版）与 `preview/sword_sam`（SAM 蒙版写入后）都保留。
+
+### 整帧 SAM 蒙版 → tile HD（`hrc sam-ingest`）
+
+流程（`main.rs::cmd_sam_ingest` + `worker.rs::sam3_matte`）：
+
+1. 对每帧 PNG → `POST /sam3/matte {image_png, prompt, threshold=0.5, mask_threshold=0.5, max_masks=4}`；
+2. 返回的 masks 已按 score 降序；按 mask 对 `tile_grid(frame, 32)` 做像素命中（mask red ≥16）；每个 tile 只被最高分 mask 认领；
+3. 对认领的 tile 构造 **pre-cut RGBA**：RGB=原块，alpha=该像素的 mask 值；encode PNG；
+4. `POST /compile`（backend native）：worker 的 `extract_matte` 看到 alpha<250 → 走 `precut_alpha` → bleed + 平滑放大；
+5. `AssetStore::set_hd` 写 `hd/<hash>.png`，WorkerInfo.backend=`sam3_litetext+native`，notes 带 prompt/score/area/bbox；
+6. flush meta。
+
+实测（`--limit 3`：after_enter_30600, emu_20000, emu_30000）：
+
+```
+frame 0 after_enter_30600: 4 masks [0.914, 0.875, 0.703, 0.566]
+   #0 bbox[68,8,138,105] area3210 -> 9 tiles
+   #1 bbox[113,25,233,139] area5397 -> 13 tiles
+   #2 ... -> 1 tile
+frame 1 emu_20000: 0 masks
+frame 2 emu_30000: 4 masks (same bboxes) -> 23 tiles
+sam-ingest: 3 frames | 8 masks | 46 tiles claimed | written 26 unchanged 20 locked 0 failed 0
+```
+
+之后 meta 统计：`sam3_litetext+native` **23** 个资产、`native` **338** 个（同帧重复 tile 只算一个 hash）。
+（用 0.5 的 threshold + prompt `character`；emu_20000 的红色对话画面没被分出来。）
+
+命令：
+```powershell
+hrc sam-ingest --game-id sword --assets assets\sword --dir work\sword\frames_sample ^
+    --worker http://172.17.10.17:8787 --prompt character --threshold 0.5 --mask-threshold 0.5 --max-masks 4 --limit 3
+```
+`--limit` 可去掉；对全部 11 帧也可以跑（每帧约 0.5s 推理 + tile compile）。
+
+**边界**：SAM 仅用于整帧找到 mask；tile 层还是 native 的 alpha 平滑放大。没有用 SAM 的时序/video 记忆。蒙版质量
+没有 ground truth 校验，仅以 score/bbox 目视；`character` 在 SWORD 30000 帧分出 4 个候选，可信度中上。
+下一步可以对 `work/sword/enterloopB_159.png` 等更多插画采样并调 prompt/阈值。

@@ -22,7 +22,7 @@
 | Python Worker：蒙版 → 平滑放大 → 透明 PNG | ✅ native 后端 1173/1173 成功，0 失败 | `hrc compile` |
 | 运行期零 AI 哈希查表合成 | ✅ 场景命中率 100%（80 块/帧）；400 帧压测均值 **3.54 ms**，约 **282 FPS**（640×480，CPU） | [preview/bench.json](preview/bench.json) |
 | `auto_draft` / `manual_verified` 锁 | ✅ 外部修改 HD PNG → 自动锁定 + 同进程热重载 | [scripts/hot_reload_demo.py](scripts/hot_reload_demo.py) · [preview/hot_reload/result.json](preview/hot_reload/result.json) |
-| 自动化测试 | ✅ Rust 31 项 + Python 17 项 | `cargo test --workspace`；`python -m unittest discover -s worker/tests` |
+| 自动化测试 | ✅ Rust 31 项 + Python 19 项 | `cargo test --workspace`；`python -m unittest discover -s worker/tests` |
 | 真实 DOSBox Staging 适配器 | 🧭 已完成源码级调研 + Hook 设计，尚未实现（上游缺 save state / 输入 / framebuffer 接口） | [docs/DOSBOX_ADAPTER.md](docs/DOSBOX_ADAPTER.md) |
 | SAM 3.1 / VTracer 可选后端 | 🧩 适配代码已写，本机未安装权重/依赖，未实测 | [worker/README.md](worker/README.md) |
 
@@ -45,7 +45,29 @@
   返回蒙版 PNG/score/bbox；/health 的 `backends.sam3_litetext.available=true`）。
   官方 `facebook/sam3.1` 是 gated 且服务器上没找到 HF token（403）；用 ungated 的 **SAM3-LiteText-S0**（2.1GB）实测：
   640×480 moss_knight 截图 `prompt="character"` + threshold 0.5 → 1 个 score 0.785 的蒙版精确框住骑士，冷加载约 1s、推理约 0.4s，峰值 VRAM 1.49GB。
-  详见 [docs/SAM_VARIANTS.md](docs/SAM_VARIANTS.md)、[work/sam_worker_test/](work/sam_worker_test/)。**尚未接进 `hrc compile` 的资产流程**。
+  详见 [docs/SAM_VARIANTS.md](docs/SAM_VARIANTS.md)、[work/sam_worker_test/](work/sam_worker_test/)。现已通过 `hrc ingest` / `hrc sam-ingest` 接入资产流程（见下）。
+
+### 2026-12-19 续 2：SWORD 的资产库、SAM 蒙版接入与预览
+
+- **SWORD 资产库已产出**：`assets/SWORD/`（Windows 大小写不敏感，`assets/sword` 同一目录；在原游戏文件旁新增 `raw/`、`hd/`、
+  `meta.json`，原游戏文件未改）。`hrc ingest --game-id sword --assets assets\sword --dir work\sword\frames_sample --tile 32 --scale 4`
+  从 11 张 native 320×200 采样帧（`work/sword/frames_sample/`：logo→黑屏→红底→对话框→人物/庭院插画）得到 **361 个唯一块**；
+  再经远端 GPU worker native 后端 **361/361 编译成功**（约 11.8 s，`hd/` 共 0.57MB）。**tile=32、scale=4**（10×7 块/帧）。
+- **预览**：`hrc overlay --container tcp://127.0.0.1:7802 --assets assets\sword --actions "wait:1" --out preview\sword_sam`
+  → 1280×800，`tile hits 140/140 (100%)`，mean 16.7ms/帧 → [preview/sword_sam/hd.png](preview/sword_sam/hd.png)
+  （同目录有 raw.png / nearest.png / report.json）。注意：HD 与 nearest 只有 **1.5%** 像素相差 >8/255（平均 0.74）——
+  仍是“边缘平滑”级别，不是肉眼很明显的美术重绘。
+- **整帧 SAM 蒙版已接进编译**：新增 `hrc sam-ingest`（`crates/hrc-cli/src/main.rs`、`worker.rs::sam3_matte`）。
+  按帧调用 GPU worker `POST /sam3/matte` → 取最高分蒙版 → 与 32×32 tile 相交的块用蒙版 alpha 做 **pre-cut RGBA** →
+  发 `/compile`（worker 识别 `precut_alpha`，只做 bleed+平滑放大）→ `set_hd(worker.backend="sam3_litetext+native")`。
+  实测（`--limit 3 --prompt character --threshold 0.5 --max-masks 4`）：3 帧 8 个 masks（scores 0.914/0.875/0.703/0.566）、
+  46 次 tile 命中、written 26 / unchanged 20 / failed 0。之后库中 **23 个资产**是 `sam3_litetext+native`（SAM 蒙版），338 个是 `native`；
+  同帧多 mask 的重复 tile 已按最高分 mask 认领去重（跨帧重复 hash 仍是同一资产）。输入 `work/sword/frames_sample/emu_30000.png` 时 mask #0 score 0.914 area 3210 bbox[68,8,138,105]（9 tiles），
+  #1 score 0.875 area 5397 bbox[113,25,233,139]（13 tiles），#2 score 0.703（1 tile）。
+- 可复现命令：
+  `hrc ingest --game-id sword --assets assets\sword --dir work\sword\frames_sample --tile 32 --scale 4 --worker http://172.17.10.17:8787 --backend native`
+  → `hrc sam-ingest --game-id sword --assets assets\sword --dir work\sword\frames_sample --worker http://172.17.10.17:8787 --prompt character --threshold 0.5 --max-masks 4 --limit 3`
+  → 启动 `hrc rustdos … --boot-ms 30000` 后 `hrc overlay … --assets assets\sword --actions "wait:1" --out preview\sword_sam`。
 
 ---
 

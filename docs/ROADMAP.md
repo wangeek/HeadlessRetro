@@ -103,3 +103,20 @@ python scripts/hot_reload_demo.py
   （torch 2.11.0+cu128 / torchvision 0.26+cu128 / transformers 5.27.1；`use_kernels=False` 必须；官方 SAM3.1 仍 gated + 无 token。）
 - **还没做**：整帧 SAM mask → 切块 → HD PNG → `set_hd` 的 compile 接线；SWORD 的输入/等待策略与采样；conformance 输入检查的适配；
   DOSBox-X hook（降为备选，源码仍未下载成功）。**用户还在问如何在那台机器上获取 HF token。**
+
+## 2026-12-19 续 3（SWORD 资产库 · SAM 蒙版接进编译 · 预览）
+
+- 新命令 **`hrc ingest`**（PNG 帧目录 → 块去重 raw → 可接 `--worker` 编译）：SWORD 的 11 张 native 320×200 采样
+  (`work/sword/frames_sample/`) → **361 个唯一块**（tile=32, scale=4，70 块/帧）；经远端 GPU worker native 后端
+  **361/361 成功**（约 11.8s，hd 0.57MB）。库是 `assets/SWORD/`（= `assets/sword`，Windows 大小写不敏感；
+  raw/hd/meta.json 加在原游戏目录内，原游戏文件未改）。
+- 新命令 **`hrc sam-ingest`**：逐帧 POST `/sam3/matte`（SAM3-LiteText, prompt `character`）→ masks → 最高分 mask 认领 32×32 tile →
+  tile 的 pre-cut RGBA（alpha=mask）→ worker `/compile`（precut_alpha 路径）→ `set_hd(backend="sam3_litetext+native")`。
+  实测 `--limit 3`：3 帧、8 masks（scores 0.914/0.875/0.703/0.566）、46 tile hits、written 26/unchanged 20/failed 0；
+  meta 最终 **23 个 sam3_litetext+native + 338 个 native** 资产。
+- 预览：`hrc rustdos --boot-ms 30000` 的插画对话帧 → `hrc overlay --assets assets\sword --actions "wait:1" --out preview\sword_sam`
+  → 1280×800，**tile hits 140/140（100%）**，mean 16.7ms/帧。HD vs nearest：1.5% 像素 >8（mean 0.74）→ 仍是平滑边缘级，
+  不是明显重绘。输出 `preview/sword_sam/{hd,raw,nearest,report}`。
+- 交互：在 30000ms 插画帧上 tap Enter → 文字推进（输入有效）；`scripts/_sword_press.py` 连续 tap Enter+step 到了 98600ms 仍处于
+  剧情对话（红底妖魔 → 楊承武庭院等插画），**还没走到主菜单/可玩场景**。新增 `scripts/hrc_remote.py`（hrc/1 小客户端）。
+- 仍待：找到 SWORD 主菜单/可玩状态（需更多采样或查按键）、更多帧的 SAM 采样、HD 效果还属边缘平滑级（是否要引入真正矢量/Trace 另议）。

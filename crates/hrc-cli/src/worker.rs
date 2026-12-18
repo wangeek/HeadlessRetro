@@ -236,3 +236,64 @@ pub fn compile_asset(base: &str, req: &CompileRequest<'_>) -> Result<WorkerCompi
         notes: reply.notes,
     })
 }
+
+// ---------------------------------------------------------------------------
+// Frame-level SAM3-LiteText matte endpoint (GPU worker, optional)
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct SamMask {
+    pub score: f64,
+    #[serde(default)]
+    pub bbox: Vec<i64>,
+    #[serde(default)]
+    pub area: u64,
+    #[serde(default)]
+    pub mask_png: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Default)]
+pub struct SamMatteResult {
+    #[serde(default)]
+    pub ok: bool,
+    #[serde(default)]
+    pub error: Option<String>,
+    #[serde(default)]
+    pub masks: Vec<SamMask>,
+    #[serde(default)]
+    pub timings_ms: Option<serde_json::Value>,
+    #[serde(default)]
+    pub vram_peak_gb: Option<f64>,
+}
+
+/// POST /sam3/matte: a full screenshot + text prompt -> binary masks (png).
+pub fn sam3_matte(
+    base: &str,
+    image_png: &[u8],
+    prompt: &str,
+    threshold: f64,
+    mask_threshold: f64,
+    max_masks: usize,
+) -> Result<SamMatteResult> {
+    let url = format!("{}/sam3/matte", base.trim_end_matches('/'));
+    let body = json!({
+        "protocol": 1,
+        "image_png": base64::engine::general_purpose::STANDARD.encode(image_png),
+        "prompt": prompt,
+        "threshold": threshold,
+        "mask_threshold": mask_threshold,
+        "max_masks": max_masks,
+    });
+    let bytes = serde_json::to_vec(&body)?;
+    let (status, reply_body) = http_json("POST", &url, Some(&bytes), Duration::from_secs(600))?;
+    let preview = String::from_utf8_lossy(&reply_body[..reply_body.len().min(300)]).to_string();
+    let reply: SamMatteResult = serde_json::from_slice(&reply_body)
+        .with_context(|| format!("SAM worker answered non-JSON (HTTP {status}): {preview}"))?;
+    if status != 200 || !reply.ok {
+        bail!(
+            "SAM3-LiteText worker rejected the request (HTTP {status}): {}",
+            reply.error.unwrap_or_else(|| "unknown error".into())
+        );
+    }
+    Ok(reply)
+}
