@@ -138,7 +138,7 @@ assets/<game>/hd/<hash>.png
 
 ## 4. hrc-protocol：一个 trait，三种传输
 
-- `headless_container.rs`（`messages.rs`）定义 `HeadlessContainer: Send`：7 个方法，其中 5 个是原语（read/send/step/save+load/inject），另两个是 `hello`、`ping`。
+- `messages.rs` 定义 `HeadlessContainer: Send`：7 个方法，其中 5 个是原语（read/send/step/save+load/inject），另两个是 `hello`、`ping`。
 - 所有返回都是 wire 结构（`FramePayload` 的 rgba 已 base64）→ 同一实现既可以本地调用也可以 TCP。`RemoteContainer` 就是 trait 的 TCP 实现。
 - `server.rs`：`serve_io(reader, writer, container)`（每行一个 JSON 请求↔响应），`serve_stream`，`serve_tcp`（每连接一个线程，`Arc<Mutex<Box<dyn HeadlessContainer>>>` 共享唯一的一台机器）。
 - 错误信封：`{"error":{"code":"bad_request"|"container_error"|"encode_error","message":"..."}}`。
