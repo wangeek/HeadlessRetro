@@ -28,6 +28,17 @@
 
 > 冷启动编译（36 状态 → 1173 块 → Worker 全量 HD）在本机约 **29 秒**，其中爬取 10.2 秒，Worker 1173 次 `/compile` 约 16 秒。算力全部在编译期消耗；运行期只做整数倍最近邻底图 + 按哈希叠画。
 
+### 2026-12-19 续：真实 DOS 样本、rust-dos、GPU 服务器
+
+- **RICHW（幻想世界）** 已放在 `assets/RICHW`：真实 EGA 640×350 繁体中文大富翁式游戏。DOSBox-X 2026.12.01 可正常启动到标题画面
+  （[启动截图](work/richw/dosboxx_boot.png) · [docs/RICHW.md](docs/RICHW.md)）；DOSBox-X 的 5 原语 Hook 尚未落地。
+- **rust-dos v1.10.2** 已实测：其 HTTP debug server / 确定性模式 / savestate 的 API 与 hrc/1 几乎一一对应，但本机上 RICHW 的
+  EGA 640×350 画面显示错乱（[证据](work/richw/rustdos/screen_16000.png)），暂不能作为本游戏容器；详见 [docs/RUSTDOS_EVAL.md](docs/RUSTDOS_EVAL.md)。
+- **GPU 服务器**：RTX 4060 8GB 上已建 conda py3.12 环境，torch 2.11.0+cu128 可用（先装 cu132 不可用，改装 cu128 成功）。
+  官方 `facebook/sam3.1` 是 gated 且服务器上没找到 HF token（403）；已下载并跑通 ungated 的 **SAM3-LiteText-S0**（2.1GB）：
+  在 640×480 的 moss_knight 截图上 `text="character"` → 1 个 score 0.785 的蒙版精确框住骑士；bf16 单图约 0.4s，峰值 VRAM 1.49GB。
+  结果：[docs/SAM_VARIANTS.md](docs/SAM_VARIANTS.md)、[蒙版可视化](work/richw/sam3lt_character_vis.png)。尚未接入 worker 的 HTTP 协议。
+
 ---
 
 ## 快速开始

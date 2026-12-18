@@ -62,3 +62,25 @@ python scripts/hot_reload_demo.py
 4. **运行期**：如果目标 320×200@4x 或更大，可把合成器做成行/块级快路径或 GPU 叠图（当前 CPU 640×480 已经 ~280 FPS）；
    宿主 runtime 加`--watch` 播放循环（目前 `hrc overlay` 是一次 tour 然后退出；`OverlayRuntime` API 本身可循环调用/热刷新）。
 5. **Step 5**：QEMU QMP 适配器（先做 screenshot + stop/cont + input），86Box 再看其远程接口是否可行。
+
+---
+
+## 2026-12-19 续（真实 DOS 样本 + GPU 服务器）
+
+- **RICHW（幻想世界）** 放进 `assets/RICHW/`：22 个文件 / 0.52 MB，`PLAY.BAT` → `RICHVGA.EXE`；EGA 640×350 16 色，
+  繁体中文大富翁式棋盘游戏。DOSBox-X 2026.12.01 Windows portable 用 `work/richw/dosbox-x.conf` 已成功启动到
+  「歡迎進入幻想世界，請輸入遊戲人數（1~4）」画面（`work/richw/dosboxx_boot.png`）。详见 [RICHW.md](RICHW.md)。
+  → Step 1 的“真实游戏”素材到位；**下一步仍是在 DOSBox-X v2026.12.01 源码上加 `hrchook`**（源码下载受网络影响尚未拿到）。
+- **rust-dos v1.10.2 已实测**：其自带 HTTP debug server 覆盖截图/输入/状态/确定性 resume/savestate，几乎就是 hrc/1 的现成实现；
+  但 RICHW 在 rust-dos 里 EGA 640×350 画面为乱码（`work/richw/rustdos/screen_16000.png`），暂不能作为此游戏的容器。详见 [RUSTDOS_EVAL.md](RUSTDOS_EVAL.md)。
+- **GPU 服务器**（gyl@172.17.10.17，Ubuntu 20.04，RTX 4060 8GB，driver 570.181）：新建 `~/hrc_tools/samenv`（Python 3.12）。
+  踩坑：pip 默认装的 torch 2.16+cu132 在这台 driver 上 `cuda.is_available()==False`；改装 torch 2.11.0+cu128（aliyun PyTorch 镜像并行下载）后
+  CUDA 可用。
+  服务器上**未找到 HF token**（`~/.cache/huggingface/token` 不存在，`huggingface-cli whoami` 未登录，环境变量/配置无），
+  `facebook/sam3.1` 与 `facebook/sam3` 在 hf-mirror 返回 403（gated）→ 官方 SAM 3.1 尚未安装/实测。
+  已从 hf-mirror 下载 ungated `vil-uob/sam3-litetext-s0`（SAM3 + MobileCLIP 轻量文本编码器，2.117GB）并在 640×480 的 `preview/play/hd.png` 上跑通：
+  `text="character"` → threshold 0.5 得 1 个 score 0.785 的蒙版（bbox 68,343–103,416 = 骑士），bf16 单图约 0.4s（加载约 1.1s），峰值 VRAM 1.49GB。
+  `text="knight"` 的 logits 高但 presence 为负，默认 threshold 0.5 不出蒙版；`tree/moon` 需要更低 threshold。
+  详见 [SAM_VARIANTS.md](SAM_VARIANTS.md)；蒙版可视化 `work/richw/sam3lt_character_vis.png`。**还没有接进 worker 的 HTTP 协议**。
+- 下一步：(a) 拿到 DOSBox-X 源码后加 hook；(b) 把 SAM3-LiteText 适配进 `hrc_worker`（按整帧/区域而非 16×16 tile），
+  在服务器上开 0.0.0.0:8787 直连；官方 SAM3.1 等用户给 gated token 或授权；(c) 如 rust-dos 修掉 EGA 渲染，再评估其 HTTP 桥。

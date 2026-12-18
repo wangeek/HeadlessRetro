@@ -1,0 +1,22 @@
+rust-dos 1.10.2 started 2026-12-19 00:10:28
+[CONFIG] 16 MB of memory (the default for a 486)
+[CONFIG] A 486 (the default)
+[CONFIG] General MIDI with the Ultrasound patches built into rust-dos
+[SERIAL] COM1 at 3F8h, IRQ 4: mouse
+[SERIAL] COM2 at 2F8h, IRQ 3: modem
+[PRINTER] LPT1 at 378h: PDF documents
+[AUDIO] Sound output: the null output
+[DISPLAY] SDL renderer software (no OpenGL 3: the dummy video driver)
+[CONFIG] No configuration file loaded. Saving is disabled.
+[DETERMINISTIC] Clock from 1995-04-11 12:34:56, 30000 cycles
+[SYSTEM] Shell Loaded. Ready.
+[BATCH] Queueing C:\AUTOEXEC.BAT (24 bytes)
+[MAIN] Processing Command: ECHO OFF
+[MAIN] Processing Command: RICHVGA.EXE
+[MAIN] COMMAND.COM's transient part stands in at 9504
+[DOS] Loading RICHVGA.EXE (165758 bytes)
+[DOS] Loaded. Entry CS:IP = 2BB0:0010
+[DEBUG] Heap starts at 9FFF
+[DOS] Resize 05AA to FFFF paras -> Err 08 (BX 9A55)
+[DOS] Alloc 0010 paras failed (max free 0000)
+[BIOS] Switch to EGA Graphics Mode (640x350 16-color)

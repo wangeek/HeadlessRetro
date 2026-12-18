@@ -15,6 +15,8 @@ __pycache__/
 /preview/hot_reload/library/
 *.tmp
 .hrc-temp/
+# regenerated copy of the user-supplied RICHW game used by the rust-dos test
+/work/richw/rustdos/c/
 
 # local editor / OS noise
 .DS_Store
