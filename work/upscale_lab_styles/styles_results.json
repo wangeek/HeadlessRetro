@@ -1,0 +1,59 @@
+{
+  "moss_play": {
+    "xbrz": {
+      "seconds": 0.09
+    },
+    "vtracer_after_scalefx": {
+      "svg_chars": 296488,
+      "seconds_svg": 0.16,
+      "seconds_raster": 0.16
+    },
+    "anime6b": {
+      "seconds": 0.14,
+      "vram_peak_gb": 0.17,
+      "shape": [
+        480,
+        640,
+        3
+      ]
+    }
+  },
+  "moss_title": {
+    "xbrz": {
+      "seconds": 0.09
+    },
+    "vtracer_after_scalefx": {
+      "svg_chars": 421852,
+      "seconds_svg": 0.21,
+      "seconds_raster": 0.17
+    },
+    "anime6b": {
+      "seconds": 0.0,
+      "vram_peak_gb": 0.17,
+      "shape": [
+        480,
+        640,
+        3
+      ]
+    }
+  },
+  "richw_avatar": {
+    "xbrz": {
+      "seconds": 0.2
+    },
+    "vtracer_after_scalefx": {
+      "svg_chars": 1568888,
+      "seconds_svg": 4.08,
+      "seconds_raster": 0.67
+    },
+    "anime6b": {
+      "seconds": 0.34,
+      "vram_peak_gb": 2.59,
+      "shape": [
+        1400,
+        2560,
+        3
+      ]
+    }
+  }
+}

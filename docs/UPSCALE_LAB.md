@@ -66,3 +66,66 @@
 - VTracer：服务端 `~/hrc_tools/samenv`（vtracer 1.0.0 + cairosvg 2.9.1），`vtracer_compare.py`。
 - ESRGAN：服务端 spandrel 0.4.2 + 下载到 `upscale_cmp/models/` 的两个权重，`esrgan_compare.py`。
 - 对比图：`build_comparison.py`（本地，需要 Pillow）。
+
+---
+
+## 第二轮：跨图形风格对比（RICHW 头像界面 + moss_knight）+ “毛刺”根因
+
+### 拿到的 RICHW 带头像的界面
+
+用 `hrc rustdos --game-dir work\richw\rustdos\c --bind 127.0.0.1:7802 --game-id richw --boot-ms 2000` 启动 RICHW 的桥，然后用
+`scripts/hrc_remote.py` 走真实输入（全程用 rust-dos 的 `/api/input/key`，不是 P图）：
+
+- emu 2000ms：只有背景；7900ms 标题「大富翁環遊世界」出现；15900ms 标题；20900ms 棋盘 +「歡迎進入幻想世界！」；
+- 22900ms 出现「請輸入遊戲人數（1~4）」→ `key 1` → step 30 帧 → `key Enter` → step 200 帧；
+- **frame 2520（25200ms）：人物头像选择界面**——四个头像（眼镜男 / 红发女 / 刺猬头男孩 / 长发女孩），
+  「請第一位遊戲者選擇代表人物及顏色（1～4）」，编号色块 1-4 和底部功能键提示。
+- 该帧经 hrc/1 `read_frame` 原样保存为 `work/richw/shot_after_enter2.png`（640×350）；复制为
+  `preview/upscale_lab/styles/richw_avatar/raw.png` 与 `preview/upscale_lab/richw_avatar_raw_640x350.png`。
+  RICHW 的原生画面是 **640×350 EGA 16 色、含大量有序抖动**；`hrc rustdos` 报 640×350（没有被 2× 放大），桥直接给出该分辨率。
+- moss_knight 用 `preview/play/raw.png`（160×120，主游戏画面）与 `preview/title/raw.png`（160×120，标题）；
+  4× 目标：RICHW 头像页 640×350 → 2560×1400，两个 moss_knight 帧 160×120 → 640×480。
+
+### 第二轮方法（都在对应原生分辨率上做 4×）
+
+`nearest`、`ScaleFX-rs 9×→Lanczos 4×`、`xBRZ 4×`、`ScaleFX 4×→VTracer spline`、`RealESRGAN_x4plus_anime_6B`（spandrel，CUDA）。
+每个风格目录：`preview/upscale_lab/styles/<richw_avatar|moss_play|moss_title>/`：
+`raw.png`、`nearest.png`、`scalefx.png`、`xbrz.png`、`vtracer_after_scalefx.png`、`esrgan_anime6b.png`、`overview.png`、`detail_*.png`。
+耗时（服务器）：anime6B 在 RICHW 2560×1400 上 **0.34s、峰值 2.59GB VRAM**，在 moss 上 0.14s / 0.17GB；
+xBRZ RICHW 0.2s、moss 0.09s；VTracer（对 ScaleFX 4×）RICHW 4.1s SVG + 0.7s raster，moss 0.16s+0.16s。
+数据：[styles_results.json](../preview/upscale_lab/styles/styles_results.json)。
+
+### 观察：规律与 SWORD 那张一致，但每个风格的“痛点”不同
+
+| 风格 | ScaleFX / xBRZ | ScaleFX→VTracer | anime6B（社区 ESRGAN） |
+|---|---|---|---|
+| **RICHW 头像页**（640×350，EGA 16 色 + 大量 1px 抖动） | **最佳保真**：文字、美元数字、头像轮廓清晰圆滑，抖动纹理保留；ScaleFX 与 xBRZ 很接近，ScaleFX 略圆润 | 也很干净，稍更矢量；汉字个别笔画形状更“设计化”，仍可读 | 明显把背景/头发抖动抹成大片色块、发丝变糊；脸更圆滑但**丢掉原有像素纹理**，像现代重绘；文字和数字保留了 |
+| **moss_knight 主画面**（160×120，渐变异色天空 + 抖动 + 小精灵） | 优秀：边缘圆滑，dither 保留，有像素画味；两者都稳 | 更 vectory、色块更平；迷你角色的表情/像素细节略被简化 | 天空渐变非常平滑、像重绘的现代插画；dither 消失、云/月亮/角色都换了一种风格；HUD 字形也被重塑 |
+| **moss_knight 标题**（160×120，大号字标 + 抖动） | 好：大字标圆滑、抖动保留，清晰 | 好，字标风格更平滑 | 丢掉背景抖动、云等变成光滑色块；字标更粗更圆 |
+
+**结论**：跨三种风格，**`ScaleFX`（或 `xBRZ`）是唯一始终保真、低风险的默认**；`ScaleFX→VTracer` 是干净的矢量变体，
+适合想要“平滑线条”的 logo/大色块，但会轻微重设计笔画。**anime6B 的风格漂移随素材而变**：在 SWORD 上抹掉眼睛、
+在 RICHW 上抹掉抖动和发丝、在 moss 上把 dither 变平滑渐变：它产出“更好看”的现代 HD，但**不是保真放大**；
+只能作为可选精修分支（人工验收后用 manual_verified 锁定）。RICHW 尤其说明：**大量 dither 的 EGA 画面不适合当前 tile/alpha 路线**，
+整帧 ScaleFX/xBRZ 会明显更忠实地保留下原画质感。
+
+### “先 upscale 再抠图”的毛刺：是我后处理 alpha 的 bug，已修
+
+你说得对：ScaleFX+Lanczos / VTracer spline 的 RGB 本体没有毛刺。问题出在我生成透明 cutout 的那一步：
+
+```python
+# 之前（work/upscale_methods/build_comparison.py）：
+mask_hd = mask.resize((W, H), Image.Resampling.BICUBIC).point(lambda v: 255 if v > 127 else 0)
+#  ^ bicubic 本来给了软 alpha，我又把它阈值化回 0/255 二值 → 边缘重新变成台阶 = 看到的毛刺
+```
+
+**修复**：删掉 `.point(...)`，直接把 bicubic 放大的 mask 当 alpha（0..255 soft alpha）。
+100 万像素的 cutout 里，之前 alpha 只有 2 个级别（0/255）；现在 **172 个 alpha 级别、10,779 个半透明像素**；
+重新生成的 `preview/upscale_lab/anime6b_then_matte_checkerboard.png`、`esrgan_anime6b_then_matte_mask1.png`、
+`scalefx_then_matte_mask1.png`、`vtracer_after_scalefx_then_matte_mask1.png` 边缘已平滑。
+对照图：[preview/upscale_lab/matte_soft_vs_hard.png](../preview/upscale_lab/matte_soft_vs_hard.png)
+（左 = 旧的硬阈值毛刺，右 = 修复后的软 alpha）。
+
+注意：软 alpha 解决的是台阶/毛刺；如果 upscale 后的 alpha 直接取整帧放大的 RGB，半透明边缘仍可能带出原本的背景色
+（“彩色描边”）。要消掉它需要在 HD 上做去污/premultiply 或先求干净 matte；那是下一步可选精修。就你指出的“毛刺”而言，
+**放大器的 RGB 没有退步，确实是我阈值化 alpha 的错，已更正并重生成。**

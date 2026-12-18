@@ -274,6 +274,15 @@ HeadlessRetro/
   （`preview/upscale_lab/*_then_matte_mask1.png`）。多条方案及源码保留在 `scripts/upscale_lab/`；**worker/CLI 的 `/compile` 仍是旧的 tile 路径**，
   “整帧 HD 资产（整帧 hash → 1 张 PNG）”模式尚未实现（下一步建议）。
 
+### 2026-12-19 续 4：跨风格对比（RICHW 头像页 / moss_knight）+ soft-alpha 修复
+
+- 已用 rust-dos 真实输入走到 **RICHW 人物头像选择界面**（frame 2520，640×350 EGA 16 色）：`work/richw/shot_after_enter2.png`。
+- 在 `preview/upscale_lab/styles/{richw_avatar,moss_play,moss_title}/` 各跑了 5 条 4× 路线（nearest / ScaleFX / xBRZ /
+  ScaleFX→VTracer / anime6B）：跨风格结论 **ScaleFX 或 xBRZ 最稳保真**；`ScaleFX→VTracer` 更矢量；**anime6B 风格漂移随素材而变**
+  （SWORD 抹眼睛、RICHW 抹 dither/发丝、moss 天空变平滑渐变）→ 可选精修，不作默认。详见 [docs/UPSCALE_LAB.md](docs/UPSCALE_LAB.md)。
+- **修复 “先 upscale 再抠图” 的毛刺**：不是放大器的错，是我把 bicubic 的软 mask 又阈值化成 0/255 了。
+  现在直接使用 172 级软 alpha（10,779 个半透明像素）；cutout 已重生成；对照 `preview/upscale_lab/matte_soft_vs_hard.png`。
+
 ## 许可
 
 MIT（本仓库原创代码）。引用的上游项目（DOSBox Staging、DOSBox-X、SAM 3.1、VTracer…）各有自己的许可，见 [docs/RESEARCH.md](docs/RESEARCH.md)。

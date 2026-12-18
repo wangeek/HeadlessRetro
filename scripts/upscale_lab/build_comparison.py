@@ -45,7 +45,10 @@ for name, im in candidates.items():
 # character_mask_1.png = the best big "character" mask (score 0.875) for the exact raw.png.
 mask = Image.open(SAM / "character_mask_1.png").convert("L")
 assert mask.size == raw.size
-mask_hd = mask.resize((W, H), Image.Resampling.BICUBIC).point(lambda v: 255 if v > 127 else 0)
+# Soft alpha: keep the bicubic result as 0..255 grayscale and use it directly as
+# alpha.  Thresholding it to 0/255 (the first version) turned the AA ramp back
+# into a hard staircase — that was the visible jaggies on the cutouts.
+mask_hd = mask.resize((W, H), Image.Resampling.BICUBIC)
 for src_name in ("esrgan_anime6b", "scalefx", "vtracer_after_scalefx"):
     src = candidates[src_name]
     rgba = src.copy()

@@ -59,3 +59,13 @@ PY
 **整帧无 matte 的 `ScaleFX`（或 `xBRZ`）是最稳的保真路线；`ScaleFX→VTracer spline` 是更“矢量”的变体；
 直接 1×→VTracer 会把文字毁掉；anime6B 有现代 HD 感但会抹掉角色眼睛；NMKD 有伪影。**
 分割/抠图对整帧画质不是必需；它只在需要透明、可复用的 sprite 资产时才有意义（可以做 “先 upscale 再加 SAM alpha”）。
+
+## 第二轮（跨风格）文件
+
+第二轮在 `RICHW 头像页` + `moss_knight play/title` 上重复对比（结果 `preview/upscale_lab/styles/`）：
+
+- `make_4x.py` —— 本地把 ScaleFX 9× 结果 Lanczos 到 4×（三张图：`work/upscale_lab_inputs/*_raw.png`）。
+- `styles_server.py` —— 服务器：raw→xBRZ 4×、raw→anime6B（spandrel）、scalefx4x→VTracer；写 `styles_results.json`。
+- `build_style_sheets.py` —— 本地生成每个风格的 `overview.png` 与 `detail_*.png`。
+- `matte_alpha_compare.py` —— 重生成并对比 **hard alpha（旧 bug）vs soft bicubic alpha（修复）** → `preview/upscale_lab/matte_soft_vs_hard.png`。
+- 输入在 `work/upscale_lab_inputs/`；其中 `richw_avatar_raw.png` = `work/richw/shot_after_enter2.png`（用 rust-dos 真实输入 `key 1 → Enter` 后 frame 2520 的 640×350 截图）。
