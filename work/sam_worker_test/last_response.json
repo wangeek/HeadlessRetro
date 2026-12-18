@@ -56,7 +56,7 @@
   ],
   "timings_ms": {
     "load": 945,
-    "inference": 572
+    "inference": 568
   },
   "vram_peak_gb": 1.493,
   "device": "cuda:0",

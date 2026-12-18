@@ -25,3 +25,8 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# standalone upscaler build targets
+/work/upscale_methods/scalefx-rs/target/
+/scripts/upscale_lab/scalefx-rs/target/
+

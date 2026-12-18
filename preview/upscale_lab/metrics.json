@@ -1,0 +1,61 @@
+{
+  "nearest": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 95,
+    "note": "baseline"
+  },
+  "current_hrc_tile_sam": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 1932
+  },
+  "scalefx": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 19483
+  },
+  "xbrz": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 2003
+  },
+  "vtracer_direct": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 13310
+  },
+  "vtracer_after_scalefx": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 23364
+  },
+  "esrgan_anime6b": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 87093,
+    "model": "hlky/RealESRGAN_x4plus_anime_6B"
+  },
+  "esrgan_nmkd": {
+    "size": [
+      1280,
+      800
+    ],
+    "unique_rgba_colors": 198645,
+    "model": "gemasai/4x_NMKD-Superscale-SP_178000_G"
+  }
+}

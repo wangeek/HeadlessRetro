@@ -261,6 +261,19 @@ HeadlessRetro/
 - 没有 LLM 策略的自主游玩 Agent（Step 4 的“AI Agent”部分）；当前是确定性的动作集 + BFS 状态树，已经验证 `save_state/load_state` 搜索闭环与去重。
 - `meta.json` 假定一个写入方（编译器）；运行期会为自动锁定写回 meta。并发多进程写入时只对「锁定」做了合并保护，没有文件锁。benchmark 是合成器的局部渲染耗时，不含模拟器/解码/显示。
 
+### 2026-12-19 续 3：放大路线对比（整帧不抠图路线）
+
+按“像素画 → 干净矢量平滑线条”的建议，用 `preview/sword_sam/raw.png`（320×200）做了一轮 1280×800 实测：
+脚本在 [scripts/upscale_lab/](scripts/upscale_lab/README.md)，输出在 [preview/upscale_lab/](preview/upscale_lab/overview.png)，
+详细报告 [docs/UPSCALE_LAB.md](docs/UPSCALE_LAB.md)。
+
+- **整帧不 matte 的 ScaleFX / xBRZ / ScaleFX→VTracer** 明显优于当前 tile+alpha；ScaleFX 保真最稳，ScaleFX→VTracer 更矢量。
+  **把 1× 原图直接喂 VTracer 会把文字毁掉**（印证“必须预平滑”）。
+- ESRGAN `anime6B` 很圆滑但改细节（骑士的眼睛被抹平，像重画）；`NMKD-Superscale` 有伪影；`depixelizer` 对真实帧报错（只适合干净低色数像素画）。
+- **分割/抠图对整帧画质不是必需**：上面全部是整帧无 matte；已附 “先 upscale 再用 SAM mask 加 alpha” 的示例
+  （`preview/upscale_lab/*_then_matte_mask1.png`）。多条方案及源码保留在 `scripts/upscale_lab/`；**worker/CLI 的 `/compile` 仍是旧的 tile 路径**，
+  “整帧 HD 资产（整帧 hash → 1 张 PNG）”模式尚未实现（下一步建议）。
+
 ## 许可
 
 MIT（本仓库原创代码）。引用的上游项目（DOSBox Staging、DOSBox-X、SAM 3.1、VTracer…）各有自己的许可，见 [docs/RESEARCH.md](docs/RESEARCH.md)。

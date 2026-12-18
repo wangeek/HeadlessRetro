@@ -120,3 +120,14 @@ python scripts/hot_reload_demo.py
 - 交互：在 30000ms 插画帧上 tap Enter → 文字推进（输入有效）；`scripts/_sword_press.py` 连续 tap Enter+step 到了 98600ms 仍处于
   剧情对话（红底妖魔 → 楊承武庭院等插画），**还没走到主菜单/可玩场景**。新增 `scripts/hrc_remote.py`（hrc/1 小客户端）。
 - 仍待：找到 SWORD 主菜单/可玩状态（需更多采样或查按键）、更多帧的 SAM 采样、HD 效果还属边缘平滑级（是否要引入真正矢量/Trace 另议）。
+
+## 2026-12-19 续 4（放大路线对比 · 整帧不抠图）
+
+- 新增 `scripts/upscale_lab/` + `preview/upscale_lab/` + `docs/UPSCALE_LAB.md`：在 `preview/sword_sam/raw.png`（320×200）
+  上实测 8 条 4×（1280×800）路线：nearest、当前 tile+SAM、ScaleFX-rs（9×→Lanczos 4×）、xBRZ 4×（0.11s）、
+  VTracer 直接 1×（坏：文字乱码）、ScaleFX→VTracer spline（1.1s+0.4s）、RealESRGAN_x4plus_anime_6B（0.24s，0.75GB）、
+  4x_NMKD-Superscale（0.15s，0.8GB）。depixelizer（Kopf-Lischinski Python）在真实帧报 `Unexpected diagonal format`；
+  4x_PixelArt 未找到可下载权重；Anime4K/ControlNet 未做。
+- 结论：**整帧无 matte 的 ScaleFX / xBRZ / ScaleFX→VTracer 明显好于当前 tile+alpha**；anime6B 改细节（抹掉眼睛），
+  NMKD 有伪影。**抠图对整帧画质并非必需**；已做 upscale→SAM mask alpha 示例（`*_then_matte_mask1.png`）。
+  多方案脚本与源码已留档；worker/CLI `/compile` 仍是旧 tile 路径，整帧 HD 资产模式尚未实现。
