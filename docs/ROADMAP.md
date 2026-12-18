@@ -129,5 +129,6 @@ python scripts/hot_reload_demo.py
   4x_NMKD-Superscale（0.15s，0.8GB）。depixelizer（Kopf-Lischinski Python）在真实帧报 `Unexpected diagonal format`；
   4x_PixelArt 未找到可下载权重；Anime4K/ControlNet 未做。
 - 结论：**整帧无 matte 的 ScaleFX / xBRZ / ScaleFX→VTracer 明显好于当前 tile+alpha**；anime6B 改细节（抹掉眼睛），
-  NMKD 有伪影。**抠图对整帧画质并非必需**；已做 upscale→SAM mask alpha 示例（`*_then_matte_mask1.png`）。
+  NMKD 有伪影。**抠图对整帧画质并非必需（⚠️ 仅限整帧 RGB 对比；按设计资产提取的 `hd/` 必须带透明 alpha，matte 是必需步骤，
+  见 `docs/UPSCALE_LAB.md` 文末校正）**；已做 upscale→SAM mask alpha 示例（`*_then_matte_mask1.png`）。
   多方案脚本与源码已留档；worker/CLI `/compile` 仍是旧 tile 路径，整帧 HD 资产模式尚未实现。

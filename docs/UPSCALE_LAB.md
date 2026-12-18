@@ -28,13 +28,19 @@
 
 ## 结论与建议
 
-1. **默认主力：`ScaleFX`（无 matte 整帧）。** 它保留了原画的五官、文字、配色；线条圆滑而无幻觉，是最符合“干净简洁矢量平滑线条”的。
+> **架构校正（后补，重要）**：下面“抠图不是必需”的说法只适用于**整帧预览的 RGB 画质对比**，**不适用于资产提取的主流程**。
+> 按 [ARCHITECTURE.md](ARCHITECTURE.md) §2/§7 和 [ASSET_FORMAT.md](ASSET_FORMAT.md) §3，资产库的 `hd/*.png`
+> **必须是“已抠出的透明精灵/UI”**（必须带透明通道）；运行期只做“低清块哈希 → 查表 → 叠透明 PNG”；
+> Worker `/compile` 的顺序是 **matte@1x → bleed@1x → upscale**。所以**抠图（matte）是设计里必需的一级**，不能删。
+> 详见文末“架构校正：为什么抠图是必需资产步骤”。
+
+1. **整帧画质对照的主力：`ScaleFX`（无 matte 整帧）——仅用于比较 RGB 放大器/生成整帧预览，不是资产提取路径。** 它保留了原画的五官、文字、配色；线条圆滑而无幻觉，是最符合“干净简洁矢量平滑线条”的。
    如果想更矢量的观感：**ScaleFX 4× → VTracer spline**（#6）是推荐的双阶组合；VTracer 必须拿到 ScaleFX 的预平滑输出，
    **直接 1× → VTracer（#5）会把文字毁掉**。
 2. **xBRZ 4× 是几乎同等好的保守备选**（更快、色数更少，略厚）；如果没有 ScaleFX-rs 二进制，可以先用 xBRZ。
 3. **ESRGAN 社区微调不是不能看，但会改细节**：anime6B 最顺眼，却把角色的眼睛抹掉了；NMKD 有伪影。
    只适合“带渐变/立绘”的可选精修分支，不应当默认；需要逐张人工验收（正好可以用 `manual_verified` 锁）。
-4. **“真的需要分割+抠图吗？”——对整帧画面：不需要。** 上表除 #2 外全部是**不分割、不抠图**、直接整帧处理；
+4. **“真的需要分割+抠图吗？”——仅就“整帧 RGB 放大的画质”而言：不需要**（⚠️ 资产提取必须 matte，见顶部校正）。上表除 #2 外全部是**不分割、不抠图**、直接整帧处理；
    其结果比当前 tile+alpha 路线明显好得多。整帧直接放大还能保留跨物体的光影/文字上下文。
    - **需要透明 sprite 时**才做 alpha：
      - `upscale 之后再加 alpha`：已经产出例子 —— `esrgan_anime6b_then_matte_mask1.png`、`scalefx_then_matte_mask1.png`、
@@ -49,7 +55,7 @@
 
 | 模式 | 说明 | 本次证据 |
 |---|---|---|
-| **A. 整帧无 matte 放大**（建议默认） | raw frame → ScaleFX / xBRZ / ScaleFX→VTracer / （可选）ESRGAN；产出不透明整帧 HD PNG | #3/#4/#6/#7/#8 |
+| **A. 整帧无 matte 放大**（整帧预览/放大器选型用；**不能替代资产库**） | raw frame → ScaleFX / xBRZ / ScaleFX→VTracer / （可选）ESRGAN；产出不透明整帧 HD PNG | #3/#4/#6/#7/#8 |
 | B. 先放大再加 alpha（upscale-then-matte） | 整帧用 A 放大，再用 SAM（或别的方法）的 mask 在高清上加 alpha，导出透明 PNG | `*_then_matte_mask1.png` |
 | C. 先 matte 再放大（旧路线） | 低清先切出 RGBA → 放大；对应现有 `worker` 的 native / sam 路径 | 当前 `preview/sword_sam/hd.png`（#2） |
 | D. 保留 tile overlay | 运行时哈希查表、tile 重建；兼容旧运行期 | `assets/SWORD`、`hrc overlay` |
@@ -184,3 +190,35 @@ moss 这类小图崩溃、SVG 体积巨大（100MB 级），不能作为默认�
 | 80% 静止背景+移动精灵 | **frame diff / 时间中值**（新 helper；零 AI） |
 | 边界硬色、UI 图标 | **确定性边界泛洪 / 调色板连通域**（已有 `extract_matte`） |
 | 需要羽化/软边 | soft alpha + `feather_alpha`（sigma 0.5–1.5） |
+
+---
+
+## 架构校正：为什么抠图是必需资产步骤
+
+这是我此前结论说错的地方：把“整帧 RGB 画质对比”的结果写成了“抠图不需要”，忽略了资产库的交付物是**可复用透明精灵**。
+
+设计文档的硬约束：
+
+- [README.md](../README.md) 第 1 节：目标就是“**低清像素块哈希 → 透明高清 PNG 查表叠画**”。
+- [ARCHITECTURE.md](ARCHITECTURE.md) §2 流水线 `[3] Worker /compile`：**matte@1x → bleed@1x → upscale → RGBA PNG**；
+  §7：1× 抠图后 `bleed_colours` 把透明区填成最近前景色，这样放大后的半透明边缘不会带背景色（无彩边）。
+- [ASSET_FORMAT.md](ASSET_FORMAT.md) §3：`hd/<hash>.png` **必须带透明通道**，内容是“**已抠出的透明精灵/UI**”；
+  `alpha_coverage` 是每条的正式字段；背景块被抠成全透明允许。运行期是逐块 source-over 叠到 nearest 底图上。
+- 之前“先 upscale 再 matte”的示例（`*_then_matte_mask1.png`）只适合用来比较 mask/alpha 的表现；
+  它**违背 1× bleed 的设计**：半透明边会带原背景色（彩边）；更不能拿“整帧不抠图”来替掉资产库。
+- 跨块边界的精灵可能 1px 缺口，是文档已经写明的已知折衷；要解决需相邻块联合抠图/重叠 tile（ROADMAP）。
+  `hrc sam-ingest` 目前用**整帧 SAM mask 再切 tile**，比每块独立泛洪更不容易在 tile 边界断线，这个方向要保留。
+
+**修正后的流水线选型（资产提取为主）**：
+
+1. **必须保留 matte 阶段**：tile → 1× matte。
+   - 简单边界/纯色 UI：确定性边界泛洪（现有 `extract_matte`）或帧差（有静止背景时）；
+   - 复杂/多实体/文本提示：SAM3-LiteText-S0 整帧 mask → 每 tile alpha（`hrc sam-ingest`）；
+   - box/点选：SAM2.1 Hiera-small fallback；
+   - 低清 alpha → `bleed_colours@1x` → **不再阈值化**的 bicubic/高斯软 alpha；
+2. **RGB 放大可以引入本次选出的 ScaleFX/xBRZ**，但要在 **matte+bleed@1x 后的 RGBA 小图上**再测（xBRZ 声明支持 alpha；
+   ScaleFX-rs 接受 RGBA，但透明边缘表现未验证；VTracer 只提供 RGB，最终 alpha 仍应来自 native）。这是下一步要做的事，
+   不能拿“整帧无 matte”的对比直接替换 `/compile`。
+3. **整帧 ScaleFX/xBRZ/VTracer**只做为：RGB 放大算法选型、整帧预览/对照、或未来“整帧 HD 参考图”；**不是资产库的替代品**。
+4. 因此最终结论改为：**matte 是必需的；抠图模型（文本 prompt → SAM3-LiteText，box → SAM2.1）是复杂游戏帧的核心工具**；
+   确定性帧差/泛洪是首选的低成本分支，不能覆盖全部场景。

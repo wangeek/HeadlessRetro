@@ -296,6 +296,13 @@ HeadlessRetro/
   与 `feather_alpha`（Gaussian 软边）；用 SWORD 真实帧做了差分 mask demo（[preview/upscale_lab/diff_matte_demo.png](preview/upscale_lab/diff_matte_demo.png)）。
   `extract_matte` 的边界泛洪（确定性连通域）仍是 native 路线的 matte。新 helper 尚未接进 HTTP/CLI。worker 20 tests 通过。
 
+> **架构提醒（对前面“整帧不抠图”结论的限定）**：按 [ARCHITECTURE.md](docs/ARCHITECTURE.md) §2/§7 与
+> [ASSET_FORMAT.md](docs/ASSET_FORMAT.md) §3，资产库的 `hd/<hash>.png` **必须是已抠出的透明精灵/UI**，运行期是
+> “低清块哈希 → 查表 → source-over 叠透明 PNG”；`Worker /compile` 固定是 **matte@1x → bleed@1x → upscale**。
+> 所以 **matte 是必需的资产步骤**，整帧无 matte 的 ScaleFX/xBRZ/VTracer 只是 RGB 放大算法选型与整帧预览，不能替代资产库。
+> （先 upscale 再加 alpha 的示例也会有背景彩边，违背 1× bleed 设计。）修正后的流水线选型见 [docs/UPSCALE_LAB.md](docs/UPSCALE_LAB.md) 文末
+> “架构校正：为什么抠图是必需资产步骤”。
+
 ## 许可
 
 MIT（本仓库原创代码）。引用的上游项目（DOSBox Staging、DOSBox-X、SAM 3.1、VTracer…）各有自己的许可，见 [docs/RESEARCH.md](docs/RESEARCH.md)。
