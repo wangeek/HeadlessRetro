@@ -58,6 +58,12 @@ def backend_availability() -> dict[str, dict[str, Any]]:
     raster = _has("cairosvg") or _has("resvg_py")
     sam3 = _has("sam3")
     torch = _has("torch")
+    try:
+        from .sam_litetext import sam_litetext_status
+
+        sam_litetext = sam_litetext_status()
+    except Exception as exc:  # pragma: no cover - defensive
+        sam_litetext = {"available": False, "detail": f"SAM3-LiteText status failed: {exc}"}
     return {
         "native": {"available": True, "detail": "NumPy + Pillow bicubic matte smoother (default)"},
         "vtracer": {
@@ -76,6 +82,7 @@ def backend_availability() -> dict[str, dict[str, Any]]:
                 else SAM_INSTALL_HINT
             ),
         },
+        "sam3_litetext": sam_litetext,
     }
 
 

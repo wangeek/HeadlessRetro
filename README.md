@@ -28,16 +28,24 @@
 
 > 冷启动编译（36 状态 → 1173 块 → Worker 全量 HD）在本机约 **29 秒**，其中爬取 10.2 秒，Worker 1173 次 `/compile` 约 16 秒。算力全部在编译期消耗；运行期只做整数倍最近邻底图 + 按哈希叠画。
 
-### 2026-12-19 续：真实 DOS 样本、rust-dos、GPU 服务器
+### 2026-12-19 续：真实 DOS 样本、rust-dos 桥、GPU 服务器
 
-- **RICHW（幻想世界）** 已放在 `assets/RICHW`：真实 EGA 640×350 繁体中文大富翁式游戏。DOSBox-X 2026.12.01 可正常启动到标题画面
-  （[启动截图](work/richw/dosboxx_boot.png) · [docs/RICHW.md](docs/RICHW.md)）；DOSBox-X 的 5 原语 Hook 尚未落地。
-- **rust-dos v1.10.2** 已实测：其 HTTP debug server / 确定性模式 / savestate 的 API 与 hrc/1 几乎一一对应，但本机上 RICHW 的
-  EGA 640×350 画面显示错乱（[证据](work/richw/rustdos/screen_16000.png)），暂不能作为本游戏容器；详见 [docs/RUSTDOS_EVAL.md](docs/RUSTDOS_EVAL.md)。
-- **GPU 服务器**：RTX 4060 8GB 上已建 conda py3.12 环境，torch 2.11.0+cu128 可用（先装 cu132 不可用，改装 cu128 成功）。
-  官方 `facebook/sam3.1` 是 gated 且服务器上没找到 HF token（403）；已下载并跑通 ungated 的 **SAM3-LiteText-S0**（2.1GB）：
-  在 640×480 的 moss_knight 截图上 `text="character"` → 1 个 score 0.785 的蒙版精确框住骑士；bf16 单图约 0.4s，峰值 VRAM 1.49GB。
-  结果：[docs/SAM_VARIANTS.md](docs/SAM_VARIANTS.md)、[蒙版可视化](work/richw/sam3lt_character_vis.png)。尚未接入 worker 的 HTTP 协议。
+- **更正**：用户实机核验 RICHW 的截图**就是那个游戏本来的设计**（满屏字模点阵 + 部分标题），不是 rust-dos bug；
+  之前“rust-dos EGA 渲染错乱”的判断已撤回。现在的主样本换成 **SWORD**（`assets/SWORD`，478 文件 / 10.9MB，
+  `SWORD.EXE` → `GAME.EXE`，漢堂 logo → 计时过场 → 对话框）：见 [docs/SWORD.md](docs/SWORD.md)。RICHW 记录在
+  [docs/RICHW.md](docs/RICHW.md)、[docs/RUSTDOS_EVAL.md](docs/RUSTDOS_EVAL.md)（已更新）。
+- **`hrc rustdos` 桥已接通**（`crates/hrc-cli/src/rustdos.rs`）：启动 rust-dos v1.10.2 无头+确定性（`SDL_VIDEO_DRIVER=dummy`,
+  `--deterministic --cycles 30000`, `--debug-server`），把 `/api/screenshot?format=raw`、`/api/input/key|mouse`、
+  `/api/control/resume+wait`、`/api/state/save|load` 映射成 hrc/1 的 5 原语（`inject_overlay` 用宿主 `composite_frame`）；
+  小模式 2× 放大还原为 native 320×200。`hrc probe` → `rust-dos-1.x / sword / 320×200 / frame_index=250`；
+  `hrc capture` 得到真实 320×200 PNG；`hrc conformance` 在 boot=2500 静止 logo 上 **7/8**（“Enter 后 4 帧内画面变化”是
+  Moss Knight 专用假设，SWORD 的 logo 是计时动画），步进到 frame=769 intro 后复跑 **8/8 PASS**。`step_frame(n)` 目前 = n×10ms 模拟时间，不是 VBlank 帧数。
+- **GPU 服务器分体 Worker 已部署并通过本地 HTTP 直连验证**（`http://172.17.10.17:8787`，无需隧道）：samenv Python 3.12、
+  torch 2.11.0+cu128（先装 cu132 不可用，改装 cu128 成功）；worker 新增 `POST /sam3/matte`（整帧 + 文本 prompt，
+  返回蒙版 PNG/score/bbox；/health 的 `backends.sam3_litetext.available=true`）。
+  官方 `facebook/sam3.1` 是 gated 且服务器上没找到 HF token（403）；用 ungated 的 **SAM3-LiteText-S0**（2.1GB）实测：
+  640×480 moss_knight 截图 `prompt="character"` + threshold 0.5 → 1 个 score 0.785 的蒙版精确框住骑士，冷加载约 1s、推理约 0.4s，峰值 VRAM 1.49GB。
+  详见 [docs/SAM_VARIANTS.md](docs/SAM_VARIANTS.md)、[work/sam_worker_test/](work/sam_worker_test/)。**尚未接进 `hrc compile` 的资产流程**。
 
 ---
 

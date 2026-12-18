@@ -107,3 +107,36 @@ SAM 3.1 的 API（`build_sam3_image_model(...)` → `Sam3Processor(...).set_imag
 - 每个块独立处理：跨块边界的精灵轮廓在网格线上可能有很小的缺口（tile 方案固有）。
 - 输入必须是 **RGBA PNG 且 ≤ 2048×2048**；scale 1..16。`encode_png` 的 optimize 对大块会稍慢。
 - SAM/vtracer 适配未在本机实跑（缺依赖/权重）；若上游 API 有变动，`BackendUnavailable`/`WorkerError` 会把原因带回来。
+
+## `POST /sam3/matte` — 整帧 + 文本提示蒙版（SAM3-LiteText，GPU；已实测）
+
+小 tile 没有语义上下文，所以 SAM 不在 `/compile` 的每块流程里，而是一个**整帧**服务（`hrc_worker/sam_litetext.py`）：
+
+```
+POST /sam3/matte
+{"protocol":1, "image_png":"<b64 PNG>", "prompt":"character",
+ "threshold":0.5, "mask_threshold":0.5, "max_masks":16}
+→ {"ok":true, "backend":"sam3_litetext-s0", "model":"vil-uob/sam3-litetext-s0",
+   "width":640,"height":480, "n_masks":1,
+   "masks":[{"score":0.785156,"bbox":[68,343,103,416],"area":1842,"mask_png":"<b64 8-bit L PNG>"}],
+   "timings_ms":{"load":945,"inference":841}, "vram_peak_gb":1.493, "device":"cuda:0", ...}
+```
+
+- 模型：ungated **`vil-uob/sam3-litetext-s0`**（2.117GB；SAM3 ViT-H image encoder + MobileCLIP 文本 encoder，
+  transformers ≥5.6 的 `sam3_lite_text`，卡上写 Apache-2.0 但它派生自 SAM3，许可义务需自行评估）。
+  国内可从 `HF_ENDPOINT=https://hf-mirror.com` 下载到 `~/hrc_tools/models/sam3-litetext-s0`，用 env **`HRC_SAM3_LITETEXT_DIR`** 指给 worker（默认 `~/hrc_tools/models/sam3-litetext-s0`）。
+- 加载：`AutoProcessor.from_pretrained(path, local_files_only=True)`；
+  `AutoModel.from_pretrained(path, dtype=torch.bfloat16, device_map="auto", use_kernels=False, local_files_only=True)`。
+  **必须 `use_kernels=False`**：否则 transformers 会试图下载 `kernels-community/activation` 并要求 `trust_remote_code`。
+  推理用 `torch.autocast("cuda", dtype=torch.bfloat16)`。
+- 硬件事实（我们这台）：RTX 4060 8GB，driver 570.181；**要装 cu128 的 torch**（我们最终是 torch 2.11.0+cu128 / torchvision 0.26.0+cu128）。
+  一开始 pip 装的 torch 2.16.0+cu132 在这台 driver 上 `torch.cuda.is_available()==False`。CPU 路径未支持（直接 422）。
+- 实测（远端调用）：`python scripts/test_sam_worker.py`（本地发到 `http://172.17.10.17:8787`）→ 200，
+  `prompt="character"` → n_masks=1，score=0.785，bbox=[68,343,103,416] = moss_knight 的骑士。
+  prompt `knight` / `the knight` / `knight helmet` / `gold coin` 的结果：logits 最高但 presence 为负，threshold 0.5 时没有 mask；
+  `character`、`tree`、`moon` 可以出 mask（后两者 threshold 0.2 左）。**prompt 词要选 `character` 这类概念词。**
+- 错误：缺模型/缺 torch/无 CUDA/空 prompt/坏参数 → **422** `{"ok":false,"error":"..."}`；health（`backend_availability()`）也会显示
+  `sam3_litetext.available` 与 detail。
+- 这只把 **matte** 跑通了。从 mask 到 `hd/<hash>.png` 的接法（按帧的 SAM mask 切块 → 写 hd → hash 入库）还没接到 `hrc compile` 里：
+  计划是把整帧蒙版 + 原帧切块 → 1x bleed → 平滑放大，用 `set_hd` 存为 `auto_draft`；那是下一步。
+

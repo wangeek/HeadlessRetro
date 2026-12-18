@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+content-type: application/octet-stream
+x-width: 640
+x-height: 400
+x-pixel-format: RGB24
+x-debug-state-seq: 19
+x-debug-req: 133
+content-length: 768000
+date: Fri, 18 Dec 2026 17:01:46 GMT
+

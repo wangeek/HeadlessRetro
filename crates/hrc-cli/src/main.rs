@@ -5,6 +5,7 @@
 
 mod conformance;
 mod explore;
+mod rustdos;
 mod runtime;
 mod session;
 mod worker;
@@ -48,6 +49,8 @@ enum Command {
     Probe(ProbeArgs),
     /// Serve the built-in reference container over the hrc/1 TCP protocol
     Serve(ServeArgs),
+    /// Launch a real game in rust-dos (headless, deterministic) and expose it as an hrc/1 TCP container
+    Rustdos(RustdosArgs),
     /// Black-box conformance checks for any container
     Conformance(ConformanceArgs),
     /// Capture raw low-resolution frames as PNGs (Step 1 smoke test)
@@ -78,6 +81,37 @@ struct ServeArgs {
     container: String,
     #[arg(long, default_value = "127.0.0.1:7801")]
     bind: String,
+}
+
+#[derive(Args, Debug)]
+struct RustdosArgs {
+    /// Path to rust-dos.exe (or a name resolvable through PATH)
+    #[arg(long, default_value = "rust-dos")]
+    rustdos: String,
+    /// Folder mounted as C: — a copy of the game that contains AUTOEXEC.BAT
+    #[arg(long)]
+    game_dir: PathBuf,
+    /// hrc/1 TCP listen address
+    #[arg(long, default_value = "127.0.0.1:7802")]
+    bind: String,
+    /// Game id reported by hello and used for default asset directories
+    #[arg(long)]
+    game_id: Option<String>,
+    /// Fixed instruction budget per emulated millisecond (rust-dos --cycles)
+    #[arg(long, default_value_t = 30000)]
+    cycles: u32,
+    /// Deterministic clock start (rust-dos --start-time)
+    #[arg(long, default_value = "1995-04-11 12:34:56")]
+    start_time: String,
+    /// Emulated milliseconds per step_frame(1); 10 matches rust-dos' input tick
+    #[arg(long, default_value_t = 10)]
+    frame_ms: u64,
+    /// After startup, advance emulated time to this many ms before serving hello
+    #[arg(long)]
+    boot_ms: Option<u64>,
+    /// Optional rust-dos log file path
+    #[arg(long)]
+    log: Option<PathBuf>,
 }
 
 #[derive(Args, Debug)]
@@ -262,6 +296,7 @@ fn run(cli: Cli) -> Result<i32> {
     match cli.command {
         Command::Probe(a) => cmd_probe(a),
         Command::Serve(a) => cmd_serve(a),
+        Command::Rustdos(a) => cmd_rustdos(a),
         Command::Conformance(a) => cmd_conformance(a),
         Command::Capture(a) => cmd_capture(a),
         Command::Crawl(a) => cmd_crawl(a),
@@ -355,6 +390,50 @@ fn cmd_serve(a: ServeArgs) -> Result<i32> {
         a.container, local
     );
     let shared = Arc::new(Mutex::new(container));
+    hrc_protocol::serve_tcp(listener, shared)?;
+    Ok(0)
+}
+
+fn cmd_rustdos(a: RustdosArgs) -> Result<i32> {
+    let game_dir = std::fs::canonicalize(&a.game_dir)
+        .with_context(|| format!("resolving game directory {}", a.game_dir.display()))?;
+    let exe = if a.rustdos.contains('\\') || a.rustdos.contains('/') {
+        std::fs::canonicalize(&a.rustdos)
+            .with_context(|| format!("resolving rust-dos executable {}", a.rustdos))?
+    } else {
+        PathBuf::from(&a.rustdos)
+    };
+    let game_id = a.game_id.unwrap_or_else(|| {
+        game_dir
+            .file_name()
+            .map(|s| s.to_string_lossy().to_string())
+            .unwrap_or_else(|| "game".to_string())
+    });
+    let cfg = rustdos::RustDosConfig {
+        exe,
+        game_dir: game_dir.clone(),
+        game_id,
+        cycles: a.cycles,
+        start_time: a.start_time,
+        frame_ms: a.frame_ms,
+        boot_ms: a.boot_ms,
+        log: a.log,
+    };
+    println!(
+        "rust-dos : starting headless deterministic session (cycles={}, frame_ms={}ms, dir={})",
+        cfg.cycles,
+        cfg.frame_ms,
+        game_dir.display()
+    );
+    let bridge = rustdos::RustDosBridge::start(&cfg)?;
+    let listener = TcpListener::bind(&a.bind).with_context(|| format!("binding {}", a.bind))?;
+    let local = listener.local_addr()?;
+    println!("rust-dos : bridge ready at tcp://{local}");
+    println!("           e.g. hrc probe --container tcp://{local}");
+    println!("           keep this process running; Ctrl+C stops both the bridge and rust-dos");
+    let shared = Arc::new(Mutex::new(
+        Box::new(bridge) as Box<dyn hrc_protocol::HeadlessContainer>
+    ));
     hrc_protocol::serve_tcp(listener, shared)?;
     Ok(0)
 }

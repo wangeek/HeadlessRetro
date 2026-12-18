@@ -52,10 +52,23 @@
 
 ## 本机/服务器的实际状态
 
-- GPU 服务器：Ubuntu 20.04.6，12 核，15GB 内存，`/home/gyl/miniconda3`；原 Python 3.8/conda base 3.7（太旧）。
-  新建 `~/hrc_tools/samenv`（Python 3.12.16）。安装了 torch 2.16.0+cu132 → `torch.cuda.is_available()` **False**：
-  服务器 driver 570.181（CUDA 12.8）过旧，需要 **cu128 的 wheel**（不是 cu132）。正在改装 torch 2.11.0+cu128（aliyun mirror 并行下载）+ torchvision 0.26.0+cu128。
-  **这是本轮踩到的关键坑：装 “最新 torch” 会拿到 cu132 构建，在这台机器上不可用。**
-- SAM3-LiteText-S0 权重正从 `hf-mirror.com` 下载到 `~/hrc_tools/models/sam3-litetext-s0`（2.117GB）。
-- 网络：PyPI TUNA 快（~1.4MB/s+）；download.pytorch.org 单连接 ~0.19MB/s，aliyun PyTorch 镜像并行可分片下载；GitHub release 下载慢（用 gh-proxy/并行）。
-- 尚未完成任何 SAM 推理；下一步：验证 CUDA 可用 → `AutoModel/AutoProcessor` 加载 → 用一张 RICHW 截图 + 文本 prompt 跑通蒙版。
+- GPU 服务器：Ubuntu 20.04.6，12 核，15GB 内存，`/home/gyl/miniconda3`；原 Python 3.8/conda base 3.7。
+  新建 `~/hrc_tools/samenv`（Python 3.12.16）。**踩坑**：pip 默认的 torch 2.16.0+cu132 在这台 driver 570.181 上
+  `torch.cuda.is_available()==False`（driver 只支持到 CUDA 12.8）；改装 **torch 2.11.0+cu128 / torchvision 0.26.0+cu128** 后可用。
+  transformers 5.27.1、Pillow 13.0.0、numpy 2.5.5。**加载时必须 `use_kernels=False`**，否则 transformers 要下载 `kernels-community/activation` 并索要 `trust_remote_code`。
+- SAM3-LiteText-S0 权重已下载到 `~/hrc_tools/models/sam3-litetext-s0`（2.117GB，`hf-mirror.com`，约 24 分钟）。
+- **推理已实测**（2026-12-19）：`preview/play/hd.png`（640×480，moss_knight）→ `text="character"`、threshold 0.5 → n_masks=1，score 0.785，
+  bbox [68,343,103,416] = 骑士，area 1842。bf16、峰值 VRAM **1.49GB**；冷加载约 1.1s；之后每条 prompt 约 0.4s。
+  `knight`/`the knight`/`knight helmet`/`gold coin` logits 高但 presence 为负 → threshold 0.5 不出 mask；`tree`、`moon` 需要 0.2 左右。
+  `work/richw/sam3lt_character_vis.png` 是实际蒙版可视化。
+- **已接进 worker**：`worker/hrc_worker/sam_litetext.py` + `POST /sam3/matte`（整帧 PNG + prompt → masks base64 PNG / score / bbox / timings / VRAM）。
+  部署：`~/hrc_tools/hrc_worker_deploy` 复制自本仓库 `worker/`，服务器上 **0.0.0.0:8787** 直接监听（用户允许直连，无需隧道），
+  以 `HRC_SAM3_LITETEXT_DIR=~/hrc_tools/models/sam3-litetext-s0 ~/hrc_tools/samenv/bin/python -m hrc_worker serve --host 0.0.0.0 --port 8787` 启动。
+  本地 `scripts/test_sam_worker.py http://172.17.10.17:8787` 直连验证成功：
+  wall 3.8s（含冷加载；load 945ms，inference 841ms），返回 1 个 mask/score 0.785/bbox 骑士；`/health` 的 `backends.sam3_litetext.available=true`。
+  也验证了 `/compile`（native）经同一远端端口：原始 moss_knight 块 → 200，64×64 透明 PNG。
+  **未接**：从整帧 SAM 蒙版 → 切块 → `hd/<hash>.png` → `set_hd` 的 compile 流程（下一步）；官方 SAM 3.1 仍未装（gated，缺 token）。
+- 网络：PyPI TUNA 快（~1.4MB/s+，torch 依赖从 TUNA 下）；download.pytorch.org 单连接 ~0.19MB/s，aliyun PyTorch 镜像并行可分片下载
+  （torch 820MB 用 16 线程约 8 分钟）；GitHub release 下载慢（用 gh-proxy + 8 路 range，~44MB 用 6–8 分钟；source tar 还没成功）。
+- 服务器上的状态目录：`~/hrc_tools/samenv`（env）、`~/hrc_tools/models/sam3-litetext-s0`（weights）、`~/hrc_tools/hrc_worker_deploy`（worker 代码）、
+  `~/hrc_tools/hrc_worker_deploy/worker.pid` + `worker.log`（运行中的 worker 进程）。

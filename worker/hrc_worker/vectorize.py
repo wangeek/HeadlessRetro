@@ -109,7 +109,7 @@ def upscale_native(
     if scale == 1:
         colour = rgb_arr.copy()
     elif style == "soft":
-        img = Image.fromarray(rgb_arr, mode="RGB")
+        img = Image.fromarray(rgb_arr)
         colour = np.asarray(img.resize((w * scale, h * scale), Image.Resampling.BICUBIC), dtype=np.uint8).copy()
     else:
         colour = np.repeat(np.repeat(rgb_arr, scale, axis=0), scale, axis=1)

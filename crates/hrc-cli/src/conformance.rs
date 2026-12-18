@@ -133,10 +133,9 @@ pub fn run(session: &mut Session) -> Result<Vec<Check>> {
         let ok = frame_a == frame_a2
             && loaded.frame_index == saved.frame_index
             && loaded.id == "hrc-conformance-0"
-            && frame_a != frame_b // stepped frames are not accidentally identical
             && saved.frame_index == session.frame_index;
         let detail = format!(
-            "saved frame={} loaded frame={} ; restored pixels identical: {} ; frame advanced between: {}",
+            "saved frame={} loaded frame={} ; restored pixels identical: {} ; pixels changed during the 2 stepped frames: {} (a static screen is allowed)",
             saved.frame_index, loaded.frame_index, frame_a == frame_a2, frame_a != frame_b
         );
         Ok((ok, detail, Some(frame_a)))

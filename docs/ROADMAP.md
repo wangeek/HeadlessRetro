@@ -71,8 +71,9 @@ python scripts/hot_reload_demo.py
   繁体中文大富翁式棋盘游戏。DOSBox-X 2026.12.01 Windows portable 用 `work/richw/dosbox-x.conf` 已成功启动到
   「歡迎進入幻想世界，請輸入遊戲人數（1~4）」画面（`work/richw/dosboxx_boot.png`）。详见 [RICHW.md](RICHW.md)。
   → Step 1 的“真实游戏”素材到位；**下一步仍是在 DOSBox-X v2026.12.01 源码上加 `hrchook`**（源码下载受网络影响尚未拿到）。
-- **rust-dos v1.10.2 已实测**：其自带 HTTP debug server 覆盖截图/输入/状态/确定性 resume/savestate，几乎就是 hrc/1 的现成实现；
-  但 RICHW 在 rust-dos 里 EGA 640×350 画面为乱码（`work/richw/rustdos/screen_16000.png`），暂不能作为此游戏的容器。详见 [RUSTDOS_EVAL.md](RUSTDOS_EVAL.md)。
+- **rust-dos v1.10.2 已实测**：其自带 HTTP debug server 覆盖截图/输入/状态/确定性 resume/savestate，几乎就是 hrc/1 的现成实现。
+  **更正**：用户实机核验，RICHW 的字符点阵截图就是游戏本身的设计（不是 rust-dos bug，之前“乱码”判断撤回）。
+  用户随后提供新的实机样本 **SWORD**（`assets/SWORD`），并确定走 rust-dos 路线。详见 [RUSTDOS_EVAL.md](RUSTDOS_EVAL.md) · [SWORD.md](SWORD.md)。
 - **GPU 服务器**（gyl@172.17.10.17，Ubuntu 20.04，RTX 4060 8GB，driver 570.181）：新建 `~/hrc_tools/samenv`（Python 3.12）。
   踩坑：pip 默认装的 torch 2.16+cu132 在这台 driver 上 `cuda.is_available()==False`；改装 torch 2.11.0+cu128（aliyun PyTorch 镜像并行下载）后
   CUDA 可用。
@@ -82,5 +83,23 @@ python scripts/hot_reload_demo.py
   `text="character"` → threshold 0.5 得 1 个 score 0.785 的蒙版（bbox 68,343–103,416 = 骑士），bf16 单图约 0.4s（加载约 1.1s），峰值 VRAM 1.49GB。
   `text="knight"` 的 logits 高但 presence 为负，默认 threshold 0.5 不出蒙版；`tree/moon` 需要更低 threshold。
   详见 [SAM_VARIANTS.md](SAM_VARIANTS.md)；蒙版可视化 `work/richw/sam3lt_character_vis.png`。**还没有接进 worker 的 HTTP 协议**。
-- 下一步：(a) 拿到 DOSBox-X 源码后加 hook；(b) 把 SAM3-LiteText 适配进 `hrc_worker`（按整帧/区域而非 16×16 tile），
-  在服务器上开 0.0.0.0:8787 直连；官方 SAM3.1 等用户给 gated token 或授权；(c) 如 rust-dos 修掉 EGA 渲染，再评估其 HTTP 桥。
+- 下一步：(a) 拿到 DOSBox-X 源码后加 hook（现在降为备选）；(b) 把 SAM3-LiteText 接进 `hrc compile` 的资产流程；
+  官方 SAM3.1 等用户给 gated token 或授权；(c) 用 `hrc rustdos` 桥跑 SWORD 的采样。
+
+## 2026-12-19 续 2（rust-dos 桥接通 · GPU Worker 已分体部署）
+
+- **`hrc rustdos` 桥**（`crates/hrc-cli/src/rustdos.rs`）：`RustDosBridge: HeadlessContainer` 启动 `rust-dos.exe --no-config -d <copy>
+  --deterministic --cycles 30000 --debug-server 127.0.0.1:<port> --audio-output null`（`SDL_VIDEO_DRIVER=dummy`），
+  映射 `/api/screenshot?format=raw` → RGBA8（2× 小模式采样回 native 320×200）、`/api/input/key|mouse`、
+  `/api/control/resume {until_ms} + /api/control/wait` → `step_frame(n)=n×10ms`，`/api/state/save|load`，
+  `inject_overlay` 用宿主 `composite_frame`。CLI: `hrc rustdos --rustdos <exe> --game-dir <copy> --bind 127.0.0.1:7802 --game-id sword --boot-ms 2500`。
+  **SWORD 实测**：`hrc probe` → `rust-dos-1.x / sword / 320×200 / frame_index=250`；`hrc capture` → 320×200 PNG（真实帧）；
+  `hrc conformance` 在 boot=2500 静止 logo 上 **7/8**（输入检查的 Moss Knight 4 帧假设不适用），步进到 frame=769 的 intro 后复跑 **8/8 PASS**（输入、read/step、save+load 还原、重放 bit-identical、overlay 对齐全过）。
+  已知局限：step 以模拟 ms 计（非 VBlank）；deterministic 不是加速（21000→31000ms 约 11.4s 墙钟；v1.10.2 无 `--unpaced`）。
+- **GPU 服务器**：worker 拷贝到 `~/hrc_tools/hrc_worker_deploy`，在 **0.0.0.0:8787** 直接监听（用户同意直连，不开隧道）。
+  新增 **`POST /sam3/matte`**（整帧 PNG + prompt → masks PNG/score/bbox）与 `backends.sam3_litetext` 健康项；
+  本地 `scripts/test_sam_worker.py http://172.17.10.17:8787` 实测成功：`character` → 1 mask，score 0.785，bbox 是 moss_knight 骑士，
+  wall ≈3.8s（冷加载 945ms + 推理 841ms），VRAM 1.49GB；`/compile`（native）经同一端口用真实 raw 块返回 64×64 PNG。
+  （torch 2.11.0+cu128 / torchvision 0.26+cu128 / transformers 5.27.1；`use_kernels=False` 必须；官方 SAM3.1 仍 gated + 无 token。）
+- **还没做**：整帧 SAM mask → 切块 → HD PNG → `set_hd` 的 compile 接线；SWORD 的输入/等待策略与采样；conformance 输入检查的适配；
+  DOSBox-X hook（降为备选，源码仍未下载成功）。**用户还在问如何在那台机器上获取 HF token。**

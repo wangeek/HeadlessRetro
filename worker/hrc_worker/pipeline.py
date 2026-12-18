@@ -87,7 +87,7 @@ def encode_png(rgba: np.ndarray) -> bytes:
     if arr.ndim != 3 or arr.shape[2] != 4 or arr.dtype != np.uint8:
         raise ValueError("encode_png expects HxWx4 uint8 RGBA")
     buf = io.BytesIO()
-    Image.fromarray(arr, mode="RGBA").save(buf, format="PNG", optimize=True)
+    Image.fromarray(arr).save(buf, format="PNG", optimize=True)
     return buf.getvalue()
 
 

@@ -1,0 +1,475 @@
+rust-dos debug interface
+========================
+All endpoints are local-only and unauthenticated. JSON in, JSON out unless noted.
+A JSON body with a field the endpoint doesn't have gets 400 naming it.
+Open this address in a web browser for the debugger page (/ui): the screen,
+execution control, registers, disassembly, memory, breakpoints and the log.
+Addresses are hex: "SEG:OFF" (registers allowed, e.g. "CS:IP", "DS:SI", "B800:0")
+or a linear address ("0x12345", "B8000").
+
+REQUESTS AND THE JOURNAL
+  The journal is the numbered record of what the machine and the debugger
+  did. Every response has X-Debug-Req (and "req" in a JSON object body):
+  the request's number. X-Request-Id: up to 128 printable ASCII characters,
+  echoed and copied into the journal entries the request causes as
+  "request_id". Answers from the emulator have X-Debug-State-Seq and, in
+  JSON, "state_seq" and "stop_seq"; a request that changed something also
+  "seq" (its last journal entry), and one that started an operation "op".
+  If-State-Seq: N   carry the request out only if the machine is still
+                    paused in the state of entry N: nothing pending, the
+                    settings window closed, no input being typed, and no
+                    entry since N that changed the machine. Otherwise 409
+                    {"error","precondition":"state",...}. A 400 on requests
+                    the server answers itself (journal, ops, log, version,
+                    waits with after= or op=, the page and the streams).
+  Either header twice is a 400.
+  GET  /api/version                        name, version, build, api_version, instance, features
+                   build: {"commit","commit_short","dirty"}, the git commit the
+                   program was built from and whether a tracked file differed
+                   from it; all null when the build had no git checkout. The
+                   journal's "started" entry has it too.
+  GET  /api/journal?after=S[&type=paused,resumed&op=N&cause=N&limit=200&wait=MS&allow_gap=true]
+                   the entries after S, oldest first: {"instance","first","last",
+                   "state_seq","stop_seq","entries","next","timed_out"}. With
+                   wait, waits for a matching entry. 410 if some after S are
+                   gone (allow_gap goes on from the oldest kept). "shutdown"
+                   matches every filter. An after past the last entry is a
+                   400 with last and instance (a cursor from another instance).
+  GET  /api/ops/N[?wait=MS]                operation N (a resume, step, step_over, run,
+                   reboot, reboot_shell or input request): kind, state (pending,
+                   stopped, done, failed, superseded, cancelled), start_seq,
+                   end_seq, superseded_by, stop, end, error. 404 unknown, 410 gone
+                   (the latest 1024 ended ones are kept, pending ones until they
+                   end). Input past 1024 requests still being typed is a 429.
+  Entry types: started, resumed, paused, program_started, program_exited,
+  op_failed, input_queued, input_delivered, input_cleared, memory_written,
+  registers_written, breakpoint_set, breakpoint_removed, watchpoint_set,
+  watchpoint_removed, override_set, override_removed, override_completed,
+  break_on, drive_mounted, drive_unmounted,
+  images_swapped, shared_synced, state_saved, state_loaded, debugger_reset,
+  speed_changed, fps_cap_changed, settings_window, host_input, wait_met,
+  shutdown (always last).
+
+STATUS / SCREEN
+  GET  /api/status                         emulator state, CS:IP, video mode, trace fill, fps, speed,
+                                           and the journal: seq, first_seq, state_seq, stop, op,
+                                           quiescent, instance. audio.peak is the loudest sample since
+                                           the last ?reset_peak=true, which returns it and then sets
+                                           it back to 0; a plain read leaves it as it is
+  GET  /api/stats                          execution speed (MIPS) and decode-cache hit rate, per ~1 s;
+                                           frame, per 1/4 s: the Stats page's numbers and emulated_speed
+                                           (emulated s per wall s, full speed while near 1); fps the
+                                           program draws; cpu_use is the percent of one host core the
+                                           main thread is busy; audio_driver; voodoo_renderer
+                                           (opengl or software, what draws the 3dfx card now);
+                                           frame_times: longest frame and percentiles over the last
+                                           1024 frames, in ms;
+                                           fps_cap: the frames through the frame rate cap (shown),
+                                           those it held, those late for their turn, the times its
+                                           turns started again from a late one (reanchors), and
+                                           dropped_ms, the time held frames waited for that
+                                           (features has "fps_cap_stats")
+                                           win32_calls: the program's calls of system functions
+                                           (calls), and since the emulator started, the built-in
+                                           ones made with file mappings and the sweeps of them
+                                           after a call, those the log's trace saw and those whose
+                                           return address it read apart from their arguments,
+                                           and the asynchronous reads of the keyboard and the
+                                           mouse (device_reads) and those that read the devices
+                                           first (device_polls) (features has "win32_call_stats")
+  GET  /api/underruns                      the sound device's underruns: audio_driver (what played:
+                                           never measure on dummy), events (stretches of dry
+                                           checks), dry_checks, and the last 32 with the time since
+                                           the last pump, the queue then, the speed, and that time
+                                           by cpu, video, present, wait and other
+  GET  /api/frames                         ?after=N: the host's frames after the first N, of the last
+                                           1024: count (the next N), first, ms (each one's wall time)
+                                           and end_ms (the emulated time at its end); frames while the
+                                           machine waits don't count
+  POST /api/profile                        {"enabled":true,"hz":2000,"timer":"sleep"|"spin","duration_ms":N}
+                                           starts a profile (again, if one runs): a thread samples where
+                                           the emulation thread's host time goes, by zone and guest
+                                           CS:EIP, and the bus counts ports, services, IRQs, exceptions,
+                                           device memory and translations; {"enabled":false} stops it
+  GET  /api/profile                        the profile so far: ?format=json|text|folded (flame graph
+                                           stacks), top=25, zone=io.vga or a group (io, hle, ...),
+                                           bucket=16 (EIP rounded down), disasm=4 (lines a place),
+                                           timeline=true (zones a second), wait_ms=N (wait for a
+                                           profile with a duration to end); docs/profiling.md
+  GET  /api/screenshot[?shader=true]      screen with cursors; shader=true returns the
+                                           window's output (shader or filter) at its size;
+                                           format=png|raw works with either (raw = RGB24 with x-width/x-height)
+  GET  /api/screen/text[?format=text]      text-mode screen contents (CP437 -> Unicode);
+                                           JSON has attrs: each row's attribute runs {col,len,attr},
+                                           blink (bit 7 blinks, else bright background),
+                                           mono (MDA/Hercules attributes), and the cursor
+                                           of the active display page
+                                           (features has "screen_attrs")
+  GET  /api/frame/hash                     the picture's hash, as wait_frame compares it:
+                                           SHA-256 of the unscaled picture without cursors,
+                                           blinking text shown; with width, height, mode
+  GET  /api/vga/dac                        the VGA DAC's 256 entries ("RRGGBB", bits 6 or 8),
+                                           mask, read_index (3C9h reads) and write_index
+                                           (writes), the component they share, state (what
+                                           3C7h reads), adapter; reads move no index;
+                                           "present":false without a DAC (EGA, CGA, ...)
+                                           (features has "vga_dac")
+  GET  /api/log[?since_ms=&limit=&grep=&format=text]   emulator log lines, each with its
+                                           number n, the journal's last entry "at", and the
+                                           request that wrote it ("cause"); the
+                                           latest 50,000 are kept
+  GET  /api/log?after_n=N[&wait=MS]        the lines after line N, oldest first
+  POST /api/ports {"enabled":true, "clear":true, "capacity":100000, "ports":"3C0-3CF"}  log port accesses
+  GET  /api/ports[?port=3C0-3CF&dir=in|out&last_n=200]  the logged accesses, oldest first
+
+TRACE
+  POST /api/trace  {"enabled":true, "clear":false, "stream_max":1000}
+                   {"count":5000}: record the next 5000 instructions, then stop
+                   ({"count":0} stops now; /api/status shows the rest as remaining)
+  GET  /api/trace?last_n=200 | ?last_ms=500 | ?from_ms=&to_ms=  [&limit=&cs=&no_bios=true&format=text|json]
+       the newest entries: last_n of them (at most limit, if given), else up to limit (default 10000);
+       truncated (x-trace-truncated) is true when limit left out entries that match
+  GET  /api/trace?since=N[&limit=]   the entries recorded after cursor N, oldest first;
+       the reply's next (x-trace-next) is the cursor to go on from, and dropped
+       (x-trace-dropped) counts entries after N overwritten before they were read
+       Instruction trace (registers shown are BEFORE execution). Timestamps are
+       ms since emulator start, sampled per ~16 ms batch; icount orders exactly.
+
+INPUT  (append ?wait=false to return immediately instead of after delivery)
+  Every input request is an operation ("op"), done once its last event is
+  delivered (input_delivered). Paused in deterministic mode, a wait is
+  answered at once ("held":true) and the operation ends at delivery.
+  POST /api/input/key    {"key":"enter", "action":"press|down|up", "mods":["ctrl"], "hold_ms":50}
+                         or {"scancode":30, "ascii":97}
+  POST /api/input/type   {"text":"dir\n", "delay_ms":0}
+  POST /api/input/mouse  {"action":"move|down|up|click", "x":320, "y":200, "dx":0, "dy":0,
+                          "button":"left|right|middle", "coords":"screen|virtual",
+                          "hold_ms":50, "settle_ms":50}
+                         screen coords = pixels of the screenshot (default)
+                         a click or down that moves waits settle_ms before the press
+  POST /api/input/wait   {"ms":500}
+  POST /api/input/batch  [{"type":"type","text":"cd games\n"},{"type":"wait","ms":300},
+                          {"type":"key","key":"f1"}]
+                         A field an event doesn't have gets 400 and queues nothing.
+                         {"type":"swap","drive":"D"}: the next image in that drive's
+                         list (every drive's without "drive"), as /api/drive/swap,
+                         at its place in the batch
+                         Waits for the machine, each with "timeout_ms" (60000) and "label":
+                         {"type":"wait_address","lin":"0001A2B0","code":"55 8B EC"}
+                         {"type":"wait_text","text":"Press any key","row":24}
+                         {"type":"wait_mode"}  {"type":"wait_frame","hash":"<24 hex>"}
+                         {"type":"wait_mode","width":800,"height":600}  (that size, or at once)
+                         {"type":"wait_poll","device":"keyboard|mouse"}
+                         A timeout fails the request: "error":"wait_timeout: ..."
+  DELETE /api/input      clear pending queued input ("cancelled": the input operations)
+  POST /api/host/pad     {"held":["select","start"]}  plug in an SDL virtual gamepad on
+                         the host and hold these inputs ([gamepad] names), the rest let go
+  DELETE /api/host/pad   unplug it; docs/llm-debugging.md ("A host gamepad")
+
+EXECUTION CONTROL
+  resume, step, step_over, run, reboot and reboot_shell start an operation
+  ("op"), which ends when the machine stops, or when another of them takes
+  over ("superseded"). The stop names the request that caused it ("cause").
+  POST /api/control/pause                            the stop is the reply
+  POST /api/control/resume   {"until":"1234:0100"}   (optional temporary breakpoint)
+                             {"until_ms":5000}       with --deterministic: pause when
+                                                     emulated time reaches 5000 ms
+                             {"until_wait":"title","after_ms":500}
+                                                     with --deterministic: pause 500 ms
+                                                     after the queued wait labelled
+                                                     "title" is met (reason "wait"),
+                                                     or as it times out
+  POST /api/control/step     {"count":1}             returns registers after stepping
+  POST /api/control/step_over                        step, but run a CALL, INT, LOOP or
+                                                     REP string instruction to the next one
+  POST /api/control/run      {"command":"GAME.EXE /x", "stop_at_entry":true}
+                             run a command line at the DOS prompt; replies once it
+                             started a program ({"program":{name,entry,psp}}), or
+                             with stop_at_entry once paused at its first instruction
+                             (reason "program_start"); 422 if it started none.
+                             409 while the prompt is busy (a program, a batch
+                             file such as AUTOEXEC.BAT, PAUSE); with "queue":true
+                             the command line waits its turn after the batch
+                             lines and runs once the prompt is back (the run's
+                             "resumed" entry has "queued":true)
+                             step, step_over and run wait for their end; "wait":false
+                             answers at once (202) with "op"; timeout_ms (504 with "op")
+  POST /api/control/reboot_shell                     kill the running program and its batch file
+  POST /api/control/reboot                           reset the machine, as Ctrl+Alt+Del
+  POST /api/control/quit                             turn the emulator off; the journal ends
+                                                     with "shutdown"
+  GET  /api/control/wait?after=S[&timeout_ms=]       the first stop after entry S, at once if
+                                                     there is one; 410 if entries after S
+                                                     are gone
+  GET  /api/control/wait?op=N                        the end of operation N
+  GET  /api/control/wait?timeout_ms=30000            the stop the machine is in, or the next
+                                                     (a stop before the request is missed:
+                                                     use after= or op=)
+  GET  /api/registers        PUT /api/registers {"ax":"1234","flags":"0202"}
+  GET  /api/registers/fpu    the x87 words and ST(0)-ST(7), MM0-MM7 with MMX,
+                             XMM0-XMM7 and MXCSR with SSE
+  PUT  /api/registers/fpu {"push":[1.5]}   change the x87 FPU, in this order:
+                             "control", "status" (with TOP), "tag", "top",
+                             "pop":N, "push":[v,...] (the last is ST(0)),
+                             "st":{"1":v}; v is 20 hex digits (80 bits) or a
+                             JSON number (a double)
+  GET  /api/memory?addr=DS:SI&len=256[&format=hex|json|base64|raw]
+                             hex (the default): a text dump; raw: the bytes;
+                             json: {"addr","len","hex":"41 1F"}; base64:
+                             {"addr","len","base64"}. The JSON formats have
+                             "state_seq"; X-Debug-State-Seq is on all four.
+                             Their "addr" is linear (physical only for a
+                             bare address); write back to the read's addr=.
+                             (features has "memory_json" when json is there)
+  PUT  /api/memory {"addr":"B800:0000","hex":"41 1F"}  (or "base64"); replies with
+                             the bytes replaced ("old") and read back ("new");
+                             "expect":"20 07" writes only if those bytes are there (409);
+                             whole or not at all (400 when a byte is on an unmapped
+                             page); a page in the built-in Windows's page file is
+                             read and written there and stays there ("page_file")
+  POST /api/memory/dump {"dir":"D:/work","name":"dump","ranges":["400000-4FFFFF"]}
+                             write every page the running address space maps
+                             (the page tables, or flat memory with paging off)
+                             to dir/name.bin, and its ranges and the registers
+                             to dir/name.json; ranges keeps only the pages that
+                             overlap them. Replies with the files and their size
+  GET/POST/DELETE /api/capture  entry capture: POST {"dir":"D:/cap","entries":
+                             ["401000",{"addr":"402000","max":5}],"cr3":"1234000",
+                             "max_per_entry":1000,"max_total":1000000,
+                             "stack_bytes":256,"ranges":[...]} writes a dump
+                             (base.json, base.bin) and records each entry it
+                             reaches to captures.bin, without stopping: the
+                             registers, the stack and the memory written since
+                             the last. GET: armed, captures, bytes, stopped.
+                             DELETE ends it and writes capture.json. Paused only
+                             in deterministic mode (409)
+  GET/POST/DELETE /api/coverage  code coverage: POST {"enabled":true,"clear":true}
+                             records each instruction that runs (on the
+                             interpreter), by linear address, ["cr3":"1234000"]
+                             only while CR3 holds it (turned on without it,
+                             every process); {"enabled":false} stops, keeping
+                             what it has; DELETE stops and clears.
+                             Paused only in deterministic mode (409).
+                             GET[?seg=SEG|lin=START-END][&format=entries|ranges]
+                             [&limit=100000, at most 1000000][&from=LIN]: enabled,
+                             cr3, executed, instructions, pages, full, skipped,
+                             matched, then entries ({lin, len, hits}, starting in
+                             the window, with cs_ip for seg=: the 64 KB at SEG)
+                             or ranges ({lin, len}: runs of the window's bytes
+                             that ran); truncated and next (pass it as from)
+  GET  /api/disasm?addr=CS:IP&count=20[&format=json]   json: "lines" and "rows"
+                                           ({label, phys, bytes, asm, len, current, breakpoint})
+                  a lin: or phys: address decodes as the running code does (32-bit
+                  under the built-in Windows); &bits=16 or &bits=32 says the size
+  GET/POST/DELETE /api/breakpoints   {"addr":"1234:0100"}  (DELETE without addr = all)
+                  {"addr":"1234:0100","once":true}: goes once it stops the machine
+                  (the stop has "breakpoint" and "once":true; the list "once")
+                  also {"exception":"0D"} or {"exception":"any"}: pause in the handler
+                  after the CPU raises it ({"exception":"0D","enabled":false} stops); {"mode_switch":true}: pause after CR0.PE changes
+                  {"program_start":true}: pause at each program's entry point;
+                  {"program_exit":true}: pause after each program ends ("exit":{name,code,resident,aborted})
+  GET/POST/DELETE /api/watchpoints   {"addr":"DS:0100","len":2}  pause when the 1, 2 or
+                  4 bytes there change (DELETE without addr = all)
+                  Both are kept by physical address ("1F2A0"), and on a page of a Win32
+                  program's own memory, which its page file moves, by linear address
+                  in that address space ("lin:00A30100")
+                  {"addr":"lin:00401000","process":"FFFEE7A7"} or "lin:00401000@FFFEE7A7":
+                  a breakpoint in a booted Windows 9x's process (see /api/win9x), kept
+                  by linear address, that stops only while that process is current;
+                  the address can be MODULE+OFFSET ("NOTEPAD.EXE+10CC")
+  GET/POST/DELETE /api/overrides   {"addr":"1234:0100","ret":"near","pop":4,
+                  "code":"55 8B EC","name":"rand"}: stop at that entry, before its
+                  instruction, with reason "override" ({"override":{addr,name,ret,
+                  pop,depth},"clock"}) for a client to run the function; "code" arms
+                  it only while the entry holds those bytes. Kept as breakpoints are
+  POST /api/overrides/complete {"memory":[{"addr":"DS:0100","hex":"01 02"}],
+                  "registers":{"ax":"1234"},"fpu":{...},"charge":N}  apply the
+                  function's effect: the writes, the registers (segments loaded as
+                  MOV loads them), the FPU (as PUT /api/registers/fpu), then the
+                  return ("ret"/"pop" override the override's; "ret":"none" pops
+                  nothing and takes CS:EIP from "registers"); "charge" lets N clock
+                  counts pass. All or nothing (400). Resumes ("resume":false stays
+                  paused at the return); "wait":true waits for the next stop.
+                  {"original":true} runs the guest's code instead
+  POST /api/overrides/call {"addr":"CS:2345","args":[1,"FF"],"far":false,
+                  "registers":{...},"bits":16}  from a stop: push the args (the first
+                  next to the return address) and a return to CS:EIP, run the
+                  function, and stop when it returns there with the stack above
+                  it ("call_return", {"call":{id,depth}}; ESP is put back as before
+                  the call). Waits like step; a stop before the return (an override
+                  inside, a breakpoint) answers first. Calls nest.
+  GET  /api/ivt              interrupt vector table (real mode)
+  Addresses: SEG:OFF (in protected mode SEL:OFF32 through the GDT/LDT; register
+  names like CS:EIP, DS:ESI), lin:ADDR (through the page tables), phys:ADDR or ADDR.
+
+PROTECTED MODE
+  GET  /api/gdt  /api/ldt    descriptors, decoded
+  GET  /api/idt              interrupt, trap and task gates
+  GET  /api/tss              the current TSS (stacks, CR3, registers, I/O map)
+  GET  /api/pagewalk?addr=lin:00401000   page directory/table entries and flags;
+                             "page_file": in the built-in Windows's page file
+  GET  /api/exceptions       the last 64 exceptions (vector, error code, CS:EIP, CR2)
+  GET  /api/xms              XMS handles, A20 and the HMA
+  GET  /api/net              The IPX driver's sockets, ECBs and packets, and the LAN
+  GET  /api/serial           The serial ports: UART registers, what is plugged in,
+                             and the serial link to the other player or a host
+  GET  /api/printer          The printer on LPT1: output, bytes and pages printed,
+                             whether a job is printing, the last file written
+  POST /api/printer/eject    Eject the page and end the print job; returns once
+                             its files are written
+
+BUILT-IN WINDOWS
+  GET  /api/win32            whether it is on and a Win32 program runs; each process
+                             (id, path, command line, image base) with its modules
+                             (base, size, entry point, built-in or from a file), its
+                             threads (state, wait objects and timeout, CS:EIP, ESP,
+                             TIB, last error, priority, suspend count) and its handles
+                             (object kind, state, name, reference count); "trace",
+                             the win32_trace level; "page_file", its size and counts
+  GET  /api/win32/page_file[?limit=1000]
+                             the pages of the running address space that are in the
+                             page file, as ranges {"addr","pages","zeros"}; "zeros":
+                             pages of zeros with no contents kept there
+                             (features has "page_file" when this is there)
+  POST /api/win32 {"trace":"all"}   set the win32_trace level (all, collapsed or off)
+                             until the emulator stops; the reply is GET's
+  GET  /api/win32/ddraw      DirectDraw's display mode and surfaces: interfaces (the
+                             addresses the log shows), size, pixel format, caps,
+                             memory, lock, color keys, palette, clipper, attached
+  GET  /api/win32/ddraw/surface/{id}
+                             a surface's pixels as PNG (?format=raw: RGB24);
+                             ?keyed=true makes what its source blit key matches
+                             transparent
+
+BOOTED WINDOWS 95 AND 98
+  GET  /api/win9x            a booted Windows 95 or 98's processes, read from KERNEL32's
+                             structures: id, pdb, name, path, Win16 task, memory context,
+                             parent, threads, whether it is current, and its modules
+                             (name, path, base, size, entry); "found":false and "error"
+                             when no Windows 9x is found (yet)
+  GET  /api/win9x/resolve?addr=lin:00401234[&process=ID]
+                             the module of the process (the current one by default)
+                             that holds the address, and the offset in it
+
+MEMORY HEATMAP
+  GET  /api/heat             the address ranges written in about the last second, while
+                             a /ws/heat stream is open ("active")
+
+SOUND
+  GET  /api/sound            what the sound visualizer (Ctrl+Shift+S) shows: the FM
+                             channels' notes and envelopes, the Ultrasound's voices,
+                             the MIDI notes held, and what it muted; "cms" the
+                             Game Blaster's SAA1099s (each channel's tone, noise,
+                             octave, frequency, Hz and amplitudes), or null
+  GET  /api/gus              the Gravis Ultrasound: latches, IRQ status, timers,
+                             DMA and every voice's registers
+  GET  /api/awe32            the AWE32's EMU8000: ROM, RAM, configuration, effects
+                             and the sounding voices
+
+DRIVES
+  GET    /api/drive                                list drives, types and paths
+  PUT    /api/drive/D {"path":"/home/me/dos/cd","type":"cdrom","label":"GAMECD"}
+                   mount or replace a drive; type floppy|hdd|cdrom, optional
+                   "read_only":true. The path is a directory or a disk or CD
+                   image (.img, .ima, .vfd, .flp, .dsk, .86f, .cue, .iso,
+                   .bin); an image's type is found from the image unless
+                   given.
+                   "images":["disk2.img",...] adds images to step through.
+                   "overlay":"/abs/up" leaves the folder or image as it
+                   is: the drive's changes go to /abs/up (-overlay DIR).
+                   Replacing closes that drive's open files; with no options
+                   a remount keeps the drive's type and label.
+  POST   /api/drive/swap                           next image in every drive
+                   mounted from a list of images (Ctrl+F4); a booted
+                   system's CD made from a host folder is made again
+  POST   /api/drive/sync                           copy what a booted system changed on
+                   the disks of shared host folders into them (no deletions)
+  DELETE /api/drive/D                              unmount (not C: or Z:)
+  A mount, swap or sync answers when it is done, for up to 10 minutes.
+
+SAVE STATES
+  POST   /api/state/save {"path":"/tmp/keen.state"}  save the machine to a file;
+                   answers once it is written, as a load answers once
+                   it is done, for up to 10 minutes
+  POST   /api/state/load {"path":"/tmp/keen.state"}  load one: its hardware
+                   settings (memsize too), then the machine and its
+                   drives. Breakpoints and watchpoints stay. The speed
+                   stays this machine's (--cycles, or the last
+                   /api/speed), except with --deterministic. A booted
+                   system's disk copy goes into the image this machine
+                   has in the drive, not the one the state names.
+                   "differences" lists the hardware settings, memory
+                   size, drives, folders, images, files and deterministic
+                   start time that differed from this machine's, if any.
+                   A failed load (400) changes nothing ("loaded":false,
+                   "unchanged":true). Replies have "saved"/"loaded", the
+                   state's "header" (with its "media"), "format" and
+                   "emulator" (this version).
+                   "strict_match":true on either: only while paused with
+                   no step or run pending, and for a save no queued input
+                   left to type (409 {"error","paused"} otherwise). A load
+                   is refused (409, "differences", nothing loaded) unless
+                   the state's hardware settings, media and deterministic
+                   start time match this machine's. It clears breakpoints,
+                   watchpoints, overrides, break_on stops, run-to targets, queued
+                   input, held keys and an until_ms, cancels the
+                   operations under way (409 to their waits), stays
+                   paused, and lists what it cleared in "debugger_reset".
+                   With --deterministic any load is taken only while
+                   paused (409 otherwise).
+                   A load while paused stops the machine in the loaded
+                   state: a "paused" entry with reason "load".
+                   "check_files":true on either, for extra strictness: a
+                   save records the size and SHA-256 of every file on
+                   the writable drives and of writable images; a load
+                   names the files changed since in "differences"
+                   (refused if strict), or lists in "unchecked" the
+                   drives the state has no such record of. Off by
+                   default: files rarely affect the machine's state,
+                   hashing large folders takes time, and other files on
+                   the drive show up as changes.
+                   "folders":{"C":"/abs/copy"} on a load: take the
+                   state's folder drive C: as mounted from /abs/copy
+                   instead of the folder it records, to load it in
+                   another run whose C: is a copy of that folder. The
+                   media are compared, and with "check_files" the files
+                   in /abs/copy too, and the load leaves C: mounted from
+                   it. 400 for a drive the state hasn't as a folder,
+                   a path that isn't a folder, or a drive named twice.
+                   A save copies each folder drive's overlay folder
+                   beside the state (a.C.overlay for a.state): copy them
+                   together. A load puts the copy in a new folder of its
+                   own run, never in the folder the state records, or
+                   with "overlays":{"C":"/abs/up"} in /abs/up, which is
+                   made if it isn't there and must be empty or hold the
+                   same files. "overlays" in the reply says where each
+                   went. 400 for a copy that is gone or changed since the
+                   save, or a folder that holds other files. With a state
+                   that has no copy, "overlays" takes /abs/up as it is.
+
+SPEED
+  POST   /api/speed {"cycles":"auto"}   the CPU speed, as `cycles` takes it
+                   (auto, auto 5000, max or a number); /api/status has
+                   cycles_per_ms, the speed it runs at now
+  POST   /api/fps_cap {"fps_cap":"off"}   the frame rate cap, as `fps_cap`
+                   takes it (auto, off or 10 to 240; a number or null
+                   for off too), for the rest of the run; /api/status
+                   has video.fps_cap. A change appends fps_cap_changed
+
+WEBSOCKETS
+  /ws/events[?after=S&volatile=false&log_after=N]
+                      JSON: the journal's entries (after S, or from now), then
+                      live; log lines and video_mode changes unless
+                      volatile=false (log_after=N replays the log lines after
+                      line N). Evicted entries: {"type":"gone","first":F} first.
+                      After "shutdown" the socket closes.
+  /ws/trace           as /ws/events, with per-frame batches
+                      {"type":"trace","dropped":N,"entries":[...]}
+  /ws/screen?fps=5    binary PNG frames, sent only when the screen changes
+  /ws/heat?fps=15     the memory heatmap: u32 LE block size (64), u32 LE block count,
+                      a heat byte per block (255 = just written, fading), then a bit
+                      per block holding code. Every write is watched while it is open
+                      (the recompiler's stores take a slower path).
+  /ws/audio           text header, then binary s16le 44100 Hz stereo (interleaved) chunks
+  /ws/input           send input events (same JSON as /api/input/batch, optional "wait":true,
+                      "request_id" and "if_state_seq"); replies have "req" and "state_seq"

@@ -202,6 +202,42 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(data["service"], "hrc-worker")
         self.assertEqual(data["protocol"], 1)
         self.assertTrue(data["backends"]["native"]["available"])
+        self.assertIn("sam3_litetext", data["backends"])
+        self.assertIn("available", data["backends"]["sam3_litetext"])
+
+    def test_sam3_matte_unavailable_is_a_clean_json_error(self):
+        # On a plain numpy+Pillow machine (or without the model) the endpoint must
+        # answer 422 with an explanation, never crash the server.
+        raw_png = encode_png(sky_tile())
+        body = json.dumps(
+            {
+                "protocol": 1,
+                "image_png": base64.b64encode(raw_png).decode(),
+                "prompt": "box",
+            }
+        ).encode()
+        req = urllib.request.Request(
+            self._url("/sam3/matte"), data=body, headers={"Content-Type": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode())
+        except urllib.error.HTTPError as exc:
+            self.assertEqual(exc.code, 422)
+            data = json.loads(exc.read().decode())
+        self.assertFalse(data.get("ok", False))
+        self.assertTrue(len(data.get("error", "")) > 5)
+
+    def test_sam3_matte_rejects_bad_prompt(self):
+        raw_png = encode_png(sky_tile())
+        body = json.dumps({"image_png": base64.b64encode(raw_png).decode()}).encode()
+        req = urllib.request.Request(
+            self._url("/sam3/matte"), data=body, headers={"Content-Type": "application/json"}
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req, timeout=10)
+        self.assertEqual(ctx.exception.code, 422)
+        self.assertIn("prompt", json.loads(ctx.exception.read().decode())["error"])
 
     def test_compile_roundtrip(self):
         raw_png = encode_png(sky_tile())

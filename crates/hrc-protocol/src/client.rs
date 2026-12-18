@@ -2,7 +2,7 @@
 //! [`HeadlessContainer`] trait as an in-process adapter.
 
 use crate::messages::*;
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{bail, Context, Result};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 use std::io::{BufRead, BufReader, Write};
@@ -49,9 +49,10 @@ impl RemoteContainer {
         if let Some(err) = response.error {
             bail!("container error [{}]: {}", err.code, err.message);
         }
-        response
-            .result
-            .ok_or_else(|| anyhow!("container reply had neither result nor error"))
+        // A successful reply may legitimately carry `null` (send_input returns
+        // {"result": null}). serde turns that JSON null into None inside
+        // Option<Value>, so a missing payload on an error-free reply means null.
+        Ok(response.result.unwrap_or(serde_json::Value::Null))
     }
 
     fn call<T: DeserializeOwned>(&mut self, request: &Request) -> Result<T> {

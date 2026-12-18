@@ -1,0 +1,80 @@
+# SWORD — 当前真实 DOS 实机样本
+
+用户在 2026-12-19 提供的新样本（取代 RICHW 作为主适配对象；RICHW 的截图经用户实机核验是游戏本身的设计，记录在
+[RICHW.md](RICHW.md)）。位置：`assets/SWORD/`，478 个文件 / **10.9 MB**。原目录保持不动；所有运行都在 `work/sword/` 的拷贝里做。
+
+## 文件与启动
+
+```
+GAME.EXE      343,220    实际游戏（MZ；内含 PKWARE decompression library、sdemo.exe、sdemo.dat、mainicon.dat 等字符串）
+GAME.ORI      343,220    同尺寸的原始/备份
+SWORD.EXE      20,156    启动器（PKWARE decompress、title.exe、pic\httit.lzc；会报 "error in exploding…"）
+PARTY1.DAT        495    ; PASS 2,048
+BGM/    31 个 PCM + MZK  音乐/音效
+CMP/     6 个 .CMP       1.6 MB 图形
+DAT/   105 个 .DAT/.BOX/.FNT/.DBF/.HDR 等
+DMO/    39 个 .LNK/.FON/.TXT/.DAT/.MZK/.PAL/.PIC 演示/动画数据
+PIC/   292 个 .LZA/.LZC/.BZC ... 6.0 MB 图片
+```
+
+`AUTOEXEC.BAT` 里执行 **`SWORD.EXE`**（在拷贝目录 `work/sword/rustdos/c/` 中写入；没有改 `assets/SWORD`）。
+
+## rust-dos v1.10.2 实跑（无头、确定性）
+
+启动方式：`hrc rustdos --rustdos D:\Lab\_tools\rust-dos\rust-dos\rust-dos.exe --game-dir work\sword\rustdos\c
+--bind 127.0.0.1:7802 --game-id sword --boot-ms 2500`。它内部用：
+
+```
+SDL_VIDEO_DRIVER=dummy  rust-dos.exe --no-config -d <copy> --debug-server 127.0.0.1:<port>
+   --deterministic --cycles 30000 --start-time "1995-04-11 12:34:56"
+   --audio-output null --no-run-lock --log <log> --exit-with-parent
+```
+
+实测时间线（emulated_ms，rust-dos 状态）：
+
+| emu ms | 状态 / 画面 |
+|---|---|
+| 0 | `paused=true`（reason startup），文本模式 `Text80x25Color` 640×400，`program=""`。`AUTOEXEC.BAT` 还没跑 |
+| 2500 | `program=SWORD.EXE`, `video.name=Graphics320x200`, `video.width/height=320×200`, `video.frame=640×400`, `video.mode=19`。画面是 **漢堂 Dynasty International Information Co.,LTD** logo（640×400 截图 = 320×200 翻倍）→ `work/sword/rustdos/screen_2500.png` |
+| 5000 | 还是 logo（logo 是按时间推进的动画；没有响应 Enter，见 RUSTDOS_EVAL / conformance 输入项） |
+| ~7370 | 纯黑背景 + 底部灰白对话框条（`captures/sword_idle/frame_0449.png`，320×200 原生帧） |
+| 20000 | 红色画面 + 底部白框对话框（`work/sword/rustdos/screen_20000.png`，640×400） |
+
+`hrc capture --container tcp://127.0.0.1:7802 --out captures/sword --frames 3` → 3 帧 **320×200** PNG（logo 静态，1 distinct）。
+`--frames 450` 纯等待 → 70 个 distinct 图（帧间变化的过场动画）。真帧已能通过桥进入 hrc 的资产分析路径。
+
+## hrc/1 桥（`hrc rustdos`）
+
+代码：`crates/hrc-cli/src/rustdos.rs`（`RustDosBridge: HeadlessContainer`）+ `main.rs` 的 `Command::Rustdos`。
+
+- `read_frame(raw)`：`GET /api/screenshot?format=raw`（RGB24）→ RGBA8；当 `video.width*2 == screenshot width` 且高度同理时
+  每 2×2 取左上角 → **native 320×200**（否则用原尺寸）。`video.width/height` 由 `/api/status` 给出。
+- `send_input`：key→rust-dos 键名映射（Enter→enter, ArrowLeft→left, Space→space, KeyA→a, Digit1→1, F1→f1 …），
+  `tap` 省略 action（rust-dos 默认 press）、`down`/`up` 显式；鼠标 move/button 用 `/api/input/mouse`。
+- `step_frame(n)`：`POST /api/control/resume {"until_ms": emu_ms + n*frame_ms}` → 用返回的 `op` 调
+  `/api/control/wait?op=…`，等暂停后读 `/api/status` 的 `deterministic.emulated_ms`。
+  **frame_ms 默认 10 ms**；`frame_index = emulated_ms / 10`。这不是 VBlank 帧数（见下）。
+- `save_state/load_state`：`POST /api/state/save|load {"path": 临时目录/<blake3(id)>.state}`；state 按 id 记在进程内；
+  `load_state` 后重新读 status 还原 `frame_index`。退出时删临时目录并 kill 子进程。
+- `inject_overlay`：把表存进桥，`read_frame(present)` 用 `hrc_core::composite_frame` 合成（同一算法）。
+- 子进程 `--exit-with-parent` + Rust `Drop` 兜底。
+
+### 实测（`hrc conformance --container tcp://127.0.0.1:7802`，boot_ms=2500）
+
+**boot=2500（静止 logo）时 7/8 PASS；继续 `hrc capture` 步进到 frame=769（intro 画面）后复跑 8/8 PASS**
+（`work/sword/rustdos/conformance_after_intro.txt`）。
+
+- PASS：hello（`rust-dos-1.x`, hrc/1, sword, 320×200, frame=250）；read_frame 原生 320×200；
+  step_frame +1 / step(0) 稳定；save_state↔load_state 像素逐字节还原（frame=255，index 一致）；
+  确定性重放 bit-identical；inject_overlay 单块对齐（present 640×400 == raw nearest 2×）；未知 state 报错。
+- FAIL：`send_input: injected Enter is processed after stepping` —— 它沿用 Moss Knight 的假设（tap Enter 后 4 帧内画面必须改变）。
+  SWORD 的 logo/过场是计时动画（在 2500ms 的 logo 上 tap Enter 后 30 帧=300ms 画面不变），所以 40ms 内无变化；
+  输入调用本身 HTTP 200 被接受。需要或等找到 SWORD 菜单键盘响应处，或把这检查改成「一段时间/多键内出现变化」。
+
+### 观察与待办
+
+- deterministic 运行**不是免费加速**：从 21000 → 31000 emu ms 花了 ~11.4s 墙钟（≈0.88×实时）；v1.10.2 的 help 里没找到 `--unpaced`。
+  一步一帧经 HTTP 更慢（`hrc capture` 450 帧 ≈31s）。`step_frame(n)` 可以一次 n 大，但 `hrc capture` 为逐帧 PNG 才每帧 step 1。
+- 继续接 `hrc compile` 之前需要为 SWORD 设计输入/等待策略（长过场；目前看到 logo→黑→红底过场），确认菜单/开始游戏的按键。
+- 有了原生 320×200 帧，就可以正式开始 `hrc compile` 的采样：tile=16 → 20×13=260 块/帧（若用 32 → 10×7=70）。**尚未对 SWORD 生成资产库/HD**。
+- 备选：DOSBox-X 2026.12.01 也能跑 SWORD（未测），但我们已选择 rust-dos 路线。
