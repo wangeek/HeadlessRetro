@@ -34,7 +34,14 @@ from typing import Any
 
 import numpy as np
 
-__all__ = ["MatteResult", "extract_matte", "bleed_colours"]
+__all__ = [
+    "MatteResult",
+    "extract_matte",
+    "bleed_colours",
+    "median_background",
+    "diff_alpha",
+    "feather_alpha",
+]
 
 
 @dataclass
@@ -124,6 +131,54 @@ def bleed_colours(rgb: np.ndarray, mask: np.ndarray, max_iterations: int | None 
             break
         known, out = new_known, new_out
     return out
+
+
+def median_background(frames: Any, max_frames: int = 32) -> np.ndarray:
+    """Temporal-median background for a deterministic frame-difference matte.
+
+    Pass a sequence of same-size HxWx3/HxWx4 uint8 frames. For a static camera and a
+    moving sprite this is the clean plate: each pixel takes its per-channel median,
+    which removes anything that moves or changes. No AI, no model.
+
+    This is the zero-dependency classical route (the first 80% of DOS sprites):
+    pair with :func:`diff_alpha` on the frame of interest.
+    """
+    arrs = [np.asarray(f) for f in list(frames)[:max_frames]]
+    if not arrs:
+        raise ValueError("median_background needs at least one frame")
+    h, w = arrs[0].shape[:2]
+    stack = np.stack([a[:, :, :3] for a in arrs]).astype(np.int16)
+    if stack.shape[1:3] != (h, w):
+        raise ValueError("all frames must have the same size")
+    return np.median(stack, axis=0).round().astype(np.uint8)
+
+
+def diff_alpha(frame: Any, background: Any, tolerance: int = 8) -> np.ndarray:
+    """Alpha = 255 where the frame differs from the background (XOR-like pixel diff).
+
+    Returns a HxW float32 matte in {0,1} at the ORIGINAL low resolution — a crisp,
+    deterministic hard edge. Feed it through the same alpha upscale / feather stage.
+    """
+    a = np.asarray(frame)
+    b = np.asarray(background)
+    if a.shape[:2] != b.shape[:2]:
+        raise ValueError(f"frame {a.shape[:2]} and background {b.shape[:2]} differ")
+    diff = np.abs(a[:, :, :3].astype(np.int16) - b[:, :, :3].astype(np.int16)).max(axis=2)
+    return (diff > int(tolerance)).astype(np.float32)
+
+
+def feather_alpha(alpha: np.ndarray, sigma: float = 0.8) -> np.ndarray:
+    """Softly feather an alpha matte with a Gaussian (Pillow, radius in HD pixels).
+
+    Optional post-step for AI or diff mattes that come out binary. It smooths the
+    staircase at the edge; keep sigma small (0.5–1.5) or the shape starts to bleed.
+    """
+    from PIL import Image as _Image, ImageFilter
+
+    arr = np.clip(np.asarray(alpha, dtype=np.float32), 0.0, 1.0)
+    img = _Image.fromarray(np.rint(arr * 255.0).astype(np.uint8))
+    blurred = img.filter(ImageFilter.GaussianBlur(radius=float(sigma)))
+    return np.asarray(blurred, dtype=np.float32) / 255.0
 
 
 def _most_common_colour(pixels: np.ndarray) -> tuple[np.ndarray, int]:

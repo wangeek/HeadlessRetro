@@ -129,3 +129,58 @@ mask_hd = mask.resize((W, H), Image.Resampling.BICUBIC).point(lambda v: 255 if v
 注意：软 alpha 解决的是台阶/毛刺；如果 upscale 后的 alpha 直接取整帧放大的 RGB，半透明边缘仍可能带出原本的背景色
 （“彩色描边”）。要消掉它需要在 HD 上做去污/premultiply 或先求干净 matte；那是下一步可选精修。就你指出的“毛刺”而言，
 **放大器的 RGB 没有退步，确实是我阈值化 alpha 的错，已更正并重生成。**
+
+---
+
+## 第三轮：rjalfa/depixelize 矢量化 & 抠图模型选择 / 羽化 / 确定性差分
+
+### 1) `https://github.com/rjalfa/depixelize`（C++，GPL-3.0，Depixelizing Pixel Art）
+
+在服务器上 `cmake -DCOMPILE_OPENGL=OFF` 构建出 `depixelize-svg`（1 分钟级）。用法：PNG→BMP → `depixelize-svg in.bmp out.svg` → cairosvg 放大 4×。
+
+| 输入 | 结果 | 耗时 / 产物大小 | 观感 |
+|---|---|---|---|
+| SWORD `raw.png` 320×200→1280×800 | ✅ 成功：[depixelize_sword_4x.png](../preview/upscale_lab/depixelize_sword_4x.png) | 1.32s，SVG **29.7MB** | 线条平滑、像真的 B-spline 矢量；与 ScaleFX/VTracer 接近。缺陷：衣服/地面有少量白色散点/虚线状瑕疵（Voronoi/spline 伪影） |
+| RICHW 头像页 640×350→2560×1400 | ✅ 成功：[styles/richw_avatar/depixelize.png](../preview/upscale_lab/styles/richw_avatar/depixelize.png) | 5.01s，SVG **113MB** | 屏显非常干净（文字/头像圆滑），同样有零星小瑕疵；SVG 体积夸张，批量不现实 |
+| moss_knight play / title 160×120 | ❌ `depixelize-svg` 返回 **-11 (SIGSEGV)**，0.2s | 无输出 | 这个 C++ 实现不稳定，小图直接崩 |
+
+**结论**：它是真正独立的“像素→B-spline 路径”路线，**值得保留为可选矢量工具**（尤其大色块 UI/大字），但对
+moss 这类小图崩溃、SVG 体积巨大（100MB 级），不能作为默认；目前默认仍推荐 **ScaleFX / xBRZ** 或
+**ScaleFX→VTracer**。之前试的纯 Python `depixelizer` 在真实帧抛异常，是没有补丁；rjalfa 版本能跑，但稳定性/体积是代价。
+
+### 2) 抠图：其它可选模型
+
+- **SAM 2.1 Hiera-small（`facebook/sam2.1-hiera-small`，Apache-2.0，ungated，184MB）已在服务器实测**：
+  `Sam2Model` + `Sam2Processor`（transformers 5.27.1）用 box prompt（SAM3 给的骑士 bbox [113,25,233,139]）→ 3 个 mask，
+  IoU 预测 0.648 / **0.9346** / 0.9204，最佳面积 5234 px；与 SAM3-LiteText 的 mask（面积 5398）**IoU 0.9098、逐像素一致率 99.22%**；
+  单次 forward **0.35s**（模型加载 0.3s）。**SAM 2.1 没有文本 prompt**（要框/点/掩码），但有视频流式记忆（未测）；可作为免 gated 的强 fallback。
+  输出：[preview/upscale_lab/sam21_box_main_mask_1.png](../preview/upscale_lab/sam21_box_main_mask_1.png)。
+- SAM 3.1 官方仍是 gated（未拿到 token）；SAM3-LiteText-S0 则仍是**唯一带文本概念 prompt**、已在用且工作良好的模型。
+- BiRefNet / RMBG-1.4 / IS-Net 为通用前景分割（并非 promptable 概念/实例分割，且各有自定义加载代码）；**本轮未实测**。
+  它们适合“中心主体/整图抠前景”，不适合“从多角色场景里点名一个角色”。
+- 结论：**保留 SAM3-LiteText 作为文本 prompt 首选，SAM2.1 作为免文本/框选 fallback**。如果想试 BiRefNet，下一步可做一个 box/自动显著性的对比。
+
+### 3) 确定性提取（零 AI）——用户建议的可行性
+
+- 已经把 **帧间差分 + 时间中值背景** 加进 `worker/hrc_worker/matte.py`：
+  `median_background(frames)` + `diff_alpha(frame, background, tolerance=8)`（均为 HxW 浮点 0/1 alpha，原始低清、1px 硬边）。
+  用 SWORD 的真实帧 `captures/sword_idle/frame_0000.png` vs `frame_0211.png` 跑通：changed pixels **12626 / 64000**，
+  见 [preview/upscale_lab/diff_matte_demo.png](../preview/upscale_lab/diff_matte_demo.png)（左：新帧；中：差分 mask；右：透明 cutout）。
+  这帧的差分是“黑屏→漢堂 logo/文字”的切换（不是移动精灵），只证明机制；对**静止背景+移动角色**它是零 AI、零毛边 1px 的。
+  另外现有 `matte.extract_matte` 本来就是“边界主色泛洪(连通域)”的确定性路线，已在 native/moss 管线里。
+- **羽化**：新加 `feather_alpha(alpha, sigma=0.8)`（Pillow GaussianBlur）。当前 upscale-then-matte 的 soft alpha 已有 **172 级 / 10,779 半透明像素**；
+  如果模型 mask 原本是二值，可做 `threshold→网格吸附→bicubic/Gaussian feather`（Gaussian sigma 0.5–1.5）。
+- 按用户的三级策略：**A 差分/颜色连通域（零 AI）→ B 需要时 SAM（文本/框选）→ C 输出 alpha 后再平滑/矢量化**。
+  当前 `hrc sam-ingest` 的 SAM 是整帧 prompt→mask；`matte.py` 新函数尚未接进 HTTP/CLI，但测试通过（worker 20 tests）。
+- 网格吸附：SAM 输出的 mask 原生就是 1× 像素网格；不需要再 snap。若把图先 Nearest 放大 4× 再送模型，mask 回原网格后可以再走同一
+  bicubic alpha 上采样（本次未做该“先放大再推理”的双倍开销版本；SAM3-LiteText 在原生 320×200 已可给出 0.785–0.914 的准确 mask）。
+
+### 当前模型/工具取舍
+
+| 需求 | 建议 |
+|---|---|
+| 带文本 prompt 找角色/概念 | **SAM3-LiteText-S0**（ungated；已验证） |
+| 有框/点（或可从前一步得到 bbox） | **SAM2.1 Hiera-small**（Apache-2.0；已验证 IoU 0.91 对 SAM3） |
+| 80% 静止背景+移动精灵 | **frame diff / 时间中值**（新 helper；零 AI） |
+| 边界硬色、UI 图标 | **确定性边界泛洪 / 调色板连通域**（已有 `extract_matte`） |
+| 需要羽化/软边 | soft alpha + `feather_alpha`（sigma 0.5–1.5） |

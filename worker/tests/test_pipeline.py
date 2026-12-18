@@ -93,6 +93,31 @@ class MatteTests(unittest.TestCase):
         self.assertFalse(out.any())
 
 
+    def test_median_background_and_diff_alpha(self):
+        from hrc_worker.matte import diff_alpha, feather_alpha, median_background
+
+        frames = []
+        for pos in (0, 3, 6):
+            f = np.zeros((8, 8, 4), dtype=np.uint8)
+            f[:, :, :3] = (10, 20, 30)
+            f[:, :, 3] = 255
+            f[3:5, pos:pos + 2, :3] = (255, 0, 0)   # a 2x2 sprite moving through the scene
+            frames.append(f)
+        bg = median_background(frames)
+        self.assertEqual(tuple(bg[0, 0]), (10, 20, 30))
+        alpha = diff_alpha(frames[1], bg, tolerance=8)
+        self.assertEqual(alpha.shape, (8, 8))
+        self.assertEqual(float(alpha[3, 3]), 1.0)
+        self.assertEqual(float(alpha[3, 0]), 0.0)
+        self.assertEqual(float(alpha[0, 0]), 0.0)
+        # A moving sprite is captured; the background never reaches alpha > 0.
+        self.assertLess(float(alpha.mean()), 0.2)
+        soft = feather_alpha(alpha, sigma=0.8)
+        self.assertEqual(soft.shape, alpha.shape)
+        self.assertGreater(float(soft.max()), 0.0)
+        self.assertLessEqual(float(soft.max()), 1.0)
+
+
 class VectorizeTests(unittest.TestCase):
     def test_upscale_produces_smooth_partial_alpha(self):
         m = extract_matte(sky_tile())

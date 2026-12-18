@@ -283,6 +283,19 @@ HeadlessRetro/
 - **修复 “先 upscale 再抠图” 的毛刺**：不是放大器的错，是我把 bicubic 的软 mask 又阈值化成 0/255 了。
   现在直接使用 172 级软 alpha（10,779 个半透明像素）；cutout 已重生成；对照 `preview/upscale_lab/matte_soft_vs_hard.png`。
 
+### 2026-12-19 续 5：rjalfa/depixelize 实测 + 抠图备选（SAM 2.1 / 帧差 / feather）
+
+- **rjalfa/depixelize**（C++ GPL-3.0，CMake 构建）实测：SWORD 320×200→1280×800 成功（1.32s，SVG 29.7MB），
+  RICHW 头像页→2560×1400 成功（5s，SVG 113MB）：线条真矢量、漂亮但偶有小白点瑕疵；**moss_knight 两个 160×120 帧
+  直接 SIGSEGV (-11)**。保留为可选矢量路线，不作默认：`preview/upscale_lab/depixelize_sword_4x.png`、
+  `preview/upscale_lab/styles/richw_avatar/depixelize.png`。
+- **SAM 2.1 Hiera-small（Apache-2.0，ungated 184MB）** 服务器实测：box prompt → 0.35s forward；
+  best mask 面积 5234，vs SAM3-LiteText（5398）IoU **0.9098**、一致率 99.22%；很好用但没有文本 prompt。
+  选型：文本 prompt 仍用 **SAM3-LiteText-S0**；框/点或不需要 prompt 时用 **SAM2.1**。
+- **零 AI 确定性路线的代码** 加进 `worker/hrc_worker/matte.py`：`median_background` + `diff_alpha`（帧差/中值背景）
+  与 `feather_alpha`（Gaussian 软边）；用 SWORD 真实帧做了差分 mask demo（[preview/upscale_lab/diff_matte_demo.png](preview/upscale_lab/diff_matte_demo.png)）。
+  `extract_matte` 的边界泛洪（确定性连通域）仍是 native 路线的 matte。新 helper 尚未接进 HTTP/CLI。worker 20 tests 通过。
+
 ## 许可
 
 MIT（本仓库原创代码）。引用的上游项目（DOSBox Staging、DOSBox-X、SAM 3.1、VTracer…）各有自己的许可，见 [docs/RESEARCH.md](docs/RESEARCH.md)。
