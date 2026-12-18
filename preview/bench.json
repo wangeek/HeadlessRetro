@@ -1,0 +1,19 @@
+﻿{
+  "frames": 400,
+  "scale": 4,
+  "tile_size": 16,
+  "sprites_in_table": 1173,
+  "memory_table_mb": 17.9921875,
+  "overlay_ms_mean": 3.5434242499999984,
+  "overlay_ms_p50": 3.7261,
+  "overlay_ms_p95": 4.5954999999999995,
+  "overlay_ms_p99": 5.525600000000001,
+  "overlay_ms_max": 6.5232,
+  "baseline_nearest_ms_mean": 0.8282827499999995,
+  "implied_fps": 282.2128905394268,
+  "tiles_per_frame": 80,
+  "tile_hits_per_frame": 80.0,
+  "tile_hit_rate": 1.0,
+  "output_width": 640,
+  "output_height": 480
+}

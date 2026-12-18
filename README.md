@@ -1,0 +1,225 @@
+# HeadlessRetro · 无头复古游戏高清资产编译容器
+
+> 把 AI 的重活留在离线编译期，让玩家端只做「低清像素块哈希 → 透明高清 PNG 查表叠画」。
+
+这是把 **无头模拟器 + 自动游玩 + 离线抠图 / 矢量化 → 哈希驱动运行期叠加** 落成一整套可运行工程的实现：Rust 编排 CLI `hrc`、统一容器协议 `hrc/1`（5 个原子原语）、Python 离线 HD Worker、资产规范（`raw/` · `hd/` · `meta.json` · `auto_draft` / `manual_verified`）以及零 AI 运行期合成器与热重载。
+
+仓库内置一个 160×120 的确定性像素小游戏 **Moss Knight**（`builtin-demo` 参考容器），所以全链路不需要任何 ROM / 模拟器二进制就能真实跑通并验收；DOSBox 等真实模拟器只需要实现同一套协议（见 [docs/DOSBOX_ADAPTER.md](docs/DOSBOX_ADAPTER.md)）。
+
+![HD overlay preview](preview/play/hd.png)
+
+*玩家端输出（640×480，4×，纯软件合成）。完整对比见 [preview/comparison.png](preview/comparison.png)。*
+
+---
+
+## 现在能跑什么（2026-12-18 本机实测）
+
+| 能力 | 状态 | 证据 |
+|---|---|---|
+| `hrc/1` 协议 + 5 原语（`builtin-demo`） | ✅ 通过 8/8 黑盒一致性检查 | `hrc conformance` |
+| `save_state` / `load_state` 树搜索自动游玩 | ✅ 36 个状态，发现招牌 / 宝箱 / 金币 / 商店分支 | `hrc compile` |
+| 块哈希去重 + `raw/` 沉淀 | ✅ 一次编译得到 **1173** 个唯一块（tile 16×16） | `assets/moss_knight/meta.json` |
+| Python Worker：蒙版 → 平滑放大 → 透明 PNG | ✅ native 后端 1173/1173 成功，0 失败 | `hrc compile` |
+| 运行期零 AI 哈希查表合成 | ✅ 场景命中率 100%（80 块/帧）；400 帧压测均值 **3.54 ms**，约 **282 FPS**（640×480，CPU） | [preview/bench.json](preview/bench.json) |
+| `auto_draft` / `manual_verified` 锁 | ✅ 外部修改 HD PNG → 自动锁定 + 同进程热重载 | [scripts/hot_reload_demo.py](scripts/hot_reload_demo.py) · [preview/hot_reload/result.json](preview/hot_reload/result.json) |
+| 自动化测试 | ✅ Rust 31 项 + Python 17 项 | `cargo test --workspace`；`python -m unittest discover -s worker/tests` |
+| 真实 DOSBox Staging 适配器 | 🧭 已完成源码级调研 + Hook 设计，尚未实现（上游缺 save state / 输入 / framebuffer 接口） | [docs/DOSBOX_ADAPTER.md](docs/DOSBOX_ADAPTER.md) |
+| SAM 3.1 / VTracer 可选后端 | 🧩 适配代码已写，本机未安装权重/依赖，未实测 | [worker/README.md](worker/README.md) |
+
+> 冷启动编译（36 状态 → 1173 块 → Worker 全量 HD）在本机约 **29 秒**，其中爬取 10.2 秒，Worker 1173 次 `/compile` 约 16 秒。算力全部在编译期消耗；运行期只做整数倍最近邻底图 + 按哈希叠画。
+
+---
+
+## 快速开始
+
+需要 Rust（stable）+ Python ≥3.10（`numpy`、`Pillow`）。Windows 下可执行文件为 `target/release/hrc.exe`，下面统一写 `hrc`。
+
+```powershell
+# 1) 构建 Rust 控制面（仅首次需要网络；依赖已在本机缓存）
+cargo build --release -p hrc-cli
+
+# 2) 启动 Python Worker（另一个终端；worker/ 目录下）
+cd worker
+python -m hrc_worker serve --port 8787
+
+# 3) 探针 / 协议自检
+hrc probe
+hrc conformance
+hrc serve --bind 127.0.0.1:7801        # 可选：把内置容器以 TCP 暴露给别的客户端
+hrc probe --container tcp://127.0.0.1:7801
+hrc conformance --container tcp://127.0.0.1:7801
+
+# 4) 一键编译：自动游玩 → 块指纹去重 → Worker → HD 草稿
+hrc compile                             # 默认 36 状态上限、tile 16、scale 4
+hrc assets stats --assets assets/moss_knight
+hrc assets list --status manual_verified
+
+# 5) 运行期预览（零 AI，逐帧刷新表）
+hrc overlay --actions "tap:Enter,wait:36" --out preview/play
+hrc bench --frames 400
+
+# 6) 人工精修热重载实证（复制资产库到 preview/hot_reload/library，原库不动）
+python scripts/hot_reload_demo.py
+
+# 7) 测试
+cargo test --workspace
+cd worker && python -m unittest discover -s tests
+```
+
+更细的命令、全部参数见各命令 `--help`；协议细节见 [docs/PROTOCOL.md](docs/PROTOCOL.md)。
+
+### 一次真实的预览巡游
+
+```powershell
+# 标题 → 开场（等待 36 帧来到稳定的动画相位）
+hrc overlay --actions "wait:1" --out preview/title
+hrc overlay --actions "tap:Enter,wait:36" --out preview/play
+
+# 走到路牌旁按 Enter → 对话
+hrc overlay --actions "tap:Enter,hold:ArrowRight:11,tap:Enter,wait:2" --out preview/dialog
+
+# 走到宝箱按 Enter（+7 金币）→ 关对话 → 走到门口 → 进商店 → 选择 SHIELD
+hrc overlay --actions "tap:Enter,hold:ArrowRight:46,tap:Enter,wait:1,tap:Enter,wait:1,tap:Enter,wait:1,hold:ArrowRight:12,tap:Enter,wait:3,tap:ArrowDown,wait:2" --out preview/shop
+```
+
+每个输出目录含 `raw.png`（160×120 原始帧）、`nearest.png`（最近邻 4× 基线）、`hd.png`（叠加合成结果）和 `report.json`（命中率、耗时、刷新事件）。
+
+| 场景 | 预览 |
+|---|---|
+| 标题 | ![title](preview/title/hd.png) |
+| 路牌对话 | ![dialog](preview/dialog/hd.png) |
+| 商店 | ![shop](preview/shop/hd.png) |
+| 最近邻基线 vs HD 叠加 | ![comparison](preview/comparison.png) |
+
+---
+
+## 架构
+
+```
+                    Phase 1 · 离线编译期（Headless，不限帧率）                    Phase 2 · 运行期（零 AI，满帧）
+┌──────────────────────────────────────────────────────────────┐   ┌──────────────────────────────────────┐
+│ hrc (Rust CLI)                                               │   │ hrc overlay / 未来的轻量容器渲染器     │
+│  ├─ Session ── hrc/1 五原语客户端 ────────────────┐          │   │  raw frame                           │
+│  ├─ explore：BFS + save_state/load_state 状态树     │          │   │    │   按块哈希查表               │
+│  ├─ Harvester：块指纹去重 → raw/<hash>.png        │          │   │    ▼                                 │
+│  ├─ compile_pending：只把“没见过的哈希”派给 Worker │          │   │  nearest 底图 + hd/<hash>.png 叠加   │
+│  └─ AssetStore：meta.json + auto_draft 锁         │          │   │    │                                 │
+└───────────────┬───────────────────────────────────┘          │   │    ▼                                 │
+                │ HTTP POST /compile（JSON, base64 PNG）        │   │  HD frame (RGBA)                     │
+                ▼                                              │   │    ▲                                 │
+┌──────────────────────────────────────────────────────────────┘   │  AssetStore.scan_external_changes()  │
+│ Python hrc_worker（离线）                                       │  │  → 人工修 PNG 立即自动锁定 + 热重载   │
+│  1. matte @ 1x：边界泛洪 / 预抠 alpha / 可选 SAM 3.1 提示分割   │  └──────────────────────────────────────┘
+│  2. bleed：把前景颜色外扩到透明区（在低清分辨率做去污）          │
+│  3. upscale：alpha 双三次 + 对比曲线 → 平滑抗锯齿边              │
+│  4. PNG RGBA（straight alpha），可切换 VTracer 矢量化           │
+└──────────────────────────────────────────────────────────────┘
+```
+
+设计要点（与决策摘要一一对应）：
+
+1. **编译期与运行期解耦**：`hrc compile` 才调用 Worker；`overlay` / `bench` 完全不含 AI、网络和随机数，输出只依赖当前低清帧与内存中的 HD 表。
+2. **顺序锁死**：`matte.py` 先在 **原始低清分辨率** 求 alpha 并把前景色外扩；`vectorize.py` 只对「已抠出的 alpha + 前景色」做平滑放大 —— 背景色没有机会混入边缘。
+3. **统一协议**：`hrc-protocol` 里只有 5 个原语（外加 `hello` 能力发现、`ping` 存活检查）。`builtin-demo` 走这个 trait；TCP 桥 `/hrc serve` 也只是把同一个 trait 包成换行分隔 JSON，所以未来的 DOSBox / 86Box / QEMU 适配器不改上层一行代码。
+4. **人工干预闭环**：`hd/<hash>.png` 被外部改写的字节一旦被观察到，草稿立刻变 `manual_verified` 且热重载；Worker 永远不会覆盖它。
+
+### 五个原子原语
+
+| 原语 | `hrc/1` 消息 | 语义 | 参考实现（builtin-demo） |
+|---|---|---|---|
+| `read_frame()` | `{"op":"read_frame","view":"raw"\|"present"}` | 当前原始未缩放 Framebuffer（RGBA8），可选 256 色调色板；`present` 为叠加后输出 | 纯函数 `render_state(&state)` |
+| `send_input(event)` | `{"op":"send_input","event":{...}}` | 注入键盘按下/抬起/tap、鼠标移动/按键 | 键位集合 + 单次 tap 队列，确定性地在下一 tick 消费 |
+| `step_frame(n)` | `{"op":"step_frame","n":N}` | 冻结外部时钟、精确推进 N 帧；返回新的 `frame_index` | 状态机 tick，纯计数器；无墙钟 |
+| `save_state(id)` / `load_state(id)` | `{"op":"save_state","id":"..."}` … | 快照 / 回档（含 frame_index）；`load` 清空输入缓冲 | `GameState` 的完整 clone（含 tick、金币、对话等） |
+| `inject_overlay(hash_table)` | `{"op":"inject_overlay","overlay":{...}}` | 安装 hash → 透明 PNG 表，之后 `read_frame view=present` 直接输出叠画帧 | 复用 `hrc_core::composite_frame`，与宿主 runtime 同一实现 |
+
+### 哈希与查表
+
+- 块切分：一帧按 `tile=16` 切成网格（160×120 → 10×8 = 80 块；边缘块保持真实尺寸）。
+- 主键：`BLAKE3("hrc-block-v1\0" || width || height || RGBA 字节)`，取前 128 bit，32 位小写 hex 即 `<hash>`。
+  **必须精确**：同像素同 hash，不同像素不同 hash，不做感知近似（感知哈希 `dhash` 仅作近似查重参考，绝不会作为查表键）。
+- 运行期：每帧对每块算 hash → 查 `OverlayTable` → 命中则把 `hd/<hash>.png` source-over 叠到最近邻放大的底图上 → 上屏。未命中就保留低清底图（不会崩、不会闪烁）。
+- 去重是天然的：同一块无论出现在哪一帧、哪个坐标，都只对应一个 hash（`seen_count` 累积命中次数，`source` 记录首次来源帧号与坐标）。
+
+更完整的规范：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/ASSET_FORMAT.md](docs/ASSET_FORMAT.md)。
+
+---
+
+## 资产库规范与热重载
+
+```
+assets/<game_id>/
+  meta.json         # 库级索引（schema=1）：tile_size / scale / 每个 hash 的元数据与状态锁
+  raw/<hash>.png    # 原始低清块（RGBA PNG）—— 无污染重跑基准
+  hd/<hash>.png     # Worker 生成的透明高清（straight alpha RGBA）或人工定稿
+```
+
+`meta.json.assets[hash]` 主要字段：`width/height`、`scale`、`pivot`、`status`（`auto_draft` | `manual_verified`）、`source{game_id,frame,x,y}`、`first_seen_frame/last_seen_frame/seen_count`、`raw_digest/hd_digest/hd_width/hd_height`、`worker{backend,version,elapsed_ms,alpha_coverage,notes}`、`verified{by,at,note}`。
+
+### 人工精修 → 自动锁定 → 热重载
+
+1. 用任意画图工具（Aseprite / Photoshop / GIMP…）直接编辑 `assets/<game_id>/hd/<hash>.png` 并保存（PNG，8-bit RGBA）。
+2. 运行中的 `hrc overlay` 每帧刷新表：发现 `hd/<hash>.png` 的字节与 `meta.json` 记录的 `hd_digest` 不一致 →
+   **自动把该资产改为 `manual_verified`**（`verified.by = "external_edit"`）并立刻把新图换入内存表；同一进程的后续帧直接生效。没有运行中的 runtime 时，`hrc assets verify` 做同样的检测与锁定。
+3. Worker / `hrc compile` 从此永不覆盖它（`AssetStore::set_hd` 返回 `Locked`）。要交还给 AI 重跑：`hrc assets unlock --assets ... --hash <前缀>`。
+4. 重新编译全部草稿（例如模型升级）：`hrc compile --no-crawl --refresh-drafts` —— 只遍历 `auto_draft`，`manual_verified` 连请求都不会发给 Worker。
+
+本机实证（脚本运行中，在 `hrc overlay` 跑到第 ~0.9 s 时改写某个 `hd/*.png`）：
+
+- [preview/hot_reload/result.json](preview/hot_reload/result.json)：`auto_lock_event_seen=true`、`status_after="manual_verified"`、`asset_manual_verified=1`、`same_process_hot_reload=true`
+- [preview/hot_reload/edited_tile.png](preview/hot_reload/edited_tile.png)：人工改出来的洋红/青色棋盘标记
+- [preview/hot_reload/after/hd.png](preview/hot_reload/after/hd.png)：同一进程最终帧，门口那块砖上能看到标记（说明是热重载而不是重启读盘）
+- [preview/hot_reload/meta_entry_after.json](preview/hot_reload/meta_entry_after.json)：`status: manual_verified`，`verified.by: external_edit`
+
+> 写入中途的半张 PNG 被轮询撞到时，会被当作可重试错误忽略，下一次轮询自动重试（由绘图中软件的保存方式决定）；完整规则见 [docs/ASSET_FORMAT.md](docs/ASSET_FORMAT.md)。
+
+---
+
+## 关于真实模拟器：先纠正三个上游事实（2026-12-18 源码核实）
+
+决策摘要里对 DOSBox Staging 0.83.x 的预期有两处与上游现状不符；这直接影响了本仓库的实现顺序：
+
+| 原先的预期 | 核实结果（DOSBox Staging v0.83.1，2026-11-14 发布） |
+|---|---|
+| 有 save state | **没有**。全仓无 state 模块，issue #313 已 closed `won't do`；`save_state` / `load_state` 必须自己 patch（CPU/paging、内存、PIC/timer、VGA、DOS 结构…），或换 DOSBox-X。 |
+| 有 HTTP API 内存探针 | 有，但很薄：`[webserver] webserver_enabled`，路由只有 `/api/v1/cpu/state`、`/api/v1/dos/internals`、`/api/v1/memory/...`（读/写）、`/api/v1/dosbox/info`（main 加 shutdown）。**没有 framebuffer / 输入 / 单步接口**。webserver 的命令通过 `Webserver::Bridge::ProcessRequests()` 在模拟线程执行，是个很好的挂载点。 |
+| 原生支持无头 / 棋盘格去抖动 | `[render] dedithering` 确实存在（on/off/0-100，OpenGL 输出才生效）。但**没有专门的无头选项**；SDL3 有 `dummy`/`offscreen` 视频驱动，是否能在 DOSBox Staging 里创建窗口 + 软件渲染器尚未实测。 |
+| 5 原语“仅靠薄 Hook” | 除“薄 Hook”外，真正缺的是 **确定性单步时钟**：`normal_loop()` 里 `increase_ticks()` 用 `steady_clock` 回填 tick 预算，主循环的呈现节流也在墙钟上；需要把 `timer.h` 的 `GetTicks*` 虚拟化、绕过 `GFX_MaybePresentFrame` 的计时门、固定 cycles、`nosound`，在 `RENDER_EndUpdate(false)` 里计帧并让出。 |
+
+因此本仓库先把**协议、Rust 控制面、资产规范、Worker、运行期与热重载全部用内置参考容器真实跑通**（这也正好对应路线图 Step 2/3 的验证目标），并把 DOSBox Staging 的 Hook 方案、精确源码位置与备选（DOSBox-X 的 `src/misc/savestates.cpp` + `src/agent/*` JSON-RPC、86Box/QEMU 的 QMP）写成可施工的设计：**[docs/DOSBOX_ADAPTER.md](docs/DOSBOX_ADAPTER.md)**。
+
+---
+
+## 目录结构
+
+```
+HeadlessRetro/
+├─ crates/
+│  ├─ hrc-core/        Frame · PNG · 块哈希 · AssetStore(meta/锁/外部修改扫描) · OverlayRuntime
+│  ├─ hrc-protocol/    hrc/1 消息类型 · HeadlessContainer trait · RemoteContainer · serve_tcp
+│  ├─ hrc-reference/   内置参考容器 Moss Knight：确定性像素游戏 + 5 原语实现
+│  └─ hrc-cli/         hrc 二进制：probe/serve/conformance/capture/crawl/compile/overlay/assets/bench
+├─ worker/
+│  ├─ hrc_worker/      matte.py · vectorize.py · pipeline.py · backends.py · server.py · cli.py
+│  ├─ tests/           17 项 unittest（含真实 HTTP 往返）
+│  └─ README.md        Worker HTTP 契约与可选后端（SAM 3.1 / VTracer）安装说明
+├─ assets/moss_knight/ 本机编译产物：1173 个 raw PNG + 1173 个 hd PNG + meta.json（2.7 MB）
+├─ preview/            各场景 raw/nearest/hd 预览、对比图、bench.json、hot_reload 实证
+├─ scripts/            hot_reload_demo.py（真实同进程热重载）· make_comparison.py
+├─ containers/dosbox/  README（指向设计文档）
+└─ docs/               ARCHITECTURE · PROTOCOL · ASSET_FORMAT · DOSBOX_ADAPTER · RESEARCH · ROADMAP
+```
+
+## 已知边界（不是宣传语）
+
+- 参考游戏是**合成 test fixture**，不是从真实 DOS 游戏截图/ROM 编译的资产包；真实适配器尚待实现（见上）。
+- 原生矢量化 = bicubic alpha + 对比曲线 + 低清前景色外扩（flat 填充）。它是「平滑的抗锯齿轮廓」，不是 potrace 那种真正 Bezier 路径；需要更“矢量”的线条时安装 VTracer 后端（已适配，未实测）。
+- 按 16×16 网格切块，跨块边界的精灵会被逐块平滑，格线处轮廓可能出现极小缺口/台阶；这是 tile 方案的已知折衷，后续可做「相邻块联合抠图 / 重叠 tile」。
+- 边界泛洪蒙版默认假设「边界主色 = 背景」；满幅场景块自动保持不透明（不误伤），但真正贴边的精灵需改用 SAM 文本提示蒙版（可选后端，未实测）。
+- 状态去重依赖「规范动画相位」：内置游戏所有动画都是 `tick % 48` 的函数，爬虫在每个动作后对齐到相位 0 再取帧指纹。对真实游戏，应改用内存探针/状态摘要或可重复的静止帧。
+- 没有 LLM 策略的自主游玩 Agent（Step 4 的“AI Agent”部分）；当前是确定性的动作集 + BFS 状态树，已经验证 `save_state/load_state` 搜索闭环与去重。
+- `meta.json` 假定一个写入方（编译器）；运行期会为自动锁定写回 meta。并发多进程写入时只对「锁定」做了合并保护，没有文件锁。benchmark 是合成器的局部渲染耗时，不含模拟器/解码/显示。
+
+## 许可
+
+MIT（本仓库原创代码）。引用的上游项目（DOSBox Staging、DOSBox-X、SAM 3.1、VTracer…）各有自己的许可，见 [docs/RESEARCH.md](docs/RESEARCH.md)。

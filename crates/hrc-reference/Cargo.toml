@@ -1,0 +1,14 @@
+[package]
+name = "hrc-reference"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HeadlessRetro reference container: a deterministic built-in pixel-art test game exposing the 5 primitives"
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hrc-core = { path = "../hrc-core" }
+hrc-protocol = { path = "../hrc-protocol" }

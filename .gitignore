@@ -1,0 +1,23 @@
+# Rust build artifacts
+/target/
+/cargo-fetch.log
+/cargo-fetch2.log
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+
+# transient working dirs
+/captures/
+/preview/hot_reload/library/
+*.tmp
+.hrc-temp/
+
+# local editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

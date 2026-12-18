@@ -1,0 +1,13 @@
+[package]
+name = "hrc-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HeadlessRetro core: frames, block fingerprints, asset library and overlay compositor"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+blake3.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }

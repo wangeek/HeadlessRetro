@@ -1,0 +1,18 @@
+{
+  "hash": "ba120b6f40ac5be7a32a98e212463635",
+  "tile_col": 8,
+  "tile_row": 6,
+  "actions": "tap:Enter,wait:420",
+  "frames_rendered": 422,
+  "edit_performed_at_s": 0.921,
+  "runtime_seconds": 29.14,
+  "refresh_events": [
+    "AUTO-LOCKED ba120b6f40ac 鈥?hd PNG changed on disk, now manual_verified + reloaded"
+  ],
+  "auto_lock_event_seen": true,
+  "status_after": "manual_verified",
+  "verified_by": "external_edit",
+  "asset_manual_verified": 1,
+  "same_process_hot_reload": true,
+  "note": "runtime refresh polled the HD table every frame; the edit happened while the overlay process kept running"
+}

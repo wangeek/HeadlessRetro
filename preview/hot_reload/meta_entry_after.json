@@ -1,0 +1,40 @@
+{
+  "hash": "ba120b6f40ac5be7a32a98e212463635",
+  "width": 16,
+  "height": 16,
+  "scale": 4,
+  "pivot": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "status": "manual_verified",
+  "source": {
+    "game_id": "moss_knight",
+    "frame": 1,
+    "x": 128,
+    "y": 96
+  },
+  "first_seen_frame": 1,
+  "last_seen_frame": 528,
+  "seen_count": 4042,
+  "raw_digest": "f5d562272634d58f187a59a646c865fd8ef9926691e78d8e113c53f69a82e50f",
+  "hd_digest": "3be85f74d667919614fe7f8a3897df246879abdf2486f71e6f7532c870ca8f93",
+  "hd_width": 64,
+  "hd_height": 64,
+  "worker": {
+    "backend": "native",
+    "version": "0.1.0",
+    "elapsed_ms": 2,
+    "alpha_coverage": 0.831299,
+    "notes": [
+      "smooth matte upscale: bicubic alpha + contrast curve; foreground colour bleed at 1x"
+    ]
+  },
+  "verified": {
+    "by": "external_edit",
+    "at": "2026-12-18T14:14:36Z",
+    "note": "hd PNG was modified outside the compiler"
+  },
+  "created_at": "2026-12-18T14:11:05Z",
+  "updated_at": "2026-12-18T14:14:36Z"
+}

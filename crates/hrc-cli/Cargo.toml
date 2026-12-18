@@ -1,0 +1,20 @@
+[package]
+name = "hrc-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "hrc — HeadlessRetro command line: probe, crawl, compile, overlay, bench, assets"
+
+[[bin]]
+name = "hrc"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+base64.workspace = true
+hrc-core = { path = "../hrc-core" }
+hrc-protocol = { path = "../hrc-protocol" }
+hrc-reference = { path = "../hrc-reference" }

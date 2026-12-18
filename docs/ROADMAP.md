@@ -1,0 +1,64 @@
+# 路线图落地状态 · Roadmap status
+
+对照决策摘要里的 MVP Step 1–5（2026-12-18 本机实测状态）。
+
+| Step | 摘要要求 | 状态 | 说明 |
+|---|---|---|---|
+| 1 | DOSBox Staging 容器封装，打通 5 原语（先 read_frame/send_input/step_frame/save_state/load_state），用 Rust CLI 验证开场 + 移动帧 | 🟡 **协议/控制面闭环完成；真实 DOSBox hook 为设计** | `hrc/1` 5 原语、`hrc serve` TCP 桥、`hrc conformance` 8/8、`hrc capture` 都已在 `builtin-demo`（Moss Knight）上真实跑通；**DOSBox Staging v0.83.1 没有 savestate / 输入 / framebuffer / 单步接口**，上游核实与施工图见 [DOSBOX_ADAPTER.md](DOSBOX_ADAPTER.md)。`hrc` 侧不需要改一行就能接它。 |
+| 2 | 低清块指纹去重 + `inject_overlay` 查表；手改 1 张导出 PNG → 实时热替换生效 | ✅ 完成 | BLAKE3-128 精确块哈希、`raw → hd` 去重、`inject_overlay`（conformance #7）、`OverlayRuntime` 热重载 + 外部编辑自动 `manual_verified`；[scripts/hot_reload_demo.py](../scripts/hot_reload_demo.py) 在真实 `hrc overlay` 进程渲染期间改 `hd/*.png`，同进程下一帧生效；[result.json](../preview/hot_reload/result.json) `same_process_hot_reload: true`。 |
+| 3 | Python AI Worker 接入：未命中 raw 块 → IPC/HTTP → `SAM 3.1 抠图 → 矢量化平滑放大 → 透明 PNG` | ✅ native 闭环完成；SAM / VTracer 可选适配已写未实测 | HTTP `POST /compile`（协议 1）；native 后端（边界泛洪蒙版 → 1x 去污 bleed → bicubic alpha 对比曲线平滑放大）实跑 1173/1173 成功；SAM 3.1（文本提示蒙版，官方 `facebookresearch/sam3` 源码 API）与 VTracer 1.0 适配已写好但本机没安装（gated 权重/CUDA≥12.6 约束、无 vtracer 包）→ 被请求时给出清晰错误或回退。**并非本次实际跑了 SAM 3.1**。 |
+| 4 | AI 自动游玩爬虫：视觉 + 状态探针 + save_state/load_state 分支遍历 | 🟡 部分完成（确定性 BFS，无 LLM 策略） | `hrc compile` 用 `save_state/load_state` 做 BFS 树搜索，36 个状态覆盖招牌对话/宝箱/金币/商店分支，逐帧 harvest 出 1173 块；种子是固定动作集而非视觉/LLM Agent。`GameState.tick` 的 `%48` 动画相位让同语义状态指纹一致（demo 专用）；真实游戏需要内存探针/状态摘要（协议外可选，未实现）。 |
+| 5 | 86Box / QEMU Win98 容器，复用同一套上层 | ⬜ 未开始（设计备忘） | 只写了接口方向（QMP stop/cont、screendump(PPM)、savevm/loadvm、sendkey/input-send-event、HMP xp…）见 [DOSBOX_ADAPTER.md §5](DOSBOX_ADAPTER.md)，**UNVERIFIED**。协议 trait 与资产规范不需要改。 |
+
+---
+
+## 本次实际交付
+
+### Rust（31 tests）
+
+- `hrc-core`（18 tests）：RGBA Frame、PNG 编解码、BLAKE3-128 块哈希 / 帧指纹 / dhash、`AssetStore`（schema/tile/scale 校验、原子写、digest、touch/seen、set_hd、锁、外部修改扫描、meta 合并）、`OverlayRuntime`（合成、热重载、自动锁）、palette、时间。
+- `hrc-protocol`（5 tests）：hrc/1 wire 类型、`HeadlessContainer` trait、`RemoteContainer`、`serve_io`/`serve_tcp`、错误信封。
+- `hrc-reference`（8 tests）：Moss Knight 状态机 + 像素画渲染（font 5×7、ASCII sprites）、5 原语、保存/加载、覆盖提示/对话/商店流的测试。
+- `hrc-cli`：`probe / serve / conformance / capture / crawl / compile / overlay / assets / bench`。
+
+### Python（17 tests）
+
+- matte 边界泛洪/预抠/全不透明/颜色外扩；vectorize alpha 平滑/scale 1/soft/错误输入；
+  pipeline 端到端 PNG；payload 校验；SAM 缺 prompt 清晰报错；HTTP `/health`、`/compile` 往返、坏请求 JSON 错误。
+
+### 运行实测产物（本机，Windows 11 x64 / RTX 4060 Laptop / Rust release）
+
+- 资产库 `assets/moss_knight`：1173 blocks（全部 `auto_draft`、全部有 hd），2.7 MB，`tile=16`、`scale=4`，耗时：爬取约 10.2 s，Worker 1173 次调用约 16 s，总计约 29 s。
+- `preview/{title,play,dialog,shop}/{raw,nearest,hd}.png + report.json`：640×480；play 场景 38 帧 3040/3040 块命中（100%）；shop 巡游 6320 块 98.4% 命中（部分过程中间帧的块未在编译期见过 → 保留 nearest 底图，属预期）。
+- `preview/bench.json`：400 帧，均值 3.54 ms/帧，p50 3.73，p95 4.60，p99 5.53，max 6.52，**282 FPS 等效**，表 1173 精灵 / 17.99 MiB，最近邻基线 0.83 ms。
+- `preview/hot_reload/*`：同进程热重载实证（见 Step 2）。
+- `preview/comparison.png`：最近邻基线 vs HD 叠加的带标签对比图。
+
+### 复现
+
+```powershell
+cargo test --workspace --offline
+cd worker; python -m unittest discover -s tests; cd ..
+hrc probe; hrc conformance
+# terminal A: cd worker; python -m hrc_worker serve --port 8787
+hrc compile                                   # 10–30 s，得到 ~1173 个资产
+hrc overlay --actions "tap:Enter,wait:36" --out preview/play
+hrc bench --frames 400
+python scripts/hot_reload_demo.py
+```
+
+---
+
+## 下一步（建议排序）
+
+1. **让真实游戏跑起来（Step 1 收尾）**：在 DOSBox Staging v0.83.1 fork 上按 [DOSBOX_ADAPTER.md §4](DOSBOX_ADAPTER.md) 顺序：
+   `src/hrchook` TCP bridge → read_frame（latch at `RENDER_EndUpdate(false)`）→ send_input（`MAPPER_CheckEvent`/`MOUSE_Event*`）
+   → 虚拟时钟 `step_frame`（`timer.h` + `normal_loop`）→ conformance 逐条转绿。先做「无快照」的版本，验证 read/input/step。
+   完整 save_state 单独排期，或并行开 DOSBox-X 分支（已有 `src/misc/savestates.cpp`）。
+2. **爬虫策略**：真游戏上先跑手写/录制动作序列做 warm-up；再把「规范相位」换成状态探针（DOSBox webserver memory / DOSBox-X DebuggerAdapter / QEMU gdbstub）；
+   再接视觉策略（可用多模态模型决定动作，或直接强化脚本）。
+3. **质量/成本**：尝试 block 选择（只对非背景/变化块派发 Worker）、更大 tile、tile 间重叠避免边界缺口；
+   在可安装 VTracer + 光栅器的机器上验证可选后端；SAM 3.1 需要 CUDA ≥12.6 环境（升级 torch/CUDA）与接受 gated 许可。
+4. **运行期**：如果目标 320×200@4x 或更大，可把合成器做成行/块级快路径或 GPU 叠图（当前 CPU 640×480 已经 ~280 FPS）；
+   宿主 runtime 加`--watch` 播放循环（目前 `hrc overlay` 是一次 tour 然后退出；`OverlayRuntime` API 本身可循环调用/热刷新）。
+5. **Step 5**：QEMU QMP 适配器（先做 screenshot + stop/cont + input），86Box 再看其远程接口是否可行。

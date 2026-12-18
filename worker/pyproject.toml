@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hrc-worker"
+version = "0.1.0"
+description = "HeadlessRetro offline HD asset worker: matte -> smooth vector-like upscale -> transparent PNG"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+vector = ["vtracer>=1.0", "cairosvg>=2.9"]
+ai = ["torch>=2.7"]
+
+[project.scripts]
+hrc-worker = "hrc_worker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hrc_worker*"]

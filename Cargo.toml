@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hrc-core",
+    "crates/hrc-protocol",
+    "crates/hrc-reference",
+    "crates/hrc-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["HeadlessRetro contributors"]
+repository = "https://example.invalid/headless-retro"
+description = "Headless retro-game HD asset compilation container"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+blake3 = "1"
+base64 = "0.22"
+# default features bring anstream/anstyle-wincon/windows-sys for coloured help;
+# we do not need colour, so keep the dependency tree small and robust.
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

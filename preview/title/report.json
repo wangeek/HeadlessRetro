@@ -1,0 +1,21 @@
+{
+  "frames_rendered": 2,
+  "sprites_in_table": 1173,
+  "tiles_total": 160,
+  "tile_hits": 160,
+  "tile_misses": 0,
+  "tile_hit_rate": 1.0,
+  "render_ms_mean": 5.46925,
+  "render_ms_p95": 7.0705,
+  "render_ms_max": 7.0705,
+  "render_ms_last": 7.0705,
+  "refresh_events": [],
+  "asset_total": 1173,
+  "asset_with_hd": 1173,
+  "asset_manual_verified": 0,
+  "raw_frame": "preview\\title\\raw.png",
+  "hd_frame": "preview\\title\\hd.png",
+  "nearest_frame": "preview\\title\\nearest.png",
+  "tile_size": 16,
+  "scale": 4
+}

@@ -1,0 +1,23 @@
+{
+  "frames_rendered": 422,
+  "sprites_in_table": 1173,
+  "tiles_total": 33760,
+  "tile_hits": 33760,
+  "tile_misses": 0,
+  "tile_hit_rate": 1.0,
+  "render_ms_mean": 4.266935071090049,
+  "render_ms_p95": 5.994,
+  "render_ms_max": 11.3454,
+  "render_ms_last": 5.277900000000001,
+  "refresh_events": [
+    "AUTO-LOCKED ba120b6f40ac 鈥?hd PNG changed on disk, now manual_verified + reloaded"
+  ],
+  "asset_total": 1173,
+  "asset_with_hd": 1173,
+  "asset_manual_verified": 1,
+  "raw_frame": "D:\\Lab\\HeadlessRetro\\preview\\hot_reload\\after\\raw.png",
+  "hd_frame": "D:\\Lab\\HeadlessRetro\\preview\\hot_reload\\after\\hd.png",
+  "nearest_frame": "D:\\Lab\\HeadlessRetro\\preview\\hot_reload\\after\\nearest.png",
+  "tile_size": 16,
+  "scale": 4
+}
