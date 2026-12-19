@@ -150,7 +150,7 @@
     "mismatch_samples": [],
     "note": "changed_pixels is for the 640x400 render; divided by 4 for native 320x200"
   },
-  "hd_registry_total": 90,
+  "hd_registry_total": 175,
   "hd_registry_base": 88,
-  "hd_registry_on_demand": 2
+  "hd_registry_on_demand": 87
 }

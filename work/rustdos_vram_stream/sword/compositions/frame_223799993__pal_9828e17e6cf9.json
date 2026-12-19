@@ -1,0 +1,65 @@
+{
+  "icount": 223799993,
+  "time_ms_approx": 7460.0,
+  "palette_id": "pal_9828e17e6cf9",
+  "state_index": 479,
+  "output": "frame_223799993__pal_9828e17e6cf9.png",
+  "size": [
+    2880,
+    1800
+  ],
+  "scale": 9,
+  "owner_file": "owners/223799993.i16.z",
+  "layer_groups": [
+    {
+      "layer_type": "block",
+      "occurrence_index": 81,
+      "variant_id": "mb_0b35ecc7c0bb",
+      "shape": "rect",
+      "visible_pixels": 3870,
+      "hd": "memory_assets/hd9/mb_0b35ecc7c0bb__pal_9828e17e6cf9.png",
+      "hd_origin": "catalog_default"
+    },
+    {
+      "layer_type": "block",
+      "occurrence_index": 82,
+      "variant_id": "mb_552f0d5235bc",
+      "shape": "rect",
+      "visible_pixels": 21462,
+      "hd": "memory_assets/hd9/mb_552f0d5235bc__pal_9828e17e6cf9.png",
+      "hd_origin": "catalog_default"
+    },
+    {
+      "layer_type": "block",
+      "occurrence_index": 157,
+      "variant_id": "mb_f3d838bf2c56",
+      "shape": "write8",
+      "visible_pixels": 2,
+      "hd": "memory_assets/hd9/mb_f3d838bf2c56__pal_9828e17e6cf9.png",
+      "hd_origin": "catalog_default"
+    },
+    {
+      "layer_type": "block",
+      "occurrence_index": 158,
+      "variant_id": "mb_87615d7f0751",
+      "shape": "write8",
+      "visible_pixels": 780,
+      "hd": "memory_assets/hd9/mb_87615d7f0751__pal_9828e17e6cf9.png",
+      "hd_origin": "catalog_default"
+    }
+  ],
+  "baseline": {
+    "baseline_key": "c50676e6495115e5",
+    "baseline_hd": "compositions/baselines/hd9/c50676e6495115e5.png",
+    "unowned_pixels": 37886
+  },
+  "native_pixels_owned": 26114,
+  "native_pixels_painted": 64000,
+  "native_pixels_unowned": 37886,
+  "extra_hd_generated": [],
+  "verification": {
+    "pixels_checked_against_layer_source": 64000,
+    "baseline_pixels_checked": 37886,
+    "mismatches": 0
+  }
+}

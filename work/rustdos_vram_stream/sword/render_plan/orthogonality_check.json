@@ -9,5 +9,6 @@
     "hd_renders.jsonl",
     "hd_renders_extra.jsonl",
     "hd_backends.json"
-  ]
+  ],
+  "hd_files": 175
 }

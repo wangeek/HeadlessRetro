@@ -1,0 +1,28 @@
+{
+  "icount": 182699993,
+  "time_ms_approx": 6090.0,
+  "palette_id": "pal_9eb798512e1e",
+  "state_index": 403,
+  "output": "frame_182699993__pal_9eb798512e1e.png",
+  "size": [
+    2880,
+    1800
+  ],
+  "scale": 9,
+  "owner_file": "owners/182699993.i16.z",
+  "layer_groups": [],
+  "baseline": {
+    "baseline_key": "709110cda55d700d",
+    "baseline_hd": "compositions/baselines/hd9/709110cda55d700d.png",
+    "unowned_pixels": 64000
+  },
+  "native_pixels_owned": 0,
+  "native_pixels_painted": 64000,
+  "native_pixels_unowned": 64000,
+  "extra_hd_generated": [],
+  "verification": {
+    "pixels_checked_against_layer_source": 64000,
+    "baseline_pixels_checked": 64000,
+    "mismatches": 0
+  }
+}

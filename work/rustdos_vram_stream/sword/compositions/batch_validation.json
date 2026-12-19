@@ -1,0 +1,11 @@
+{
+  "frames": 330,
+  "unique_sizes": {
+    "(2880, 1800)": 330
+  },
+  "sum_checked_pixels": 21120000,
+  "bad": [],
+  "bad_count": 0,
+  "baseline_states": 98,
+  "complete_states": 232
+}

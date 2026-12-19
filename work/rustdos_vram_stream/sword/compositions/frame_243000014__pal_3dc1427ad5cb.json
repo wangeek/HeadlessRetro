@@ -2,6 +2,7 @@
   "icount": 243000014,
   "time_ms_approx": 8100.0,
   "palette_id": "pal_3dc1427ad5cb",
+  "state_index": 507,
   "output": "frame_243000014__pal_3dc1427ad5cb.png",
   "size": [
     2880,
@@ -45,13 +46,14 @@
       "hd_origin": "catalog_default"
     }
   ],
+  "baseline": null,
   "native_pixels_owned": 64000,
   "native_pixels_painted": 64000,
   "native_pixels_unowned": 0,
   "extra_hd_generated": [],
   "verification": {
     "pixels_checked_against_layer_source": 64000,
-    "mismatches": 0,
-    "note": "every pixel of the final state checked against its owner layer's HD tile"
+    "baseline_pixels_checked": 0,
+    "mismatches": 0
   }
 }

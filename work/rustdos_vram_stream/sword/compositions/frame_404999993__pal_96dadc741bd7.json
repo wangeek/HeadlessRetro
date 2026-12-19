@@ -2,6 +2,7 @@
   "icount": 404999993,
   "time_ms_approx": 13500.0,
   "palette_id": "pal_96dadc741bd7",
+  "state_index": 738,
   "output": "frame_404999993__pal_96dadc741bd7.png",
   "size": [
     2880,
@@ -63,16 +64,14 @@
       "hd_origin": "catalog_default"
     }
   ],
+  "baseline": null,
   "native_pixels_owned": 64000,
   "native_pixels_painted": 64000,
   "native_pixels_unowned": 0,
-  "extra_hd_generated": [
-    "sfx9__mb_c8273455ee9e__pal_96dadc741bd7",
-    "sfx9__mb_eb93c8e616da__pal_96dadc741bd7"
-  ],
+  "extra_hd_generated": [],
   "verification": {
     "pixels_checked_against_layer_source": 64000,
-    "mismatches": 0,
-    "note": "every pixel of the final state checked against its owner layer's HD tile"
+    "baseline_pixels_checked": 0,
+    "mismatches": 0
   }
 }

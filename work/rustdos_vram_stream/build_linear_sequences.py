@@ -110,8 +110,18 @@ def main():
         native = SEQ / "native_index" / (seq_id + ".bin")
         native.write_bytes(source)
 
-        # Palettes used by states after the screen layer is complete.
-        after = [p for p in plans if p["icount"] >= group[-1]["icount"]]
+        # Palettes in any state where at least one member of this sequence is
+        # visible. This includes the partial-fill states before completion.
+        after = [
+            p
+            for p in plans
+            if any(
+                variants[b["variant_id"]]["shape"] == "linear"
+                and b["visible_pixels"] > 0
+                and b["occurrence_index"] in {o["occurrence_index"] for o in group}
+                for b in p["visible_blocks"]
+            )
+        ]
         pids = OrderedDict()
         for p in after:
             pids.setdefault(p["palette_id"], None)

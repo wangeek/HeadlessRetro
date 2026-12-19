@@ -87,9 +87,9 @@ event tag 3: tag:u8, offset:u32, len:u32, unit:u8, value:u32
 - `hd9/{variant_id}__{palette_id}.png`（ScaleFX-rs 9×）
 
 初始目录生出 **88 个 (variant, palette) 对**，67 个有 2-D mask 的 variant 全部覆盖。
-composer 在最终状态又补了 2 个“同一 block 持续可见但调色板已变”的按需渲染
+批量合成时又按需补了 **87 个**“同一 block 持续可见但调色板已变”的渲染
 （`origin=compose_on_demand`，已并入 `hd_renders.jsonl`），所以当前目录的
-`hd9` / `hd_renders.jsonl` 是 **90 个**（88 base + 2 on-demand），全部成功。
+`hd9` / `hd_renders.jsonl` 是 **175 个**（88 base + 87 on-demand），全部成功。
 `variants.jsonl` 的 `hd` 字段仍是当前 ScaleFX 默认产物的便捷别名；
 12 个线性 variant 没有独立矩形 HD（`hd={}`），它们通过 §4.1 的 sequence 覆盖。
 
@@ -104,8 +104,9 @@ composer 在最终状态又补了 2 个“同一 block 持续可见但调色板�
 - `screen_sequences/membership.jsonl`：occurrence_index → sequence_id。
 - `screen_sequences/native_index/seq_0baa9bed2264.bin`：320×200 index snapshot
   （与 block 的 `native_index` 同格式：`<HH` + mask + payload）。
-- `screen_sequences/hd9/seq_0baa9bed2264__<palette>.png`：**26 个调色板**下的
-  2880×1800 9× HD；调色板集合来自 sequence 完成后该 layer 可见的所有状态。
+- `screen_sequences/hd9/seq_0baa9bed2264__<palette>.png`：**27 个调色板**下的
+  2880×1800 9× HD；调色板集合来自该 sequence 成员可见的所有状态
+  （包括 sequence 尚未写完、只有部分 linear 可见的状态）。
 - 12 个 linear variant 本身保持 `shape=linear`、`hd={}`；它们的 2-D HD 与回贴
   通过 sequence 获得，不再把线性字节流硬切成假的矩形。
 
@@ -132,7 +133,8 @@ python work\rustdos_vram_stream\build_hd_registry.py       # hd_renders.jsonl + 
 python work\rustdos_vram_stream\build_render_plan.py       # 独立 Render Plan 层
 python work\rustdos_vram_stream\build_linear_sequences.py  # linear 17 段 → 整屏 sequence HD
 python work\rustdos_vram_stream\compose_frame.py           # 最终状态完整 9× HD 帧
-python work\rustdos_vram_stream\build_hd_registry.py       # 合并按需补渲染的 2 个 HD
+python work\rustdos_vram_stream\compose_batch.py            # 330 个 plan 状态（含 baseline）
+python work\rustdos_vram_stream\build_hd_registry.py       # 合并按需补渲染的 HD
 python work\rustdos_vram_stream\make_contact_sheet.py     # contact_sheet_top.png
 python work\rustdos_vram_stream\make_placement_demo.py    # placement check
 ```
@@ -143,11 +145,12 @@ python work\rustdos_vram_stream\make_placement_demo.py    # placement check
   **block/variant/occurrence/HD** 表，不是语义对象分类。
 - `write8` 表里折叠的是每个状态最后一次 value；中间重复覆盖的完整历史仍在
   `sword_v13_vram.bin`，没有丢。
-- 12 个 `linear` variant 已并入 `seq_0baa9bed2264` 整屏 layer，并获得 26 个
+- 12 个 `linear` variant 已并入 `seq_0baa9bed2264` 整屏 layer，并获得 27 个
   调色板的整屏 HD（见 §4.1）；没有给它们各自制造假的矩形 HD。
-- 已用 Render Plan 完整合成 `404999993`（13.5s 最终状态）和 `243000014`
-  （8.1s 第一个完整覆盖状态）的 2880×1800 HD 帧，逐 native 像素校验 0 mismatch。
-  其余状态还没有批量合成；窗口早期 `unowned_pixels>0` 的状态需要 baseline 后再合成。
+- 已用 Render Plan 批量合成全部 **330** 个 plan 状态（2880×1800 HD）；
+  232 个完整覆盖状态只用 owner 可见 block/sequence HD，98 个早期状态用整帧
+  ScaleFX baseline + owned block overlay。逐 native 像素校验 0 mismatch；
+  详见 `../compositions/README.md`、`batch_validation.json`。
 
 ## 8. 与 Render Plan、HD 后端的边界
 
