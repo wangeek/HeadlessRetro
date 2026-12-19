@@ -1,5 +1,8 @@
 # 当前方向（2026-12-19 用户校正后的最终理解）
 
+> 下一步的策略设计草案（帧间 diff → 脏区/滚动/整帧分流；YOLO 与 SAM 的取舍）：
+> [ADAPTIVE_PIPELINE.md](ADAPTIVE_PIPELINE.md)。
+
 > 这份文件覆盖早先的 `ARCHITECTURE.md` / `ASSET_FORMAT.md` 里“低清块哈希 → tile 资产库 → 叠透明 PNG”的设想。
 > 那只是**设计阶段、尚未验证**的方案；本次真实 SWORD 数据证明它不可用。以本文件为准。
 
