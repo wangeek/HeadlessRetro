@@ -81,3 +81,56 @@ RTX 4060 8GB，`imgsz=640, conf=0.05, device=0`。计时为预热后单次 predi
 - **YOLO 值得做**：速度/模型大小优势大，SWORD 上 COCO `person` 有一定泛化；但必须按游戏微调，
   UI/像素头像会失败。最合理的分工是 **YOLO 识别/追踪 + SAM/经典 matte 精抠**；不是直接用 YOLO-seg mask 当最终 alpha。
 - 旧的 32×32 tile 库已弃用；本设计里的键是**整帧 frame_key** 和**对象 variant_hash/asset_id**，语义不同。
+
+---
+
+## 7. 补充（2026-12-19）：frame_key 只是缓存键，不是资产 ID；对象身份要单独设计
+
+### 7.1 降低 frame_key 的地位
+
+- 游戏不是线性视频：`frame_key` 只对**逐字节相同的整帧**有意义。跨场景/新分支/新状态全部 miss；
+  它不能代表一个资产，也不能假设“同一场景不同帧的 key 有意义”。
+- 因此 frame_key 只保留为**临时 memoization**（同一段连续帧/重复画面时省一次 ScaleFX），不是核心数据模型。
+  不能围绕它建“按帧 ID 查全局资产”的架构。
+- 资源检索的正确入口应是**对象/变体身份**（见下），整帧缓存只是一个让重复帧免重算的优化层。
+
+### 7.2 身份分层
+
+| 层 | 含义 | 稳定性来源 |
+|---|---|---|
+| `class_id` | 语义类别（人形、对话框、道具、蝗虫） | prompt / 微调检测器；同类多个实例共用 |
+| `asset_id` | **可复用资产族**：外观上属于同一角色/同一 UI 元素 | 跨帧聚类 + 人工确认；不是单帧哈希 |
+| `variant_id` | 一个具体外观/姿态/颜色版本（同一角色的不同动画/调色） | 规范化后的 mask+RGBA 精确哈希；同 bitmap 必然同 variant |
+| `track_id` | 同段镜头内同一个运动实例 | YOLO tracker / SAM2.1 video memory / IoU+外观 |
+| `observation_id` | 某一帧某位置的 mask+bbox+像素 | 观测即产生，仅用于追溯 |
+
+> “本质上是同一个对象”在只有像素可看时无法 100% 判定（两个相同 sprite 可以是不同实体）。
+> 对**资产复用**来说，把同一 bitmap/同一外观归为同 variant 就足够；是否需要“游戏实体身份”是另一个问题，
+> 若游戏能提供原生资源编号（sprite/pointer index），那才是 ground truth。
+
+### 7.3 建议的去重机制（不靠 frame_key）
+
+1. **观测规范化**：mask → bbox 对齐、补边、统一 mask；抠出 RGBA。计算 `variant_key = BLAKE3(size + mask + RGBA)`。
+2. **精确变体去重**：同 variant_key 的观测直接归并（只对完全相同的遮罩+像素，不做模糊猜测）。
+3. **近似观测归并**：平移/微小抗锯齿差异用 mask IoU、颜色直方图、pHash/嵌入相似度比较；
+   只在高置信度合并，并记录 evidence；不要用单链式 union-find 把 A≈B≈C 连成一片（限制传递合并，cluster 代表/投票）。
+4. **镜头内跟踪**：SAM2.1 video memory 或 YOLO tracker（ByteTrack）给连续帧同一实例 `track_id`；
+   跟踪只覆盖 survives 的镜头段，跨 scene cut 会断，不等于 asset_id。
+5. **跨镜头/跨场景 re-ID**：用外观嵌入 / 形状颜色 / 提示词 / 关键位置作候选边；低置信度进入待审队列，不自动认定为同一资产。
+   训练数据不足时宁可多个候选 asset_id。人工可做 merge/split。
+6. **资产族** = 观测 + 变体 + 跟踪 + re-ID 证据的聚合：`asset_id → variants[] → observations[]`。
+   用户确认后可锁定 canonical 名称；后续推理给它加变体。
+
+### 7.4 运行时如何用（不用 frame_key 也成立）
+
+- 运行时如果做对象检测，用**检测/跟踪出来的 bbox/mask**去匹配已有 `variant`（内容哈希/特征），命中则贴 HD 资产；
+- 若暂不做运行时检测，则按已有由离线探索得到的“场景/状态布局”使用预编译配方（recipe 检索需另设计，可考虑
+  game state/场景语义而不是像素 frame hash）；
+- 没有命中就回退（nearest）；**frame_key 缓存**只当“同一整帧重复”的快速路径。
+
+### 7.5 必须做的验证
+
+- 取同一角色 10–25 个不同动画帧 + 3–5 个相似/不同角色，人工标注「同一 asset / 不同 asset」；
+- 比较 method：variant_key exact、mask IoU+pHash、颜色直方图、SAM/DINO 嵌入、SAM2.1 video track；
+- 指标：同一 asset 被拆成多少 variant/asset（fragmentation）、错误合并率（false merge，必须极低）、人工确认工时。
+- 若最终游戏原生 sprite index 可读（rust-dos 内存/资源），优先用它做 asset_id；没有时才走上述概率式 re-ID。
