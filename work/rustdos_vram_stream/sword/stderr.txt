@@ -1,0 +1,1 @@
+[CONFIG] No configuration file loaded. Saving is disabled.

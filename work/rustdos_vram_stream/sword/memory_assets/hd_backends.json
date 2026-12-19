@@ -1,0 +1,21 @@
+{
+  "schema": "hrc.hd-registry.v1",
+  "default_backend_id": "scalefx_rs_9x",
+  "backends": {
+    "scalefx_rs_9x": {
+      "family": "scalefx",
+      "transform": "scale9x",
+      "scale": 9,
+      "implementation": "scalefx-rs CLI",
+      "binary": "D:\\Lab\\HeadlessRetro\\work\\upscale_methods\\scalefx-rs\\target\\release\\scalefx-rs.exe",
+      "binary_sha256": "ad391daa3eb1af78d6faadc3d857f7b85a4be1c20047d61e295b6884f285736c",
+      "params": {},
+      "notes": "Currently generated default; backend is not part of variant identity."
+    }
+  },
+  "registry_notes": [
+    "Join variants.jsonl and hd_renders.jsonl on variant_id; a variant can have many renders across palettes/backends.",
+    "variants.jsonl 'hd' is a legacy/default convenience map only. Do not use it as identity.",
+    "New algorithm = new backend_id/params and new rows in hd_renders.jsonl; no catalog rewrite."
+  ]
+}

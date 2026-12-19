@@ -1,0 +1,13 @@
+{
+  "catalog_identity_files_unchanged_after_render_plan_rerun": true,
+  "hd_files_unchanged_after_render_plan_rerun": true,
+  "files": [
+    "variants.jsonl",
+    "occurrences.jsonl",
+    "asset_table.csv",
+    "summary.json",
+    "hd_renders.jsonl",
+    "hd_renders_extra.jsonl",
+    "hd_backends.json"
+  ]
+}

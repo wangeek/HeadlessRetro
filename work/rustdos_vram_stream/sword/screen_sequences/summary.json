@@ -1,0 +1,12 @@
+{
+  "sequences": 1,
+  "linear_variants": 12,
+  "linear_occurrences": 17,
+  "screen_bytes": 64000,
+  "screen_width": 320,
+  "screen_height": 200,
+  "hd_palette_renders": 26,
+  "sequence_ids": [
+    "seq_0baa9bed2264"
+  ]
+}

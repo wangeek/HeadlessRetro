@@ -1,0 +1,19 @@
+{
+  "variant_id": "mb_139672c4e4b8",
+  "icount": 185699993,
+  "dest_bbox_native": [
+    23,
+    5,
+    198,
+    148
+  ],
+  "hd_scale": 9,
+  "hd_path": "hd9/mb_139672c4e4b8__pal_04d54d919768.png",
+  "composite_path": "placement_check_185699993.png",
+  "composite_size": [
+    2880,
+    1800
+  ],
+  "opaque_pixels_checked": 2052097,
+  "opaque_pixels_mismatched": 0
+}

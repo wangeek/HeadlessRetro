@@ -1,0 +1,34 @@
+# rust-dos VRAM 写入探针（源码快照）
+
+`D:\Lab\_tools\rust-dos-src` 是上游源码拷贝，本身没有 `.git`。这里保存本轮
+实际编译并运行过的 6 个改动源文件，保证本仓库能追溯这些探针来自哪里。
+
+快照文件（相对 `rust-dos-src/`）：
+
+- `src/image_probe.rs`：新增。`VramOp` 有序队列；计数 dirty/write/palette；
+  write_8 原始 `(offset,value)`、copy content hash、可选 content dump。
+- `src/main.rs`：`HRC_IMAGE_LOG` JSONL、`HRC_IMAGE_BINLOG` copy stream、
+  `HRC_VRAM_STREAM` 有序 VRAM stream、`HRC_PALETTE_BINLOG` DAC 快照、
+  `HRC_CONTENT_DUMP`；以及 `changed_pixels` / diff bbox。
+- `src/bus.rs`：在 `move_to_vga` / `fill_vga` / `write_planes_plainly` 的
+  mode-13 linear 写入处记录 `VramOp`；`write_8` VGA 分支记录 Store8；
+  去除 copy log 每个区间 256 条的截断。
+- `src/video/vga.rs`：dirty/full/rows 计数；DAC 0x3C9 写计 palette_writes。
+- `src/bus/video_bus.rs`：`charge_video_writes` 的 video_write 计数。
+- `src/lib.rs`：注册 `image_probe` 模块；为 rustc 1.94 加
+  `#![feature(if_let_guard)]` 兼容（完整构建还需要 `RUSTC_BOOTSTRAP=1`）。
+
+不是完整源码树：其余文件沿用 `D:\Lab\_tools\rust-dos-src` 的上游版本。
+完整构建在 `D:\Lab\_tools\rust-dos-src` 下执行：
+
+```powershell
+$env:CARGO_TERM_PROGRESS_WHEN='never'
+$env:RUSTC_BOOTSTRAP='1'
+$env:LIB='D:\Lab\_tools\SDL3-devel\SDL3-3.4.20\lib\x64;' + $env:LIB
+cargo build --bin rust-dos --no-default-features --features sdl --ignore-rust-version
+Copy-Item 'D:\Lab\_tools\SDL3-devel\SDL3-3.4.20\lib\x64\SDL3.dll' 'target\debug\SDL3.dll' -Force
+```
+
+运行时环境变量（见 `run_sword_capture.py`）：
+`HRC_IMAGE_LOG`, `HRC_IMAGE_BINLOG`, `HRC_VRAM_STREAM`, `HRC_PALETTE_BINLOG`,
+`HRC_CONTENT_DUMP`。有序 stream 的记录格式见 `../sword/memory_assets/README.md`。

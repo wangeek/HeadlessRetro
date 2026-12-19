@@ -1,0 +1,23 @@
+{
+  "window_icount": [
+    180000000,
+    405000000
+  ],
+  "states_planned": 330,
+  "states_with_occurrences": 274,
+  "stream_events_mapped": 5887767,
+  "catalog_total_input_mask_pixels": 1785705,
+  "state_surviving_pixels": 1494305,
+  "state_removed_overwritten_pixels": 291400,
+  "removed_fraction_of_input_mask_pixels": 0.163185,
+  "states_with_any_overwrite": 16,
+  "occurrence_refs_total": 373,
+  "occurrence_refs_visible": 352,
+  "first_complete_state_icount": 243000014,
+  "last_state_unowned_pixels": 0,
+  "notes": [
+    "plans only cover owners from occurrences catalogued in this run's window",
+    "unowned_pixels early in the window = pixels last written before the window or not covered by a catalog block",
+    "visible_blocks include persistent owners; state_input/surviving fields measure the current state's writes only"
+  ]
+}

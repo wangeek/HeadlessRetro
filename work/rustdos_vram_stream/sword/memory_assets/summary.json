@@ -1,0 +1,156 @@
+{
+  "source_run": "sword_v13",
+  "window": {
+    "icount_min": 180000000,
+    "icount_max": 405000000,
+    "approx_ms_min": 6000.0,
+    "approx_ms_max": 13500.0
+  },
+  "json_states_in_window": 349,
+  "stream_records": 411,
+  "stream_events": 5931270,
+  "gameplay_copy_ops": 10338,
+  "copy_block_occurrences": 102,
+  "write8_overlay_occurrences": 271,
+  "write8_raw_store_ops": 5877429,
+  "write8_distinct_pixels": 56693,
+  "blocks": 373,
+  "variants": 79,
+  "variants_by_shape": {
+    "rect": 43,
+    "linear": 12,
+    "write8": 24
+  },
+  "blocks_by_shape": {
+    "rect": 85,
+    "linear": 17,
+    "write8": 271
+  },
+  "bytes_copied": 1729012,
+  "distinct_palettes_in_gameplay": 56,
+  "distinct_palettes_used_by_blocks": 19,
+  "hd_pair_count": 88,
+  "hd_generated": 88,
+  "hd_failed": 0,
+  "variant_counts_top": [
+    [
+      "mb_c8a8921d9042",
+      "write8",
+      16,
+      16,
+      212
+    ],
+    [
+      "mb_d61f4daa2f53",
+      "rect",
+      176,
+      144,
+      29
+    ],
+    [
+      "mb_209e1bde81e9",
+      "write8",
+      216,
+      173,
+      23
+    ],
+    [
+      "mb_f5dbf5a4c476",
+      "rect",
+      176,
+      144,
+      10
+    ],
+    [
+      "mb_d559fc4c5243",
+      "write8",
+      216,
+      173,
+      9
+    ],
+    [
+      "mb_e2bc21717355",
+      "rect",
+      176,
+      144,
+      6
+    ],
+    [
+      "mb_f3d838bf2c56",
+      "write8",
+      216,
+      173,
+      5
+    ],
+    [
+      "mb_d834b8547cd5",
+      "linear",
+      null,
+      null,
+      3
+    ],
+    [
+      "mb_b3b7f7fe04df",
+      "linear",
+      null,
+      null,
+      2
+    ],
+    [
+      "mb_5a862e4bbc82",
+      "linear",
+      null,
+      null,
+      2
+    ],
+    [
+      "mb_aa1be4874821",
+      "linear",
+      null,
+      null,
+      2
+    ],
+    [
+      "mb_9b044bcfca78",
+      "write8",
+      130,
+      27,
+      2
+    ],
+    [
+      "mb_c23ca4b9871e",
+      "write8",
+      2,
+      1,
+      2
+    ],
+    [
+      "mb_139672c4e4b8",
+      "rect",
+      176,
+      144,
+      1
+    ],
+    [
+      "mb_f50ad52fa5b3",
+      "rect",
+      176,
+      144,
+      1
+    ]
+  ],
+  "validation": {
+    "window_icount": [
+      180000000,
+      405000000
+    ],
+    "render_changed_rows_tested": 86,
+    "exact_matches": 86,
+    "mismatches": 0,
+    "mismatch_samples": [],
+    "note": "changed_pixels is for the 640x400 render; divided by 4 for native 320x200"
+  },
+  "hd_registry_total": 90,
+  "hd_registry_base": 88,
+  "hd_registry_on_demand": 2
+}

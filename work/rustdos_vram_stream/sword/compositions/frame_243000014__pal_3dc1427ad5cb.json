@@ -1,0 +1,57 @@
+{
+  "icount": 243000014,
+  "time_ms_approx": 8100.0,
+  "palette_id": "pal_3dc1427ad5cb",
+  "output": "frame_243000014__pal_3dc1427ad5cb.png",
+  "size": [
+    2880,
+    1800
+  ],
+  "scale": 9,
+  "owner_file": "owners/243000014.i16.z",
+  "layer_groups": [
+    {
+      "layer_type": "screen_sequence",
+      "sequence_id": "seq_0baa9bed2264",
+      "occurrence_indices": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "visible_pixels": 20224,
+      "hd": "screen_sequences/hd9/seq_0baa9bed2264__pal_3dc1427ad5cb.png"
+    },
+    {
+      "layer_type": "block",
+      "occurrence_index": 101,
+      "variant_id": "mb_c8273455ee9e",
+      "shape": "rect",
+      "visible_pixels": 43776,
+      "hd": "memory_assets/hd9/mb_c8273455ee9e__pal_3dc1427ad5cb.png",
+      "hd_origin": "catalog_default"
+    }
+  ],
+  "native_pixels_owned": 64000,
+  "native_pixels_painted": 64000,
+  "native_pixels_unowned": 0,
+  "extra_hd_generated": [],
+  "verification": {
+    "pixels_checked_against_layer_source": 64000,
+    "mismatches": 0,
+    "note": "every pixel of the final state checked against its owner layer's HD tile"
+  }
+}

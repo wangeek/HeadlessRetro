@@ -1,0 +1,11 @@
+{
+  "window_icount": [
+    180000000,
+    405000000
+  ],
+  "render_changed_rows_tested": 86,
+  "exact_matches": 86,
+  "mismatches": 0,
+  "mismatch_samples": [],
+  "note": "changed_pixels is for the 640x400 render; divided by 4 for native 320x200"
+}

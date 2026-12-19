@@ -1,0 +1,287 @@
+{
+  "req": 17,
+  "activity": {
+    "bursts": 170,
+    "clock": 404999993,
+    "copies": 7,
+    "emulated_ns": 13500000016,
+    "flips": 0,
+    "frames_drawn": 771,
+    "late_flips": 0.0,
+    "missed_retraces": 0,
+    "overran_retraces": 0,
+    "paced_flips": 0,
+    "polls": 0,
+    "presents": 0,
+    "repeats": 0,
+    "shown_windows": 0,
+    "status_reads": 1476044,
+    "window_copies": 6,
+    "windows": 0
+  },
+  "audio": {
+    "cd": null,
+    "driver": "null",
+    "dropped_frames": 1469,
+    "drops": 1,
+    "fm_chip": "opl3",
+    "frames": 595349,
+    "midi_synth": "gus",
+    "midi_voices": 0,
+    "missing_patches": [],
+    "muted": false,
+    "opl3": true,
+    "peak": 2393,
+    "peak_reset": "on_request",
+    "queue_growth_frames": 2646,
+    "queued_frames": 1992,
+    "sound_blaster": "A220 I7 D1 H5 P330 T6",
+    "ultrasound": "240,3,3,5,5",
+    "underruns": 275
+  },
+  "breakpoints": 0,
+  "cpu": {
+    "derived": true,
+    "model": "486"
+  },
+  "cpu_mode": "v86",
+  "cpu_state": "Running",
+  "cs_ip": "0E1F:0A06",
+  "current_drive": "C",
+  "current_psp": "05AA",
+  "cycles_per_ms": 30000,
+  "deterministic": {
+    "clock": "1995-04-11 12:35:09",
+    "emulated_ms": 13500,
+    "input_tick_ms": 10,
+    "start_time": "1995-04-11 12:34:56",
+    "until_ms": null,
+    "until_wait": null
+  },
+  "display": "SDL renderer software (no OpenGL 3: built without OpenGL)",
+  "display_gl": null,
+  "drive_c": "D:\\Lab\\HeadlessRetro\\work\\sword\\rustdos\\c",
+  "first_seq": 1,
+  "fps": 12.6,
+  "icount": 292723750,
+  "input_queue": 41,
+  "instance": "89c6cecb5b862775",
+  "kbc": {
+    "aux_irq": false,
+    "aux_queue": 0,
+    "command_byte": "47",
+    "irq": false,
+    "output": null,
+    "output_aux": false,
+    "pending_command": null,
+    "pending_kbd": null,
+    "queue": [],
+    "typematic": "0A"
+  },
+  "keyboard_buffer": 1,
+  "last_exit": null,
+  "memory": {
+    "derived": true,
+    "mb": 16
+  },
+  "mouse": {
+    "steering": false
+  },
+  "op": null,
+  "paused": true,
+  "pic": {
+    "imr": [
+      "00",
+      "FF"
+    ],
+    "irr": [
+      "00",
+      "00"
+    ],
+    "isr": [
+      "00",
+      "00"
+    ],
+    "vectors": [
+      "08",
+      "70"
+    ]
+  },
+  "process_depth": 0,
+  "program": "GAME.EXE",
+  "quiescent": false,
+  "seq": 16,
+  "settings_window": false,
+  "shell_idle": false,
+  "state_seq": 16,
+  "stop": {
+    "cause": 14,
+    "cs_ip": "0E1F:0A06",
+    "emu_ns": 13500000016,
+    "icount": 292723750,
+    "op": 14,
+    "reason": "time",
+    "registers": {
+      "ax": "A000",
+      "bp": "7C46",
+      "bx": "A316",
+      "cr0": "00000011",
+      "cs": "0E1F",
+      "cx": "0008",
+      "di": "A31E",
+      "ds": "8BEF",
+      "dx": "0000",
+      "eax": "0000A000",
+      "ebp": "00007C46",
+      "ebx": "0000A316",
+      "ecx": "00000008",
+      "edi": "0000A31E",
+      "edx": "00000000",
+      "eflags": "00023246",
+      "eip": "00000A06",
+      "es": "A000",
+      "esi": "00000209",
+      "esp": "00007C3C",
+      "flags": "3246",
+      "flags_set": [
+        "IF",
+        "ZF",
+        "PF"
+      ],
+      "fs": "0000",
+      "gs": "0000",
+      "ip": "0A06",
+      "si": "0209",
+      "sp": "7C3C",
+      "ss": "16E1",
+      "system": {
+        "code32": false,
+        "cpl": 3,
+        "cr2": "00000000",
+        "cr3": "00000000",
+        "cr4": "00000000",
+        "gdtr": {
+          "base": "000F4000",
+          "limit": "001F"
+        },
+        "idtr": {
+          "base": "000F4100",
+          "limit": "07FF"
+        },
+        "ldtr": {
+          "attr": "0000",
+          "base": "00000000",
+          "limit": "00000000",
+          "selector": "0000"
+        },
+        "mode": "v86",
+        "segments": {
+          "cs": {
+            "attr": "00F3",
+            "base": "0000E1F0",
+            "limit": "0000FFFF",
+            "selector": "0E1F"
+          },
+          "ds": {
+            "attr": "00F3",
+            "base": "0008BEF0",
+            "limit": "0000FFFF",
+            "selector": "8BEF"
+          },
+          "es": {
+            "attr": "00F3",
+            "base": "000A0000",
+            "limit": "0000FFFF",
+            "selector": "A000"
+          },
+          "fs": {
+            "attr": "00F3",
+            "base": "00000000",
+            "limit": "0000FFFF",
+            "selector": "0000"
+          },
+          "gs": {
+            "attr": "00F3",
+            "base": "00000000",
+            "limit": "0000FFFF",
+            "selector": "0000"
+          },
+          "ss": {
+            "attr": "00F3",
+            "base": "00016E10",
+            "limit": "0000FFFF",
+            "selector": "16E1"
+          }
+        },
+        "tr": {
+          "attr": "008B",
+          "base": "000F4900",
+          "limit": "00002068",
+          "selector": "0018"
+        }
+      }
+    },
+    "seq": 16,
+    "t_ms": 49205,
+    "type": "paused"
+  },
+  "stop_seq": 16,
+  "trace": {
+    "active": false,
+    "capacity": 1000000,
+    "enabled": false,
+    "entries": 0,
+    "remaining": null,
+    "stream_max_per_frame": 1000,
+    "total_recorded": 0
+  },
+  "uptime_ms": 49326,
+  "vfx1": null,
+  "video": {
+    "adapter": "svga",
+    "crt": {
+      "display_lines": 400,
+      "hz": 70.09,
+      "lines": 449
+    },
+    "et4000": null,
+    "fps_cap": "auto",
+    "frame": {
+      "height": 400,
+      "width": 640
+    },
+    "height": 200,
+    "last_capped_frame_ms": null,
+    "mach64": null,
+    "mode": 19,
+    "name": "Graphics320x200",
+    "powervr": null,
+    "s3": null,
+    "scanout": {
+      "bpp": null,
+      "device": "vga"
+    },
+    "toadforce": null,
+    "vbe": null,
+    "verite": null,
+    "vesa_rows": {
+      "converted": 0,
+      "kept": 0
+    },
+    "vga": {
+      "attribute": "00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 41 00 0F 00 00",
+      "crtc": "5F 4F 50 82 54 80 BF 1F 00 41 00 00 00 00 00 00 9C 8E 8F 28 40 96 B9 A3 FF",
+      "crtc_mode_control": "A3",
+      "crtc_offset": "28",
+      "crtc_underline": "40",
+      "dac": "000000 00002A 002A00 002A2A 2A0000 2A002A 2A1500 2A2A2A 151515 15153F 153F15 153F3F 3F1515 3F153F 3F3F15 3F3F3F 3B3B3B 373737 343434 303030 2D2D2D 2A2A2A 262626 232323 1F1F1F 1C1C1C 191919 151515 121212 0E0E0E 0B0B0B 080808 202020 1F1F1F 1D1D1D 1B1B1B 1A1A1A 181818 161616 151515 131313 111111 101010 0E0E0E 0D0D0D 0B0B0B 090909 080808 3F3636 3F2E2E 3F2727 3F1F1F 3F1717 3F1010 3F0808 3F0000 3F2A17 3F2610 3F2208 3F1E00 391B00 331800 2D1500 271300",
+      "displayed_start": "0000",
+      "seq_memory_mode": "0E",
+      "start_address": "0000"
+    },
+    "voodoo": null,
+    "width": 320
+  },
+  "warnings": [],
+  "watchpoints": 0
+}
