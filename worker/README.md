@@ -148,3 +148,6 @@ POST /sam3/matte
   缺二进制或失败会回退 native 并在 `notes` 写明原因。
 - xBRZ：C++ reference driver，RGBA 输入，scale 2..6；ScaleFX-rs：CLI 总是 9×，其他目标倍率 Lanczos 缩放。
 - `/health` 的 `backends` 新增这两项。CLI 侧：`hrc sam-ingest ... --upscaler scalefx|xbrz`。
+
+> ⚠️ 2026-12-19 后续更正：`sam-ingest` 的 32×32 tile 资产库路线已被用户否决并删除产物；
+> xbrz/scalefx 放大器代码可留给整帧渲染复用，但不要再把 tile 结果写进 `assets/<game>`。见 docs/CURRENT_DIRECTION.md。

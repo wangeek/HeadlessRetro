@@ -1,5 +1,12 @@
 # HeadlessRetro · 无头复古游戏高清资产编译容器
 
+> **⚠️ 2026-12-19 最新方向更正**：下面的“低清块哈希 → tile 透明 PNG 资产库”是**早期未经验证的设计**。
+> 真实 SWORD 实测：任意 32×32 tile 会把汉字/人物/边框切碎，**tile 资产库路线已弃用**，`assets/SWORD` 里
+> 我们生成的 723 个 raw/hd/meta 文件已全部删除（恢复为原始 478 个文件）。当前方向见
+> [docs/CURRENT_DIRECTION.md](docs/CURRENT_DIRECTION.md)：
+> **渲染 = 整帧 ScaleFX(+可选 VTracer)**；**资产侧 = SAM 对整帧语义对象抠图**（资源 ID/哈希问题尚待设计）。
+> RustDOS 仍是真实帧来源/主力容器。本文档里旧的“资产库/续 3/续 6”内容只作历史与对比数据，不要继续照做。
+
 > 把 AI 的重活留在离线编译期，让玩家端只做「低清像素块哈希 → 透明高清 PNG 查表叠画」。
 
 这是把 **无头模拟器 + 自动游玩 + 离线抠图 / 矢量化 → 哈希驱动运行期叠加** 落成一整套可运行工程的实现：Rust 编排 CLI `hrc`、统一容器协议 `hrc/1`（5 个原子原语）、Python 离线 HD Worker、资产规范（`raw/` · `hd/` · `meta.json` · `auto_draft` / `manual_verified`）以及零 AI 运行期合成器与热重载。
@@ -303,19 +310,14 @@ HeadlessRetro/
 > （先 upscale 再加 alpha 的示例也会有背景彩边，违背 1× bleed 设计。）修正后的流水线选型见 [docs/UPSCALE_LAB.md](docs/UPSCALE_LAB.md) 文末
 > “架构校正：为什么抠图是必需资产步骤”。
 
-### 2026-12-19 续 6：matte-first 资产链接入 xBRZ / ScaleFX（完整链路实跑）
+### 2026-12-19 续 6（已撤回）：tile 资产链 × xBRZ / ScaleFX
 
-- Worker 新 backend：**`xbrz`**（alpha-aware C++ driver，2–6×）与 **`scalefx`**（ScaleFX-rs 9×→Lanczos 到目标倍率）。
-  两者都在 **matte@1x → bleed@1x** 之后放大（不是无 matte 整帧路线）；缺二进制时回退 native 并在 notes 说明。
-- `hrc sam-ingest` 新增 **`--upscaler native|xbrz|scalefx|vtracer`**，把“整帧 SAM3-LiteText mask → tile alpha →
-  `/compile` 指定放大器 → `set_hd` → `hrc overlay`”接成一条链。Worker 已部署到 GPU 服务器并重启：
-  `/health` 的 `xbrz`、`scalefx` 均为 `available=true`；二进制位于 `~/hrc_tools/hrc_worker_deploy/bin/`。
-- **SWORD 实跑**（`work/sword/frames_sample` 前 3 帧，8 masks / 46 tile claims，written 26 / unchanged 20 / failed 0）：
-  `hrc sam-ingest ... --upscaler scalefx` → `assets/SWORD` 中 **23 个 `sam3_litetext+scalefx` + 338 个 `native`**；
-  `hrc overlay --assets assets\sword` → **tile hits 140/140（100%）**，1280×800 → [preview/sword_scalefx/hd.png](preview/sword_scalefx/hd.png)。
-  xBRZ 版本的同款预览也留存：[preview/sword_xbrz/hd.png](preview/sword_xbrz/hd.png)。
-- 单 tile Worker `elapsed_ms` 均值（同批 32×32 SAM 前抠块）：native 4.6ms、**ScaleFX 10.3ms**、xBRZ 76.9ms；
-  3 帧 SAM-ingest 总耗时 scalefx 3.4s（暖机） vs xbrz 9.8s（含 SAM 调用与 HTTP 往返）。
+这一轮的“完整链路实跑”建立在后来确认**错误且未验证的 32×32 tile 资产库设计**上：SWORD 的汉字、人物和边框被
+任意切块切碎，所以那 23 个 `sam3_litetext+scalefx` + 338 个 `native` 资产以及 `preview/sword_scalefx`、
+`preview/sword_xbrz` 都已在用户指示下删除；`assets/SWORD` 已恢复原始 478 个文件。
+**其中作为通用组件的 `worker` 的 `xbrz`/`scalefx` 放大器代码可以保留供整帧渲染复用**，但
+“`hrc sam-ingest` 切 tile 存资产”这条链已弃用；整帧渲染与资产抠图应分成两条线，见
+[docs/CURRENT_DIRECTION.md](docs/CURRENT_DIRECTION.md)。
 
 ## 许可
 

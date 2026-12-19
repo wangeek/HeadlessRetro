@@ -1,5 +1,10 @@
 # 架构 · Architecture
 
+> **⚠️ 2026-12-19 更正（以此为准）**：本文的“低清块哈希 → tile 透明 PNG 资产库”是**早期未经验证的设计**。
+> 真实 SWORD 实测表明任意 32×32 tile 会把汉字/人物/边框切碎，tile 资产库已弃用并删除生成物；
+> 当前方向是**整帧 ScaleFX(+可选 VTracer) 渲染**，资产侧才用 SAM 对整帧语义对象抠图（资源 ID/哈希问题未解）。
+> 见 [CURRENT_DIRECTION.md](CURRENT_DIRECTION.md)。本文仅保留为历史档案。
+
 > 目标：把「复古游戏高清化」的重计算**只做一次**（离线、不限帧率、可用重型 AI），
 > 玩家端只剩「低清块哈希 → 查表 → 叠透明 PNG」的固定开销，零 AI、零闪烁。
 
@@ -193,12 +198,13 @@ canonicalize 到 phase 0 → 读帧、harvest、save_state("hrc-s0") → nodes=[
 
 输出验证：`hrc compile` 收到的 PNG 必须能被 `hrc_core::decode_png` 解出并记录到 meta（尺寸、digest、alpha coverage、backend）。
 
-4. **可选像素画放大器（2026-12-19 加入）**：`backend="xbrz"` / `"scalefx"` 在 **matte@1x + bleed** 之后对
+4. **（已弃用）可选像素画放大器（2026-12-19 加入）**：`backend="xbrz"` / `"scalefx"` 在 **matte@1x + bleed** 之后对
    RGBA 做放大（xBRZ 是 alpha-aware 的 C++ reference driver；ScaleFX-rs 输出 9× 再 Lanczos 到目标倍率）。
    它们只替换 `upscale` 阶段，保留 matte/alpha 阶段；二进制缺失或运行失败会回退 native 并在 notes 记录。
    二进制查找顺序：`HRC_XBRZ_BIN` / `HRC_SCALEFX_BIN` → `worker/bin/xbrz_driver` / `worker/bin/scalefx-rs` → PATH。
    `hrc sam-ingest --upscaler scalefx|xbrz|native|vtracer` 选择 SAM 整帧 mask 切块后 `/compile` 的放大器；
    默认仍为 `native` 以保持零依赖可运行。**这些不是“无 matte 整帧放大”**——仍是资产库的透明精灵路径。
+   ⚠️ tile 资产链已弃用；仅保留 xbrz/scalefx 通用放大器代码供整帧渲染复用。
 
 ## 8. 为什么不做感知哈希做运行期查表
 

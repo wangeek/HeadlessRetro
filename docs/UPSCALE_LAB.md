@@ -1,5 +1,10 @@
 # 放大路线对比实验（2026-12-19）
 
+> **⚠️ 2026-12-19 最新更正**：下文的“架构校正”部分是按旧设计文档推出来的一条**错误回归**——
+> 旧设计本身只是未验证方案。任意 32×32 tile 资产库已弃用并清理；当前方向见 [CURRENT_DIRECTION.md](CURRENT_DIRECTION.md)：
+> 渲染走整帧 ScaleFX(+可选 VTracer)，资产侧才用 SAM 整帧对象抠图（ID/哈希问题未解）。
+> 下文的**放大算法对比数据仍有效**；捆绑“tile 资产必备”的推论请忽略。
+
 输入：**`preview/sword_sam/raw.png`** —— SWORD 30000ms 插画对话页，320×200 RGBA（不透明全帧，95 种颜色）。
 目标：**1280×800（4×）**。所有实验文件在 `preview/upscale_lab/`；脚本/源码在 `scripts/upscale_lab/`（另有原始工作副本 `work/upscale_methods/`）。
 
@@ -226,6 +231,9 @@ moss 这类小图崩溃、SVG 体积巨大（100MB 级），不能作为默认�
 ---
 
 ## 实现状态（2026-12-19 续）：matte-first 资产链已接入 xBRZ / ScaleFX
+
+> ⚠️ **已撤回**：这一节的 tile 资产链实测（`assets/SWORD` 的 23 个 sam3+scalefx + preview/sword_scalefx 等）
+> 已在用户指示下删除/回退；tile 资产库设计被否。下面只保留为历史记录。见 [CURRENT_DIRECTION.md](CURRENT_DIRECTION.md)。
 
 - `worker/hrc_worker/backends.py` 新增 `xbrz_upscale` / `scalefx_upscale`，`/health` 增加 `xbrz`、`scalefx` 两项可用性；
   `pipeline.py` 的 `SUPPORTED_BACKENDS` 加入这两个值。Stage 顺序仍是 `extract_matte (含 precut alpha) @1x → bleed → upscaler`

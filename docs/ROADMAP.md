@@ -1,5 +1,8 @@
 # 路线图落地状态 · Roadmap status
 
+> **⚠️ 2026-12-19 方向更正**：tile 哈希资产库路线（包括“续 3/续 6”的资产产物）已弃用并删除生成物；
+> 渲染 = 整帧 ScaleFX(+可选 VTracer)，资产侧 = SAM 整帧对象抠图。见 [CURRENT_DIRECTION.md](CURRENT_DIRECTION.md)。
+
 对照决策摘要里的 MVP Step 1–5（2026-12-18 本机实测状态）。
 
 | Step | 摘要要求 | 状态 | 说明 |

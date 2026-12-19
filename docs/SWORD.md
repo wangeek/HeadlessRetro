@@ -1,5 +1,9 @@
 # SWORD — 当前真实 DOS 实机样本
 
+> **⚠️ 2026-12-19 后续更正**：本文件中间“采样→资产库→SAM→预览”的 32×32 tile 资产库产物已全部清理，
+> `assets/SWORD` 恢复为原始 478 个游戏文件。tile 方案弃用；当前方向见 [CURRENT_DIRECTION.md](CURRENT_DIRECTION.md)。
+> 抓帧/输入等 rust-dos 证据仍有效。
+
 用户在 2026-12-19 提供的新样本（取代 RICHW 作为主适配对象；RICHW 的截图经用户实机核验是游戏本身的设计，记录在
 [RICHW.md](RICHW.md)）。位置：`assets/SWORD/`，478 个文件 / **10.9 MB**。原目录保持不动；所有运行都在 `work/sword/` 的拷贝里做。
 
@@ -159,6 +163,9 @@ hrc sam-ingest --game-id sword --assets assets\sword --dir work\sword\frames_sam
 下一步可以对 `work/sword/enterloopB_159.png` 等更多插画采样并调 prompt/阈值。
 
 ## 2026-12-19 续：matte-first 资产链接入 xBRZ / ScaleFX
+
+> ⚠️ **已撤回**：本节产生的 `assets/SWORD` 资产与 preview/sword_scalefx、preview/sword_xbrz 已全部删除；
+> tile 资产库方案被否。见 [CURRENT_DIRECTION.md](CURRENT_DIRECTION.md)。
 
 `hrc sam-ingest` 新增 `--upscaler native|xbrz|scalefx|vtracer`。实际跑 `--upscaler scalefx --limit 3` 后，
 `assets/SWORD` 361 个资产里 **23 个 `sam3_litetext+scalefx`、338 个 `native`**；
