@@ -1,0 +1,48 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "positive": "close-up texture of dry red-brown dirt soil, top-down hand-painted 2D game background, finely scattered soil grains, tiny pebbles and grit, matte natural earth, subtle brushwork, soft warm light, detailed terrain texture",
+  "negative": "fire, flames, flowing liquid, orange magma, smoke, swirling clouds, worm, intestine, lava, plastic, glossy clay, thick veins, repeated ornament, border, frame, pixelated, blocky, checkerboard, mosaic grid, pixel art, repeating squares, text, watermark, characters, buildings, grass, objects",
+  "jobs": {
+    "large_bilin_d50_c50_cfg85": {
+      "prompt_id": "77ba0516-36fb-4254-af49-77c21ec23a04",
+      "elapsed_s": 20.4,
+      "outputs": [
+        {
+          "filename": "ground_large_large_bilin_d50_c50_cfg85_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 304
+          }
+        }
+      ],
+      "input": "ground_large_1024x304.png",
+      "denoise": 0.5,
+      "cn_strength": 0.5,
+      "cfg": 8.5
+    },
+    "large_bilin_d45_c70_cfg75": {
+      "prompt_id": "954836a0-f3b6-4e8b-90a8-dae38f37151a",
+      "elapsed_s": 20.3,
+      "outputs": [
+        {
+          "filename": "ground_large_large_bilin_d45_c70_cfg75_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 304
+          }
+        }
+      ],
+      "input": "ground_large_1024x304.png",
+      "denoise": 0.45,
+      "cn_strength": 0.7,
+      "cfg": 7.5
+    }
+  }
+}

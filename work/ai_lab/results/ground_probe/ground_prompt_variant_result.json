@@ -1,0 +1,26 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "positive": "reddish-brown dry sandy earth ground, very fine soil grain, matte dirt texture, subtle natural mottling, soft hand-painted 2D game background, top-down view, continuous fine granular surface, no stones",
+  "negative": "pebbles, stones, rocks, bubbles, circles, beads, roe, fish eggs, scales, swirls, worms, lava, magma, fire, flames, plastic, smooth clay, glossy, text, watermark, characters, buildings, grass, objects, border",
+  "jobs": {
+    "prompt_id": "964fd34b-d9b3-4ac0-acce-6663dcc1caae",
+    "elapsed_s": 20.3,
+    "outputs": [
+      {
+        "filename": "ground_prompt_finegrain_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 304
+        }
+      }
+    ],
+    "input": "ground_large_1024x304.png",
+    "denoise": 0.5,
+    "cn_strength": 0.45,
+    "cfg": 8.5
+  }
+}
