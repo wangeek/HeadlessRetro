@@ -1,0 +1,38 @@
+{
+  "raw d.35 c.8 cfg6": {
+    "mean_abs_diff": 9.63,
+    "corr": 0.988
+  },
+  "raw d.50 c.8 cfg6": {
+    "mean_abs_diff": 12.06,
+    "corr": 0.981
+  },
+  "raw d.60 c.6 cfg6": {
+    "mean_abs_diff": 20.13,
+    "corr": 0.952
+  },
+  "raw d.70 c.4 cfg6": {
+    "mean_abs_diff": 47.16,
+    "corr": 0.761
+  },
+  "raw d.45 c.6 cfg8.5": {
+    "mean_abs_diff": 12.27,
+    "corr": 0.98
+  },
+  "bilin d.50 c.5 cfg8.5": {
+    "mean_abs_diff": 8.94,
+    "corr": 0.989
+  },
+  "bilin d.45 c.7 cfg7.5": {
+    "mean_abs_diff": 6.39,
+    "corr": 0.995
+  },
+  "ScaleFX d.35 c.8 cfg6": {
+    "mean_abs_diff": 8.47,
+    "corr": 0.99
+  },
+  "ScaleFX d.60 c.4 cfg6": {
+    "mean_abs_diff": 18.2,
+    "corr": 0.962
+  }
+}

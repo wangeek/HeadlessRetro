@@ -1,0 +1,85 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "cfg": 6.0,
+  "positive": "reddish brown dry dirt ground, hand-painted 2D RPG terrain texture, fine sandy soil, scattered tiny pebbles and small grit, matte dry earth, natural unevenness, soft painted shading, top-down view, no objects",
+  "negative": "worm, intestine, lava, molten, plastic, glossy clay, thick swirls, large veins, heavy noise, blurry, text, watermark, characters, buildings, grass, objects, pixelated, blocky, checkerboard, mosaic grid, pixel art, repeating squares",
+  "jobs": {
+    "raw_d50_c80": {
+      "prompt_id": "fa4d79d7-6488-4114-9c44-73a6d3d17cc6",
+      "elapsed_s": 16.3,
+      "outputs": [
+        {
+          "filename": "ground_sweep2_raw_d50_c80_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_nn8x_512x312.png",
+      "denoise": 0.5,
+      "cn_strength": 0.8
+    },
+    "raw_d60_c60": {
+      "prompt_id": "498c26aa-6755-4c61-95a8-d7f26462fce6",
+      "elapsed_s": 16.3,
+      "outputs": [
+        {
+          "filename": "ground_sweep2_raw_d60_c60_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_nn8x_512x312.png",
+      "denoise": 0.6,
+      "cn_strength": 0.6
+    },
+    "raw_d70_c40": {
+      "prompt_id": "bacf2326-9416-4361-9874-996cbc3befb6",
+      "elapsed_s": 18.4,
+      "outputs": [
+        {
+          "filename": "ground_sweep2_raw_d70_c40_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_nn8x_512x312.png",
+      "denoise": 0.7,
+      "cn_strength": 0.4
+    },
+    "sfx_d60_c40": {
+      "prompt_id": "6e221cc8-66a5-439c-9f95-ebcb449f0e69",
+      "elapsed_s": 18.3,
+      "outputs": [
+        {
+          "filename": "ground_sweep2_sfx_d60_c40_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_scale_512x312.png",
+      "denoise": 0.6,
+      "cn_strength": 0.4
+    }
+  }
+}

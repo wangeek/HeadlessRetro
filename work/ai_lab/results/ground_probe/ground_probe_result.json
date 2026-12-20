@@ -1,0 +1,45 @@
+{
+  "params": {
+    "seed": 12345,
+    "steps": 24,
+    "cfg": 6.0,
+    "denoise": 0.35,
+    "cn_strength": 0.8,
+    "positive": "reddish brown dry dirt ground, hand-painted 2D RPG terrain texture, fine sandy soil, scattered tiny pebbles and small grit, subtle earthy mottling, soft painted shading, top-down view, no objects",
+    "negative": "worm, intestine, lava, molten, plastic, glossy clay, thick swirls, large veins, heavy noise, blurry, text, watermark, characters, buildings, grass, objects, border"
+  },
+  "jobs": {
+    "raw_nn": {
+      "prompt_id": "447a9a47-b6be-4193-ad92-fd10d2c92569",
+      "elapsed_s": 18.3,
+      "outputs": [
+        {
+          "filename": "ground_probe_raw_nn_tile_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ]
+    },
+    "scale_sfx": {
+      "prompt_id": "362452fa-1c7a-4599-a82b-4b896f1fe96c",
+      "elapsed_s": 18.3,
+      "outputs": [
+        {
+          "filename": "ground_probe_sfx_tile_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ]
+    }
+  }
+}

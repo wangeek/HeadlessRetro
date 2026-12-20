@@ -1,0 +1,68 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "positive": "close-up texture of dry red-brown dirt soil, top-down hand-painted 2D game background, finely scattered soil grains, tiny pebbles and grit, matte natural earth, subtle brushwork, soft warm light, detailed terrain texture",
+  "negative": "fire, flames, flowing liquid, orange magma, smoke, swirling clouds, worm, intestine, lava, plastic, glossy clay, thick veins, repeated ornament, border, frame, pixelated, blocky, checkerboard, mosaic grid, pixel art, repeating squares, text, watermark, characters, buildings, grass, objects",
+  "jobs": {
+    "raw_d45_c60_cfg85": {
+      "prompt_id": "b1faebdd-07ca-4b37-b690-1a14cb35143b",
+      "elapsed_s": 16.3,
+      "outputs": [
+        {
+          "filename": "ground_sweep3_raw_d45_c60_cfg85_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_nn8x_512x312.png",
+      "denoise": 0.45,
+      "cn_strength": 0.6,
+      "cfg": 8.5
+    },
+    "bilin_d50_c50_cfg85": {
+      "prompt_id": "46f85add-f148-4271-93b8-49059f428ab4",
+      "elapsed_s": 16.3,
+      "outputs": [
+        {
+          "filename": "ground_sweep3_bilin_d50_c50_cfg85_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_bilinear_512x312.png",
+      "denoise": 0.5,
+      "cn_strength": 0.5,
+      "cfg": 8.5
+    },
+    "bilin_d45_c70_cfg75": {
+      "prompt_id": "0f0135ac-27b4-45a3-b206-77aa6ee22e1e",
+      "elapsed_s": 16.4,
+      "outputs": [
+        {
+          "filename": "ground_sweep3_bilin_d45_c70_cfg75_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 512,
+            "height": 312
+          }
+        }
+      ],
+      "input": "ground_bilinear_512x312.png",
+      "denoise": 0.45,
+      "cn_strength": 0.7,
+      "cfg": 7.5
+    }
+  }
+}
