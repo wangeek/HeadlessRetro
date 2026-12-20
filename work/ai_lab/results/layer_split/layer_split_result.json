@@ -1,0 +1,49 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "ground": {
+    "prompt_id": "9d686500-e2f8-4153-841b-9b02ff94f448",
+    "elapsed_s": 28.4,
+    "outputs": [
+      {
+        "filename": "layer_split_ground_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 840
+        }
+      }
+    ],
+    "input": "ground_layer_input_1024x840.png",
+    "denoise": 0.5,
+    "cn_strength": 0.5,
+    "cfg": 8.5,
+    "prompt": "close-up texture of dry red-brown dirt soil, top-down hand-painted 2D game background, finely scattered soil grains, tiny pebbles and grit, matte natural earth, subtle brushwork, soft warm light, detailed terrain texture",
+    "negative": "fire, flames, flowing liquid, orange magma, smoke, swirling clouds, worm, intestine, lava, plastic, glossy clay, thick veins, repeated ornament, border, frame, pixelated, blocky, checkerboard, mosaic grid, pixel art, repeating squares, text, watermark, characters, buildings, grass, objects"
+  },
+  "structure": {
+    "prompt_id": "29c6a185-5246-4a7f-9758-9e440475da36",
+    "elapsed_s": 28.4,
+    "outputs": [
+      {
+        "filename": "layer_split_structure_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 840
+        }
+      }
+    ],
+    "input": "structure_layer_input_1024x840.png",
+    "denoise": 0.3,
+    "cn_strength": 0.8,
+    "cfg": 7.5,
+    "prompt": "ancient Chinese wuxia 2D game scene, white marble stone archway with carved ornaments and weathered texture, traditional grey ceramic roof tiles with moss and subtle highlights, a lone swordsman seen from behind wearing white robes and blue boots, black hair, sword strapped on back, green bushes, hand-painted 2D RPG art style, clean crisp edges, detailed materials",
+    "negative": "worm, intestine, lava, molten, plastic, smooth clay, blurry, low quality, jpeg artifacts, watermark, text, oversaturated, deformed, extra limbs, dirt ground, grass texture, ground"
+  },
+  "mask": "palette orange threshold + 3x3 closing; no AI semantic model"
+}
