@@ -65,3 +65,21 @@ Files: `analyze_texture_router.py`, `results/router_analysis/router_stats.json`,
 - The seam metric is not solved: masked composite still has a strong boundary
   contrast. Before any production use, address seam/feather or use full-context
   prompt + mask with better matting.
+
+## Visual seam check (correction)
+
+At the normal 1024×840 view the difference is small, as the user observed.
+Magnified 2× crops (`results/seam_inspect/seam_region_*.png`) show the actual
+seam is local and mild:
+
+- `seam_region_2.png` (bushes): a soft orange halo bleeds around green leaf edges;
+- `seam_region_1.png` (character): slight color smudge near the character/sword
+  boundary; a few orange/ground pixels are adjacent to brownish character pixels;
+- `seam_region_0.png` (roof): roof/ground boundary remains clean.
+
+The earlier 32-vs-10 seam contrast comparison was therefore overstated: the raw
+reference boundary is bilinear-smoothed (low adjacent contrast), ScaleFX is a
+hard edge (39.9), and the composite is 32. It measures boundary sharpness
+partly, not only artifacts. Treat this as a **minor local halo**, not a blocking
+seam; do not spend more time on it unless production use requires pixel-level
+edge cleanup.
