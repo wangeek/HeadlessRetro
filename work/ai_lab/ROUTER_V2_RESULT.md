@@ -69,3 +69,26 @@ If we make a production router, use **lap_norm** as the first feature, combine
 with entropy only if needed, and validate on independent scene blocks / other
 games. Then move from 16×16 tiles to a pixel/4-8px-window decision to fix mixed
 boundaries.
+
+## Window-size follow-up (8×8 is the sweet spot)
+
+The same lap_norm rule was re-evaluated on smaller windows over the same block
+set (`analyze_router_multiscale.py`, `router_multiscale.json`):
+
+| window | blocks | pure windows | AUC | best accuracy | best threshold |
+|---|---:|---:|---:|---:|---:|
+| 16×16 | 23 | 1125 | 0.9982 | 99.64% | 15.9084 |
+| **8×8** | **30** | **6948** | **0.9622** | **96.14%** | **18.3554** |
+| 4×4 | 33 | 30666 | 0.9019 | 90.84% | 16.3196 |
+
+Applied to the exact `mb_d61` block (including mixed boundary windows):
+
+- 16×16: pixel accuracy 82.6%, IoU 0.759
+- **8×8: pixel accuracy 90.6%, IoU 0.872**
+- 4×4: pixel accuracy 88.9%, IoU 0.857; its worst per-block accuracy drops to
+  0.564, so 4×4 is too noisy.
+
+So 8×8 is the better operating point for boundary refinement. It improves the
+local mask without collapsing into noisy 4×4 calls. The 8×8 overlay/mask:
+`router_mask_lapnorm_8x8_true_overlay.png`,
+`router_mask_lapnorm_8x8_true_176x144.png`.

@@ -18,7 +18,18 @@ __pycache__/
 # regenerated copies of the user-supplied games used by the rust-dos tests
 /work/richw/rustdos/c/
 /work/sword/rustdos/c/
+/work/cmdj2/rustdos/c/
 /work/sword/rustdos/raw_test.bin
+
+# generated CMDJ2 run artifacts (scripts and selected screenshots are kept)
+/work/cmdj2/rustdos/*.jsonl
+/work/cmdj2/rustdos/*.bin
+/work/cmdj2/rustdos/*.state
+/work/cmdj2/rustdos/screen_*.png
+/work/cmdj2/rustdos/status_*.json
+/work/cmdj2/rustdos/stdout.txt
+/work/cmdj2/rustdos/stderr.txt
+/work/cmdj2/rustdos/pid.txt
 
 # local editor / OS noise
 .DS_Store

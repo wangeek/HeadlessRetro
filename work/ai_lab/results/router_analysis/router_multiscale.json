@@ -1,0 +1,41 @@
+{
+  "16": {
+    "blocks": 23,
+    "windows": 1125,
+    "ground_windows": 858,
+    "structure_windows": 267,
+    "auc": 0.9982,
+    "best_threshold": 15.9084,
+    "best_accuracy": 0.9964,
+    "per_block_accuracy_min_max": [
+      0.913,
+      1.0
+    ]
+  },
+  "8": {
+    "blocks": 30,
+    "windows": 6948,
+    "ground_windows": 5100,
+    "structure_windows": 1848,
+    "auc": 0.9622,
+    "best_threshold": 18.3554,
+    "best_accuracy": 0.9614,
+    "per_block_accuracy_min_max": [
+      0.909,
+      0.987
+    ]
+  },
+  "4": {
+    "blocks": 33,
+    "windows": 30666,
+    "ground_windows": 21825,
+    "structure_windows": 8841,
+    "auc": 0.9019,
+    "best_threshold": 16.3196,
+    "best_accuracy": 0.9084,
+    "per_block_accuracy_min_max": [
+      0.564,
+      1.0
+    ]
+  }
+}
