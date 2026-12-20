@@ -1,0 +1,130 @@
+{
+  "thresholds": {
+    "laplacian_var": 2250.288,
+    "entropy": 3.095
+  },
+  "blocks": [
+    {
+      "variant_id": "mb_d61f4daa2f53",
+      "palette_id": "pal_04d54d919768",
+      "ground_ratio": 0.692,
+      "cells": 99,
+      "pure_cells": 62,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 13,
+      "lapvar_accuracy_fixed_threshold": 0.855,
+      "entropy_accuracy_fixed_threshold": 0.79,
+      "lapvar_auc": 0.523
+    },
+    {
+      "variant_id": "mb_f5dbf5a4c476",
+      "palette_id": "pal_ed209d76dcdd",
+      "ground_ratio": 0.699,
+      "cells": 99,
+      "pure_cells": 64,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 15,
+      "lapvar_accuracy_fixed_threshold": 0.828,
+      "entropy_accuracy_fixed_threshold": 0.766,
+      "lapvar_auc": 0.743
+    },
+    {
+      "variant_id": "mb_e2bc21717355",
+      "palette_id": "pal_f0c1cf4cafe3",
+      "ground_ratio": 0.689,
+      "cells": 99,
+      "pure_cells": 61,
+      "pure_ground_cells": 48,
+      "pure_struct_cells": 13,
+      "lapvar_accuracy_fixed_threshold": 0.852,
+      "entropy_accuracy_fixed_threshold": 0.787,
+      "lapvar_auc": 0.579
+    },
+    {
+      "variant_id": "mb_139672c4e4b8",
+      "palette_id": "pal_04d54d919768",
+      "ground_ratio": 0.672,
+      "cells": 99,
+      "pure_cells": 58,
+      "pure_ground_cells": 43,
+      "pure_struct_cells": 15,
+      "lapvar_accuracy_fixed_threshold": 0.793,
+      "entropy_accuracy_fixed_threshold": 0.741,
+      "lapvar_auc": 0.792
+    },
+    {
+      "variant_id": "mb_f50ad52fa5b3",
+      "palette_id": "pal_04d54d919768",
+      "ground_ratio": 0.692,
+      "cells": 99,
+      "pure_cells": 62,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 13,
+      "lapvar_accuracy_fixed_threshold": 0.855,
+      "entropy_accuracy_fixed_threshold": 0.79,
+      "lapvar_auc": 0.512
+    },
+    {
+      "variant_id": "mb_70f62226a677",
+      "palette_id": "pal_71698e95514c",
+      "ground_ratio": 0.692,
+      "cells": 99,
+      "pure_cells": 62,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 13,
+      "lapvar_accuracy_fixed_threshold": 0.855,
+      "entropy_accuracy_fixed_threshold": 0.79,
+      "lapvar_auc": 0.526
+    },
+    {
+      "variant_id": "mb_30b6bde1b075",
+      "palette_id": "pal_425f00ac3b6f",
+      "ground_ratio": 0.692,
+      "cells": 99,
+      "pure_cells": 62,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 13,
+      "lapvar_accuracy_fixed_threshold": 0.855,
+      "entropy_accuracy_fixed_threshold": 0.79,
+      "lapvar_auc": 0.523
+    },
+    {
+      "variant_id": "mb_e782190a52fe",
+      "palette_id": "pal_ed209d76dcdd",
+      "ground_ratio": 0.692,
+      "cells": 99,
+      "pure_cells": 62,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 13,
+      "lapvar_accuracy_fixed_threshold": 0.855,
+      "entropy_accuracy_fixed_threshold": 0.79,
+      "lapvar_auc": 0.523
+    },
+    {
+      "variant_id": "mb_e501569a53e2",
+      "palette_id": "pal_bfd7d8d8b11d",
+      "ground_ratio": 0.699,
+      "cells": 99,
+      "pure_cells": 64,
+      "pure_ground_cells": 49,
+      "pure_struct_cells": 15,
+      "lapvar_accuracy_fixed_threshold": 0.828,
+      "entropy_accuracy_fixed_threshold": 0.766,
+      "lapvar_auc": 0.746
+    },
+    {
+      "variant_id": "mb_82647b2c8a3d",
+      "palette_id": "pal_4d7c2efdaa3e",
+      "ground_ratio": 0.673,
+      "cells": 99,
+      "pure_cells": 62,
+      "pure_ground_cells": 46,
+      "pure_struct_cells": 16,
+      "lapvar_accuracy_fixed_threshold": 0.823,
+      "entropy_accuracy_fixed_threshold": 0.742,
+      "lapvar_auc": 0.874
+    }
+  ],
+  "pooled_pure_cells": 619,
+  "pooled_lapvar_auc": 0.648
+}

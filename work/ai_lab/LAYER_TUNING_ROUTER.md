@@ -1,5 +1,12 @@
 # Layer split tuning + texture-router validation
 
+> **更正（2026-12-20 晚）**：这里的 ground 分支输入来自
+> `inputs/layer_split/raw_bilinear_1024x840.png`，它实际是 `frame_185699993` 的
+> ScaleFX HD 帧缩回 176×144 后 bilinear 的结果，不是 native raw。于是本页的
+> seam/参数稳定性结论只对“伪 raw”分支成立；已用真实 native 输入重跑，见
+> `TRUE_LAYER_SPLIT.md`。router 的正确跨块验证见 `ROUTER_V2_RESULT.md`
+> （归一化 Laplacian variance，排除了该数据错误）。
+
 ## Parameter stability sweep
 
 All full-context branches: SDXL base + Tile ControlNet, 1024×840, 24 steps,

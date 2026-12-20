@@ -1,5 +1,12 @@
 # 非语义粗拆分 → 两分支 AI → mask 合成（第一次试）
 
+> **更正（2026-12-20 晚）**：本文件的“raw block”实际是从 `frame_185699993`
+> 的 **9× ScaleFX 合成帧**缩回 176×144 的，不是 `native_index` 的原始低清像素；
+> 且 state 185699993 的可见 block 是 `mb_139672c4e4b8`，不是文中写的
+> `mb_d61f4daa2f53`。因此这里的“raw 分支”实际上喂的是 ScaleFX 平滑后缩回的图。
+> 真实 native 输入的 corrected 版本见 `TRUE_LAYER_SPLIT.md` 和
+> `inputs/layer_split_true/`；本文件保留作错误记录。
+
 ## 做法
 
 不使用 SAM / VLM / 语义分类器。对 `mb_d61f4daa2f53` 的 176×144 raw block：

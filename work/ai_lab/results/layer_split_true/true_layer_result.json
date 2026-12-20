@@ -1,0 +1,44 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "ground": {
+    "prompt_id": "af540d22-01a6-472e-998a-abee4e0d2ea2",
+    "elapsed_s": 28.4,
+    "outputs": [
+      {
+        "filename": "true_layer_ground_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 840
+        }
+      }
+    ],
+    "input": "true_ground_layer_1024x840.png",
+    "denoise": 0.48,
+    "cn_strength": 0.5,
+    "cfg": 8.0
+  },
+  "structure": {
+    "prompt_id": "906db936-ff1b-4879-ad0f-84d112b0514f",
+    "elapsed_s": 28.3,
+    "outputs": [
+      {
+        "filename": "true_layer_structure_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 840
+        }
+      }
+    ],
+    "input": "true_structure_layer_1024x840.png",
+    "denoise": 0.3,
+    "cn_strength": 0.8,
+    "cfg": 7.5
+  }
+}
