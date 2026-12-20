@@ -30,3 +30,10 @@ Thumbs.db
 /work/upscale_methods/scalefx-rs/target/
 /scripts/upscale_lab/scalefx-rs/target/
 
+
+# live prototype run outputs (regenerated locally)
+/work/rustdos_vram_stream/live_test_out/
+/work/rustdos_vram_stream/live_follow_in/
+/work/rustdos_vram_stream/live_follow_out/
+/work/rustdos_vram_stream/live_coalesce_out/
+/work/rustdos_vram_stream/live_out/
