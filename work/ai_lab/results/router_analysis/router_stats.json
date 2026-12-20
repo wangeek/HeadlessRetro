@@ -1,0 +1,73 @@
+{
+  "cells_total": 99,
+  "ground_cells": 45,
+  "structure_cells": 15,
+  "mixed_cells_excluded": 39,
+  "metrics": {
+    "entropy": {
+      "ground_mean": 2.508,
+      "ground_std": 0.131,
+      "structure_mean": 2.847,
+      "structure_std": 0.678,
+      "auc_ground_vs_structure": 0.268,
+      "separability_auc": 0.732,
+      "direction": "lower=ground",
+      "best_threshold": {
+        "accuracy": 0.917,
+        "threshold": 3.095
+      }
+    },
+    "laplacian_var": {
+      "ground_mean": 2619.39,
+      "ground_std": 371.598,
+      "structure_mean": 1893.165,
+      "structure_std": 1065.403,
+      "auc_ground_vs_structure": 0.756,
+      "separability_auc": 0.756,
+      "direction": "higher=ground",
+      "best_threshold": {
+        "accuracy": 0.933,
+        "threshold": 2250.288
+      }
+    },
+    "coherence": {
+      "ground_mean": 0.154,
+      "ground_std": 0.15,
+      "structure_mean": 0.352,
+      "structure_std": 0.33,
+      "auc_ground_vs_structure": 0.335,
+      "separability_auc": 0.665,
+      "direction": "lower=ground",
+      "best_threshold": {
+        "accuracy": 0.817,
+        "threshold": 0.608
+      }
+    },
+    "edge_density_gt12": {
+      "ground_mean": 0.419,
+      "ground_std": 0.032,
+      "structure_mean": 0.436,
+      "structure_std": 0.216,
+      "auc_ground_vs_structure": 0.326,
+      "separability_auc": 0.674,
+      "direction": "lower=ground",
+      "best_threshold": {
+        "accuracy": 0.817,
+        "threshold": 0.451
+      }
+    },
+    "mean_grad": {
+      "ground_mean": 11.465,
+      "ground_std": 1.476,
+      "structure_mean": 11.911,
+      "structure_std": 4.185,
+      "auc_ground_vs_structure": 0.403,
+      "separability_auc": 0.597,
+      "direction": "lower=ground",
+      "best_threshold": {
+        "accuracy": 0.817,
+        "threshold": 13.553
+      }
+    }
+  }
+}
