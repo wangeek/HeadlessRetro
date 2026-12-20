@@ -4,6 +4,28 @@
 **文件 watch** 路径。它**不启动 rust-dos**，**不调用 debug HTTP**，**不抓屏**，
 也没有 Capture 阶段。rust-dos 的窗口由用户自己正常打开并操作。
 
+## 一键启动（推荐手工试）
+
+双击本目录的 `start_live.bat`。它做这些事情：
+
+1. 新建独立运行目录 `live_runs/run_<时间戳>/`，设置
+   `HRC_IMAGE_LOG` / `HRC_VRAM_STREAM` / `HRC_PALETTE_BINLOG` / `HRC_CONTENT_DUMP`；
+2. 用最小化控制台启动 `live_render.py --follow`（带 `--seed-root sword`，
+   复用已有 block/sequence HD）；
+3. 打开 `live_view.py` 的独立 Tk 窗口（初始显示 waiting，等第一张 HD 图）；
+4. 用正常实时参数启动 rust-dos 的 SWORD 窗口：
+   `--no-config -d work\sword\rustdos\c --cycles 30000 --audio-output null --no-run-lock`；
+   **不用 `--deterministic`，不用 `--debug-server`，不抓屏。**
+
+它会开三个窗口：rust-dos（玩这里）、HRC live-view（看 2880×1800 HD）、
+最小化的 HRC live-render 控制台（看日志/报错）。关闭 live-view 不影响游戏。
+`live_render` 会一直 follow，直到你在它控制台里 Ctrl+C / 关闭窗口；每次运行的输入
+输出都在 `live_runs/run_*/` 下，不会和旧 run 混淆。
+
+一次实际启动冒烟：批处理成功拉起三个进程；live-view 窗口标题显示
+`HeadlessRetro HD Live | source 2880x1800 | icount ... | ... fps`；
+rust-dos 正常启动；在无人操作、只停在开头的短窗口内已经写出了 10 个 HD 帧。
+
 ## 启动
 
 流程是三个进程：
