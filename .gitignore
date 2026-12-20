@@ -38,3 +38,6 @@ Thumbs.db
 /work/rustdos_vram_stream/live_coalesce_out/
 /work/rustdos_vram_stream/live_out/
 /work/rustdos_vram_stream/live_runs/
+
+# local ComfyUI preview pulls (not source)
+/work/ai_lab/comfy_preview/
