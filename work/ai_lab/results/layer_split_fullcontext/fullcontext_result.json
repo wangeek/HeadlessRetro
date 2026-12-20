@@ -1,0 +1,44 @@
+{
+  "seed": 12345,
+  "steps": 24,
+  "ground_branch": {
+    "prompt_id": "fe05dde4-81b2-43d8-b7c0-894b169f8d6e",
+    "elapsed_s": 28.4,
+    "outputs": [
+      {
+        "filename": "fullctx_ground_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 840
+        }
+      }
+    ],
+    "input": "raw_bilinear_1024x840.png",
+    "denoise": 0.5,
+    "cn_strength": 0.5,
+    "cfg": 8.5
+  },
+  "structure_branch": {
+    "prompt_id": "ecc98147-0821-404a-bb19-335f9b6a3346",
+    "elapsed_s": 28.4,
+    "outputs": [
+      {
+        "filename": "fullctx_structure_00001_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 840
+        }
+      }
+    ],
+    "input": "sfx_lanczos_1024x840.png",
+    "denoise": 0.3,
+    "cn_strength": 0.8,
+    "cfg": 7.5
+  }
+}

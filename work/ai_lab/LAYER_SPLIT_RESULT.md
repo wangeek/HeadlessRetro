@@ -47,3 +47,24 @@ structure 分支、binary composite、feather composite。
 - `run_layer_split.py`：两分支提交 + 合成
 - `inputs/layer_split/`：raw、SFX、两个 masked input、ground mask
 - `results/layer_split/`：分支输出、composite、comparison、result.json
+
+## Full-context A/B（后续检查）
+
+为判断灰底 mask 边界是不是主要瓶颈，另跑了两张**不挖灰洞**的分支输入，prompt 与
+参数和 masked-input 版相同：
+
+- ground branch 输入为完整 `raw_bilinear_1024x840.png`（ground prompt）；
+- structure branch 输入为完整 `sfx_lanczos_1024x840.png`（structure prompt）；
+- 仅在最终合成时用 ground mask，各分支未隔离输入区域。
+
+两者均成功（约 28.3 秒）。`fullcontext_vs_masked_comparison.png` 展示了对比：
+
+- 两种合成分的平均绝对差只有 3.55/255，肉眼是同一档结果；
+- 全上下文版没有明显改善牌坊/人物细节，也没有消除边界轮廓；
+- ground 颜色保持（masked composite 均值 ~[200,135,72]，full-context ~[203,134,72]，
+  原 ScaleFX ~[203,137,70]）。
+
+所以灰底/上下文环并不是主瓶颈；两个分支无论是否先做物理隔离都受当前 SDXL+
+Tile+prompt 的纹理倾向限制。**下一步 AI 纹理精修建议暂停**，不把这条实验路径放进
+默认 HD registry。若继续 AI，应转去更直接资产管理的语义标签/分组；纹理精修
+留到有更合适的风格底座或 LoRA 后再做。
