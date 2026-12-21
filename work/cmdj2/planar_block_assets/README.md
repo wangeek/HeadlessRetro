@@ -83,3 +83,20 @@ For every state transition `grid[i] != grid[i-1]` (8×8 tile ranks):
   python work/lazy_router/build_block_assets.py
   python work/lazy_router/verify_block_assets.py
   ```
+
+## Sample renders
+
+`samples/` (script `work/lazy_router/render_block_samples.py`) renders 12
+typical blocks using each occurrence's own palette, nearest-neighbour 4×:
+
+* `samples/overview_dialogue_ui.png` — 6 dialogue/UI blocks (town band 320×56
+  ×9 occurrences, palace art, dialog-box patterns, 8×16 and 8×8 glyph bits).
+* `samples/overview_gameplay.png` — 6 gameplay blocks (the 128×144 dragon
+  action menu ×2, the 320×192 city-gate screen redraw, gate/dialogue bands,
+  small 8×8/16×8/24×16 pieces).
+* `samples/mb8_fc8a2c2d5bdccbaa__occurrences.png` — same variant at 4
+  occurrences, different `palette_id`s: index payload identical, colours
+  slightly different.
+* `samples/mb8_7a8f8e5d547e8539__occurrences.png` — action-menu block at both
+  occurrences.
+* individual `<variant_id>_x4.png` files and `samples_index.json`.
