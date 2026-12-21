@@ -1,0 +1,47 @@
+{
+  "sword": {
+    "window_ms": [
+      6010,
+      13500
+    ],
+    "duration_ms": 7490,
+    "frames": 349,
+    "variants_whole_blocks": 79,
+    "variant_shapes": {
+      "rect": 43,
+      "write8": 24,
+      "linear": 12
+    },
+    "rect_variant_area_px_sum": 601794,
+    "mean_rect_variant_area_px": 13995.2,
+    "unique_tiles_8x8": 1645,
+    "unique_tiles_16x16": 659
+  },
+  "cmdj2": {
+    "window_ms": [
+      160,
+      57900
+    ],
+    "duration_ms": 57740,
+    "frames": 308,
+    "variants_tile8": 11386,
+    "unique_tiles_8x8": 11386,
+    "unique_tiles_16x16": 4681,
+    "tile8_area_px_sum": 728704,
+    "first_7p5s_unique_tiles_8x8": 2827,
+    "first_7p5s_states": 38
+  },
+  "ratios": {
+    "raw_whole_block_variant_vs_tile_count": 144.1,
+    "same_unit_unique_8x8_raw": 6.92,
+    "same_unit_unique_16x16_raw": 7.1,
+    "duration_ratio": 7.71,
+    "unique_8x8_per_second_sword": 219.6,
+    "unique_8x8_per_second_cmdj2": 197.2,
+    "unique_16x16_per_second_sword": 88.0,
+    "unique_16x16_per_second_cmdj2": 81.1,
+    "unique_tile_area_ratio": 1.21,
+    "first_same_duration_unique_8x8_ratio": 1.72
+  },
+  "conclusion": "The 'orders of magnitude' gap is a unit mismatch: SWORD 79 variants are whole blocks (43 rect, mean ~14k px), CMDJ2 11,386 are 8x8 tiles. On the same unit (unique 8x8 index tiles) SWORD 1,645 vs CMDJ2 11,386 for a 7.7x longer capture: per-second rates ~220 vs ~197, same order. The real gap is that the CMDJ2 tile dictionary has not been merged into block-level identities yet."
+}

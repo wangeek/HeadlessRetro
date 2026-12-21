@@ -9,6 +9,12 @@ snapshots, 160–57900 ms, each verified against `HRC_FRAME_BINLOG` (308/308).
 Builder: `work/lazy_router/build_tile_assets.py`; independent verifier:
 `work/lazy_router/verify_planar_tile_assets.py`.
 
+Scale caveat: the 11,386 entries are 8×8 index tiles, **not** comparable
+one-to-one with SWORD's 79 whole-block variants.  See `SCALE_CHECK.md`:
+same-unit (unique 8×8 index tiles) SWORD has 1,645 in 7.49 s vs CMDJ2 11,386
+in 57.74 s — per second 220 vs 197, not an order of magnitude.  The real
+missing step is block-level merging, not a counting bug.
+
 ## Model
 
 | concept | definition |
