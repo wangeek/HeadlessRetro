@@ -145,3 +145,8 @@ and **308/308 index + RGB reconstruction exact** from disk.  HD cache key
 estimates (no HD rendered): variant+full palette 62.7% hit vs variant+local
 colour signature **93.4%** hit.  Builder `build_tile_assets.py`, verifier
 `verify_planar_tile_assets.py`.
+
+Next step done: `work/cmdj2/planar_block_assets/` merges the tile grid into
+changed-component blocks — 11,386 tile variants → 469 block variants (24.3×),
+533 occurrences, 308/308 reconstruction verified via per-state owner maps.
+Builder `build_block_assets.py`, verifier `verify_block_assets.py`.

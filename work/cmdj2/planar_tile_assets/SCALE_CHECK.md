@@ -56,3 +56,22 @@ presentation on my part.
 So: the number is explained, but **to reach SWORD-like "stable block assets"
 we still need block formation (merge tiles / draw-block grouping) and a reuse
 filter**.  The scale check does not prove the tile model is the final model.
+
+## After the merge (done)
+
+`work/cmdj2/planar_block_assets/` merged changed 4-connected tile components
+into blocks: **11,386 tile variants → 469 block variants** (24.28×), 533
+block occurrences, 6 baseline states.  Same-unit comparison now:
+
+| | SWORD | CMDJ2 merged blocks |
+|---|---:|---:|
+| window | 7.49 s | 57.74 s |
+| variants | 79 | 469 |
+| variants / emulated second | 10.5 | 8.1 |
+| gameplay-only (≥42.61 s) | — | 73 unique blocks / 77 occurrences |
+| median rect area | 14,080 px | 1,344 px |
+
+After the merge the counts are same-order per time (8.1 vs 10.5 blocks/s) but
+the CMDJ2 blocks are still smaller (median 1,344 px vs 14,080 px), and 432 of
+469 blocks appear only once (heavy dialogue/typewriter tail).  See
+`work/cmdj2/planar_block_assets/README.md`.

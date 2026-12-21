@@ -1,0 +1,91 @@
+{
+  "source": "work\\cmdj2\\planar_tile_assets",
+  "tile_size": 8,
+  "states": 308,
+  "baseline_states": [
+    0,
+    3,
+    4,
+    8,
+    208,
+    215
+  ],
+  "baseline_count": 6,
+  "block_variants": 469,
+  "block_occurrences": 533,
+  "block_variants_with_occurrence_ge2": 37,
+  "block_variants_singleton_occurrence": 432,
+  "max_blocks_per_state": 19,
+  "max_occurrence_count": 9,
+  "tile8_variants_before": 11386,
+  "reduction_factor_vs_tile8": 24.28,
+  "block_tile_area": {
+    "sum": 43480,
+    "mean_occurrence_weighted": 95.6,
+    "median_occurrence_weighted": 21.0,
+    "p99_occurrence_weighted": 936.0,
+    "max": 960
+  },
+  "gameplay_window_from_ms": 42610,
+  "gameplay_window": {
+    "block_occurrences": 77,
+    "unique_block_variants": 73,
+    "unique_block_palette_pairs": 77
+  },
+  "block_tile_dims_top": [
+    [
+      1,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      39,
+      24
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      40,
+      7
+    ]
+  ],
+  "hd_cache_estimate": {
+    "unit": "one block occurrence (changed connected component); baseline states excluded",
+    "block_occurrences": 533,
+    "unique_block_variants": 469,
+    "unique_block_palette_pairs": 528,
+    "note": "no HD images rendered; block-level identity is palette-neutral index. A full-palette-id HD key gives this pair count; colour-subset signatures not computed for blocks."
+  },
+  "files": {
+    "variants": "block_variants.jsonl",
+    "occurrences": "block_occurrences.jsonl",
+    "plans": "render_plan/plans.jsonl",
+    "owners": "render_plan/owners/NNNN.i16.z",
+    "baselines": "render_plan/baselines/NNNN.idx.z"
+  }
+}
