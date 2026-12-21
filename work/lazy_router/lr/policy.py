@@ -36,8 +36,9 @@ ETA_MIN = 0.60           # Otsu between-class variance share
 RATIO_MIN = 2.0          # hi/lo class mean ratio of lap_norm
 MINOR_MIN = 0.08         # smaller class must own at least this share
 GUARD_RATIO = 2.5        # e1/e3: 1px energy must dominate 3..7px energy
+CONTRAST_MAX = 512.0     # luma variance (0..255 units squared); see RESULTS.md
 MIN_VALID = 16           # cells needed before calibrating at all
-MIN_TEX_FRAC = 0.02      # below this the guard has removed everything worth routing
+MIN_TEX_FRAC = 0.05      # below this the gates have removed everything worth routing
 SPECKLE_SUPPORT = 5      # of 9 neighbours that must agree
 
 
@@ -62,6 +63,8 @@ class Policy:
     n_refined: int
     tex_frac: float
     guard_ratio: float
+    contrast_max: float
+    n_high_contrast: int
     space: str = ""
     mask: np.ndarray = field(repr=False, default=None)
     cells: dict = field(repr=False, default_factory=dict)
@@ -130,7 +133,8 @@ def calibrate(v: np.ndarray) -> dict:
 
 def build_policy(frames_rgb: list[np.ndarray], frames_index: list[np.ndarray] | None = None,
                  ws_coarse: int = 16, ws_fine: int = 8,
-                 guard_ratio: float = GUARD_RATIO) -> Policy:
+                 guard_ratio: float = GUARD_RATIO,
+                 contrast_max: float = CONTRAST_MAX) -> Policy:
     if not frames_rgb:
         raise ValueError("no frames")
     h, w = frames_rgb[0].shape[:2]
@@ -155,14 +159,16 @@ def build_policy(frames_rgb: list[np.ndarray], frames_index: list[np.ndarray] | 
 
     base = dict(ws_coarse=ws_coarse, ws_fine=ws_fine, n_cells=int(flat.size),
                 n_flat=int(flat.sum()), n_dynamic=int(dynamic.sum()),
-                n_valid=int(valid.sum()), guard_ratio=guard_ratio)
+                n_valid=int(valid.sum()), guard_ratio=guard_ratio,
+                contrast_max=contrast_max)
 
     if int(valid.sum()) < MIN_VALID:
         return Policy(ready=False, mode="uniform",
                       reason=f"only {int(valid.sum())} valid cells after gating",
                       threshold=0.0, threshold_log=0.0, eta=0.0, class_ratio=1.0,
                       minor_frac=0.0, n_guarded=0, n_refined=0, tex_frac=0.0,
-                      grid=(gh, gw), space="", mask=np.zeros((h, w), bool), cells={}, **base)
+                      grid=(gh, gw), space="", n_high_contrast=0,
+                      mask=np.zeros((h, w), bool), cells={}, **base)
 
     v = med16["lap_norm"][valid]
     cal = calibrate(v)
@@ -187,6 +193,14 @@ def build_policy(frames_rgb: list[np.ndarray], frames_index: list[np.ndarray] | 
     out = out & guard_ok
     n_guarded = n_before - int(out.sum())
 
+    # De-dither is only safe on low-contrast surfaces (flat-colour stipple /
+    # dither).  Detailed high-contrast pixel art and glyph tiles have a much
+    # larger luma variance; smoothing them destroys the drawing.
+    contrast_ok = med8["lumvar"] <= contrast_max
+    n_before = int(out.sum())
+    out = out & contrast_ok
+    n_high_contrast = n_before - int(out.sum())
+
     out = out & (support3(out) >= SPECKLE_SUPPORT)
 
     mask = np.repeat(np.repeat(out, ws_fine, 0), ws_fine, 1)[:h, :w]
@@ -199,8 +213,9 @@ def build_policy(frames_rgb: list[np.ndarray], frames_index: list[np.ndarray] | 
         mask = np.zeros((h, w), bool)
     elif float(mask.mean()) < MIN_TEX_FRAC:
         mode = "uniform"
-        reason = (f"guard removed all texture (e1/e3 < {guard_ratio}, "
-                  f"{n_guarded} cells dropped)")
+        reason = (f"too little left after gates (guard<{guard_ratio} dropped "
+                  f"{n_guarded}, high-contrast dropped {n_high_contrast}, "
+                  f"tex={float(mask.mean()):.3f} < {MIN_TEX_FRAC})")
         mask = np.zeros((h, w), bool)
 
     return Policy(
@@ -208,9 +223,11 @@ def build_policy(frames_rgb: list[np.ndarray], frames_index: list[np.ndarray] | 
         threshold_log=float(np.log(thr + 1e-9)), eta=float(eta), class_ratio=float(ratio),
         minor_frac=float(minor), n_guarded=n_guarded, n_refined=int(refined.sum()),
         tex_frac=float(mask.mean()), grid=out.shape, space=cal["space"],
+        n_high_contrast=n_high_contrast,
         mask=mask,
         cells={"d16": d16, "d8_raw": d8, "final": out, "flat": flat, "dynamic": dynamic,
                "valid": valid, "guard_ratio": ratio8, "lap16": med16["lap_norm"],
+               "lumvar8": med8["lumvar"],
                "maxdiff": maxdiff, "activity": activity,
                "global_pairs": np.asarray([global_pairs, npairs]),
                "calibration": cal},

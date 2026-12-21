@@ -1,0 +1,144 @@
+{
+  "source": "work\\cmdj2\\gameplay_capture\\hrc_frames.bin",
+  "native_frames": 300,
+  "gameplay_frames": 67,
+  "gameplay_ms_from": 42610,
+  "tile_sizes": {
+    "8": {
+      "all": {
+        "tile_size": 8,
+        "grid": [
+          25,
+          40
+        ],
+        "instances": 300000,
+        "blank_instances": 26986,
+        "nonblank_instances": 273014,
+        "unique_all": 15587,
+        "unique_nonblank": 15583,
+        "cache_hit_rate_all": 0.948,
+        "cache_hit_rate_nonblank": 0.9429,
+        "singletons_nonblank": 7848,
+        "reused_nonblank_tiles": 7735,
+        "top_occurrences_nonblank": [
+          27738,
+          4319,
+          3227,
+          2954,
+          2750
+        ],
+        "unique_payload_bytes_nonblank": 2991936,
+        "stream_payload_bytes_nonblank": 52418688,
+        "payload_reuse_factor": 17.52
+      },
+      "gameplay_window": {
+        "tile_size": 8,
+        "grid": [
+          25,
+          40
+        ],
+        "instances": 67000,
+        "blank_instances": 7288,
+        "nonblank_instances": 59712,
+        "unique_all": 2505,
+        "unique_nonblank": 2503,
+        "cache_hit_rate_all": 0.9626,
+        "cache_hit_rate_nonblank": 0.9581,
+        "singletons_nonblank": 434,
+        "reused_nonblank_tiles": 2069,
+        "top_occurrences_nonblank": [
+          2750,
+          740,
+          735,
+          735,
+          732
+        ],
+        "unique_payload_bytes_nonblank": 480576,
+        "stream_payload_bytes_nonblank": 11464704,
+        "payload_reuse_factor": 23.86
+      },
+      "dirty_all": {
+        "pairs": 280,
+        "mean_changed_pixel_fraction": 0.1493,
+        "mean_changed_tile_fraction": 0.2186,
+        "mean_tile_bbox_fraction": 0.2837,
+        "mean_pixel_bbox_fraction": 0.2665
+      },
+      "dirty_gameplay": {
+        "pairs": 54,
+        "mean_changed_pixel_fraction": 0.3024,
+        "mean_changed_tile_fraction": 0.4315,
+        "mean_tile_bbox_fraction": 0.5496,
+        "mean_pixel_bbox_fraction": 0.5424
+      }
+    },
+    "16": {
+      "all": {
+        "tile_size": 16,
+        "grid": [
+          12,
+          20
+        ],
+        "instances": 72000,
+        "blank_instances": 2362,
+        "nonblank_instances": 69638,
+        "unique_all": 6177,
+        "unique_nonblank": 6173,
+        "cache_hit_rate_all": 0.9142,
+        "cache_hit_rate_nonblank": 0.9114,
+        "singletons_nonblank": 3112,
+        "reused_nonblank_tiles": 3061,
+        "top_occurrences_nonblank": [
+          911,
+          844,
+          836,
+          620,
+          620
+        ],
+        "unique_payload_bytes_nonblank": 4740864,
+        "stream_payload_bytes_nonblank": 53481984,
+        "payload_reuse_factor": 11.28
+      },
+      "gameplay_window": {
+        "tile_size": 16,
+        "grid": [
+          12,
+          20
+        ],
+        "instances": 16080,
+        "blank_instances": 721,
+        "nonblank_instances": 15359,
+        "unique_all": 1501,
+        "unique_nonblank": 1499,
+        "cache_hit_rate_all": 0.9067,
+        "cache_hit_rate_nonblank": 0.9024,
+        "singletons_nonblank": 453,
+        "reused_nonblank_tiles": 1046,
+        "top_occurrences_nonblank": [
+          493,
+          269,
+          269,
+          265,
+          235
+        ],
+        "unique_payload_bytes_nonblank": 1151232,
+        "stream_payload_bytes_nonblank": 11795712,
+        "payload_reuse_factor": 10.25
+      },
+      "dirty_all": {
+        "pairs": 280,
+        "mean_changed_pixel_fraction": 0.1493,
+        "mean_changed_tile_fraction": 0.2671,
+        "mean_tile_bbox_fraction": 0.3182,
+        "mean_pixel_bbox_fraction": 0.2665
+      },
+      "dirty_gameplay": {
+        "pairs": 54,
+        "mean_changed_pixel_fraction": 0.3024,
+        "mean_changed_tile_fraction": 0.5187,
+        "mean_tile_bbox_fraction": 0.5969,
+        "mean_pixel_bbox_fraction": 0.5424
+      }
+    }
+  }
+}

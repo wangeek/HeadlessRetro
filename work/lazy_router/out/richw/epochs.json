@@ -31,6 +31,8 @@
       "n_refined": 2324,
       "tex_frac": 0.0,
       "guard_ratio": 2.5,
+      "contrast_max": 512.0,
+      "n_high_contrast": 0,
       "space": "linear"
     },
     "stability": {
@@ -48,7 +50,7 @@
       "mean_flip_rate": 0.0
     },
     "render": {
-      "seconds": 4.51,
+      "seconds": 2.49,
       "guarded": {
         "tex_frac": 0.0,
         "edge_density": 0.0,

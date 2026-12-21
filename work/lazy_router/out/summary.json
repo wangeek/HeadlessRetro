@@ -30,8 +30,10 @@
         "n_dynamic": 0,
         "n_guarded": 63,
         "n_refined": 432,
-        "tex_frac": 0.209,
+        "tex_frac": 0.179,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 52,
         "space": "linear"
       },
       "stability": {
@@ -43,15 +45,15 @@
         ],
         "flip_rate_per_step": [
           0.0,
-          0.0,
+          0.0029,
           0.0
         ],
-        "mean_flip_rate": 0.0
+        "mean_flip_rate": 0.001
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.7667,
-        "iou": 0.4316,
-        "pred_frac": 0.209,
+        "pixel_accuracy": 0.7847,
+        "iou": 0.4429,
+        "pred_frac": 0.179,
         "truth_frac": 0.3787
       },
       "proxy_ceiling": {
@@ -63,19 +65,19 @@
         "n_neg": 158
       },
       "render": {
-        "seconds": 1.81,
+        "seconds": 0.84,
         "guarded": {
-          "tex_frac": 0.209,
-          "edge_density": 0.0045,
-          "edge_density_structure_same_region": 0.2025,
-          "color_drift": 0.997,
+          "tex_frac": 0.179,
+          "edge_density": 0.0007,
+          "edge_density_structure_same_region": 0.1764,
+          "color_drift": 0.849,
           "structure_fidelity_maxdiff": 4.0
         },
         "guard_disabled": {
-          "tex_frac": 0.25,
-          "edge_density": 0.0042,
-          "edge_density_structure_same_region": 0.1872,
-          "color_drift": 0.942
+          "tex_frac": 0.216,
+          "edge_density": 0.0009,
+          "edge_density_structure_same_region": 0.1619,
+          "color_drift": 0.793
         },
         "structure_only": {
           "edge_density_whole": 0.1982,
@@ -120,8 +122,10 @@
         "n_dynamic": 0,
         "n_guarded": 66,
         "n_refined": 468,
-        "tex_frac": 0.21,
+        "tex_frac": 0.169,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 79,
         "space": "linear"
       },
       "stability": {
@@ -132,14 +136,14 @@
         ],
         "flip_rate_per_step": [
           0.0,
-          0.0
+          0.0019
         ],
-        "mean_flip_rate": 0.0
+        "mean_flip_rate": 0.001
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.768,
-        "iou": 0.4331,
-        "pred_frac": 0.21,
+        "pixel_accuracy": 0.7784,
+        "iou": 0.4221,
+        "pred_frac": 0.169,
         "truth_frac": 0.3763
       },
       "proxy_ceiling": {
@@ -151,30 +155,30 @@
         "n_neg": 158
       },
       "render": {
-        "seconds": 1.34,
+        "seconds": 0.76,
         "guarded": {
-          "tex_frac": 0.21,
-          "edge_density": 0.0065,
-          "edge_density_structure_same_region": 0.2523,
-          "color_drift": 1.089,
+          "tex_frac": 0.169,
+          "edge_density": 0.0008,
+          "edge_density_structure_same_region": 0.2294,
+          "color_drift": 0.909,
           "structure_fidelity_maxdiff": 4.0
         },
         "guard_disabled": {
-          "tex_frac": 0.257,
-          "edge_density": 0.008,
-          "edge_density_structure_same_region": 0.2346,
-          "color_drift": 1.073
+          "tex_frac": 0.206,
+          "edge_density": 0.0043,
+          "edge_density_structure_same_region": 0.2085,
+          "color_drift": 0.851
         },
         "structure_only": {
           "edge_density_whole": 0.2316,
           "color_drift_whole": 0.583
         },
         "crop": {
-          "y": 72,
+          "y": 80,
           "x": 64,
           "h": 70,
           "w": 120,
-          "texture_coverage": 0.703
+          "texture_coverage": 0.701
         }
       }
     },
@@ -208,8 +212,10 @@
         "n_dynamic": 0,
         "n_guarded": 62,
         "n_refined": 420,
-        "tex_frac": 0.214,
+        "tex_frac": 0.182,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 52,
         "space": "linear"
       },
       "stability": {
@@ -229,9 +235,9 @@
         "mean_flip_rate": 0.0
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.7741,
-        "iou": 0.4519,
-        "pred_frac": 0.214,
+        "pixel_accuracy": 0.7857,
+        "iou": 0.4511,
+        "pred_frac": 0.182,
         "truth_frac": 0.3844
       },
       "proxy_ceiling": {
@@ -243,19 +249,19 @@
         "n_neg": 159
       },
       "render": {
-        "seconds": 1.31,
+        "seconds": 0.73,
         "guarded": {
-          "tex_frac": 0.214,
-          "edge_density": 0.006,
-          "edge_density_structure_same_region": 0.2475,
-          "color_drift": 1.075,
+          "tex_frac": 0.182,
+          "edge_density": 0.0008,
+          "edge_density_structure_same_region": 0.2299,
+          "color_drift": 0.907,
           "structure_fidelity_maxdiff": 4.0
         },
         "guard_disabled": {
-          "tex_frac": 0.255,
-          "edge_density": 0.0081,
-          "edge_density_structure_same_region": 0.2288,
-          "color_drift": 1.03
+          "tex_frac": 0.219,
+          "edge_density": 0.0041,
+          "edge_density_structure_same_region": 0.2104,
+          "color_drift": 0.86
         },
         "structure_only": {
           "edge_density_whole": 0.2311,
@@ -300,8 +306,10 @@
         "n_dynamic": 0,
         "n_guarded": 54,
         "n_refined": 408,
-        "tex_frac": 0.213,
+        "tex_frac": 0.189,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 47,
         "space": "linear"
       },
       "stability": {
@@ -321,9 +329,9 @@
         "mean_flip_rate": 0.0
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.7709,
-        "iou": 0.4476,
-        "pred_frac": 0.213,
+        "pixel_accuracy": 0.7895,
+        "iou": 0.4651,
+        "pred_frac": 0.189,
         "truth_frac": 0.3875
       },
       "proxy_ceiling": {
@@ -365,8 +373,10 @@
         "n_dynamic": 0,
         "n_guarded": 54,
         "n_refined": 368,
-        "tex_frac": 0.213,
+        "tex_frac": 0.188,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 47,
         "space": "linear"
       },
       "stability": {
@@ -384,9 +394,9 @@
         "mean_flip_rate": 0.0
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.7749,
-        "iou": 0.4521,
-        "pred_frac": 0.213,
+        "pixel_accuracy": 0.7925,
+        "iou": 0.4673,
+        "pred_frac": 0.188,
         "truth_frac": 0.3835
       },
       "proxy_ceiling": {
@@ -428,8 +438,10 @@
         "n_dynamic": 0,
         "n_guarded": 51,
         "n_refined": 356,
-        "tex_frac": 0.215,
+        "tex_frac": 0.198,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 40,
         "space": "linear"
       },
       "stability": {
@@ -439,15 +451,15 @@
           4
         ],
         "flip_rate_per_step": [
-          0.0067,
-          0.0106
+          0.0019,
+          0.0058
         ],
-        "mean_flip_rate": 0.0087
+        "mean_flip_rate": 0.0038
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.7779,
-        "iou": 0.4615,
-        "pred_frac": 0.215,
+        "pixel_accuracy": 0.7933,
+        "iou": 0.4782,
+        "pred_frac": 0.198,
         "truth_frac": 0.3877
       },
       "proxy_ceiling": {
@@ -489,8 +501,10 @@
         "n_dynamic": 0,
         "n_guarded": 49,
         "n_refined": 348,
-        "tex_frac": 0.215,
+        "tex_frac": 0.198,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 37,
         "space": "linear"
       },
       "stability": {
@@ -500,15 +514,15 @@
           4
         ],
         "flip_rate_per_step": [
-          0.0067,
+          0.0019,
           0.0
         ],
-        "mean_flip_rate": 0.0034
+        "mean_flip_rate": 0.001
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.793,
-        "iou": 0.4786,
-        "pred_frac": 0.215,
+        "pixel_accuracy": 0.8087,
+        "iou": 0.4975,
+        "pred_frac": 0.198,
         "truth_frac": 0.3721
       },
       "proxy_ceiling": {
@@ -550,8 +564,10 @@
         "n_dynamic": 0,
         "n_guarded": 49,
         "n_refined": 356,
-        "tex_frac": 0.219,
+        "tex_frac": 0.203,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 28,
         "space": "linear"
       },
       "stability": {
@@ -562,14 +578,14 @@
         ],
         "flip_rate_per_step": [
           0.0,
-          0.0038
+          0.0048
         ],
-        "mean_flip_rate": 0.0019
+        "mean_flip_rate": 0.0024
       },
       "proxy_eval": {
-        "pixel_accuracy": 0.781,
+        "pixel_accuracy": 0.797,
         "iou": 0.0,
-        "pred_frac": 0.219,
+        "pred_frac": 0.203,
         "truth_frac": 0.0
       },
       "proxy_ceiling": {
@@ -613,6 +629,8 @@
         "n_refined": 376,
         "tex_frac": 0.209,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "linear"
       },
       "stability": {
@@ -674,6 +692,8 @@
         "n_refined": 0,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": ""
       },
       "stability": {
@@ -736,6 +756,8 @@
         "n_refined": 388,
         "tex_frac": 0.081,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "log"
       },
       "stability": {
@@ -792,6 +814,8 @@
         "n_refined": 104,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "linear"
       },
       "stability": {
@@ -848,6 +872,8 @@
         "n_refined": 392,
         "tex_frac": 0.131,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "log"
       },
       "stability": {
@@ -904,6 +930,8 @@
         "n_refined": 392,
         "tex_frac": 0.123,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "log"
       },
       "stability": {
@@ -960,6 +988,8 @@
         "n_refined": 388,
         "tex_frac": 0.138,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 3,
         "space": "log"
       },
       "stability": {
@@ -998,7 +1028,7 @@
       "policy": {
         "ready": true,
         "mode": "uniform",
-        "reason": "guard removed all texture (e1/e3 < 2.5, 323 cells dropped)",
+        "reason": "too little left after gates (guard<2.5 dropped 323, high-contrast dropped 2, tex=0.008 < 0.05)",
         "ws_coarse": 16,
         "ws_fine": 8,
         "grid": [
@@ -1018,6 +1048,8 @@
         "n_refined": 640,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 2,
         "space": "linear"
       },
       "stability": {
@@ -1074,6 +1106,8 @@
         "n_refined": 0,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": ""
       },
       "stability": {
@@ -1110,7 +1144,7 @@
       "policy": {
         "ready": true,
         "mode": "uniform",
-        "reason": "guard removed all texture (e1/e3 < 2.5, 372 cells dropped)",
+        "reason": "too little left after gates (guard<2.5 dropped 372, high-contrast dropped 3, tex=0.000 < 0.05)",
         "ws_coarse": 16,
         "ws_fine": 8,
         "grid": [
@@ -1130,6 +1164,8 @@
         "n_refined": 252,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 3,
         "space": "log"
       },
       "stability": {
@@ -1154,7 +1190,7 @@
         "n_neg": 144
       },
       "render": {
-        "seconds": 1.19,
+        "seconds": 0.63,
         "guarded": {
           "tex_frac": 0.0,
           "edge_density": 0.0,
@@ -1163,10 +1199,10 @@
           "structure_fidelity_maxdiff": 0.0
         },
         "guard_disabled": {
-          "tex_frac": 0.375,
-          "edge_density": 0.0021,
-          "edge_density_structure_same_region": 0.0195,
-          "color_drift": 0.745
+          "tex_frac": 0.352,
+          "edge_density": 0.0025,
+          "edge_density_structure_same_region": 0.0098,
+          "color_drift": 0.64
         },
         "structure_only": {
           "edge_density_whole": 0.0175,
@@ -1213,6 +1249,8 @@
         "n_refined": 488,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "linear"
       },
       "stability": {
@@ -1246,7 +1284,7 @@
         "n_neg": 125
       },
       "render": {
-        "seconds": 1.29,
+        "seconds": 0.64,
         "guarded": {
           "tex_frac": 0.0,
           "edge_density": 0.0,
@@ -1307,6 +1345,8 @@
         "n_refined": 2324,
         "tex_frac": 0.0,
         "guard_ratio": 2.5,
+        "contrast_max": 512.0,
+        "n_high_contrast": 0,
         "space": "linear"
       },
       "stability": {
@@ -1324,7 +1364,7 @@
         "mean_flip_rate": 0.0
       },
       "render": {
-        "seconds": 4.51,
+        "seconds": 2.49,
         "guarded": {
           "tex_frac": 0.0,
           "edge_density": 0.0,

@@ -11,7 +11,7 @@
     "policy": {
       "ready": true,
       "mode": "uniform",
-      "reason": "guard removed all texture (e1/e3 < 2.5, 323 cells dropped)",
+      "reason": "too little left after gates (guard<2.5 dropped 323, high-contrast dropped 2, tex=0.008 < 0.05)",
       "ws_coarse": 16,
       "ws_fine": 8,
       "grid": [
@@ -31,6 +31,8 @@
       "n_refined": 640,
       "tex_frac": 0.0,
       "guard_ratio": 2.5,
+      "contrast_max": 512.0,
+      "n_high_contrast": 2,
       "space": "linear"
     },
     "stability": {
@@ -87,6 +89,8 @@
       "n_refined": 0,
       "tex_frac": 0.0,
       "guard_ratio": 2.5,
+      "contrast_max": 512.0,
+      "n_high_contrast": 0,
       "space": ""
     },
     "stability": {
@@ -123,7 +127,7 @@
     "policy": {
       "ready": true,
       "mode": "uniform",
-      "reason": "guard removed all texture (e1/e3 < 2.5, 372 cells dropped)",
+      "reason": "too little left after gates (guard<2.5 dropped 372, high-contrast dropped 3, tex=0.000 < 0.05)",
       "ws_coarse": 16,
       "ws_fine": 8,
       "grid": [
@@ -143,6 +147,8 @@
       "n_refined": 252,
       "tex_frac": 0.0,
       "guard_ratio": 2.5,
+      "contrast_max": 512.0,
+      "n_high_contrast": 3,
       "space": "log"
     },
     "stability": {
@@ -167,7 +173,7 @@
       "n_neg": 144
     },
     "render": {
-      "seconds": 1.19,
+      "seconds": 0.63,
       "guarded": {
         "tex_frac": 0.0,
         "edge_density": 0.0,
@@ -176,10 +182,10 @@
         "structure_fidelity_maxdiff": 0.0
       },
       "guard_disabled": {
-        "tex_frac": 0.375,
-        "edge_density": 0.0021,
-        "edge_density_structure_same_region": 0.0195,
-        "color_drift": 0.745
+        "tex_frac": 0.352,
+        "edge_density": 0.0025,
+        "edge_density_structure_same_region": 0.0098,
+        "color_drift": 0.64
       },
       "structure_only": {
         "edge_density_whole": 0.0175,
@@ -226,6 +232,8 @@
       "n_refined": 488,
       "tex_frac": 0.0,
       "guard_ratio": 2.5,
+      "contrast_max": 512.0,
+      "n_high_contrast": 0,
       "space": "linear"
     },
     "stability": {
@@ -259,7 +267,7 @@
       "n_neg": 125
     },
     "render": {
-      "seconds": 1.29,
+      "seconds": 0.64,
       "guarded": {
         "tex_frac": 0.0,
         "edge_density": 0.0,

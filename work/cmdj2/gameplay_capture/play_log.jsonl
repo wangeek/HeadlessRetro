@@ -1,0 +1,64 @@
+{"action": "launch", "pid": 31724, "min_ms": 150}
+{"action": "resume", "ms": 2000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "001_t2000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "enter", "hold_ms": 0}
+{"action": "resume", "ms": 3000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "002_t3000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "up", "hold_ms": 0}
+{"action": "resume", "ms": 3400, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "003_after_up_t3400", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "up", "hold_ms": 0}
+{"action": "resume", "ms": 3800, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "004_after_up_t3800", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "enter", "hold_ms": 0}
+{"action": "resume", "ms": 4200, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "005_enter_t4200", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "escape", "hold_ms": 0}
+{"action": "resume", "ms": 26700, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "006_after_esc_t26700", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "resume", "ms": 27000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "007_t27000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "008_after_dialogue_t42600", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "up", "hold_ms": 0}
+{"action": "resume", "ms": 43200, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "009_up_t43200", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "resume", "ms": 43800, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "010_t43800", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "up", "hold_ms": 0}
+{"action": "resume", "ms": 44400, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "011_up_t44400", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "up", "hold_ms": 1000}
+{"action": "resume", "ms": 45600, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "012_up_hold_t45600", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "resume", "ms": 46200, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "013_t46200", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "enter", "hold_ms": 0}
+{"action": "resume", "ms": 46500, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "014_enter_t46500", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "escape", "hold_ms": 0}
+{"action": "resume", "ms": 46800, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "015_esc_t46800", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "left", "hold_ms": 800}
+{"action": "resume", "ms": 47700, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "016_left_t47700", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "enter", "hold_ms": 0}
+{"action": "resume", "ms": 48000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "017_menu_t48000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "enter", "hold_ms": 0}
+{"action": "resume", "ms": 48300, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "018_first_option_t48300", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "down", "hold_ms": 800}
+{"action": "resume", "ms": 52100, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "019_down_t52100", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "down", "hold_ms": 1200}
+{"action": "resume", "ms": 53500, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "020_down_t53500", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "down", "hold_ms": 1200}
+{"action": "resume", "ms": 54700, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "021_down_t54700", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "left", "hold_ms": 1500}
+{"action": "resume", "ms": 56200, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "022_left_t56200", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "left", "hold_ms": 1800}
+{"action": "resume", "ms": 58000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "023_left_t58000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
