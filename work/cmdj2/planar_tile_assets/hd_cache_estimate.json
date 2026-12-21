@@ -1,0 +1,22 @@
+{
+  "key_spec_v1": {
+    "identity": "variant_id (index payload, palette-neutral)",
+    "appearance": "local_color_signature = blake2b(ordered (index&dac_mask, r8,g8,b8) for indices used by the tile + dac8/dac_mask)[:24]",
+    "hd_key": "(variant_id, local_color_signature, backend_id, scale, params)",
+    "why_not_full_palette_id": "128 palettes; most tiles use only a few palette entries, so full palette_id explodes the key space",
+    "caveat": "tile-local key assumes a tile-local backend; neighbourhood-dependent ScaleFX/de-dither needs a halo/context component (not in this estimate)"
+  },
+  "total_slot_instances": 308000,
+  "keys_variant_only": 11386,
+  "hit_variant_only": 0.96303,
+  "keys_variant_plus_palette_id": 114827,
+  "hit_variant_plus_palette_id": 0.62719,
+  "keys_variant_plus_local_colors": 20398,
+  "hit_variant_plus_local_colors": 0.93377,
+  "definition": {
+    "variant_only": "variant_id only (ignores colour; NOT sufficient for exact RGB HD)",
+    "variant_plus_palette_id": "variant_id + full palette_id (exact but 128 palettes)",
+    "variant_plus_local_colors": "variant_id + hash of the actual 8-bit RGB values of the indices the tile uses (tile-local backend; recommended v1 key)"
+  },
+  "note": "counts from 308 states x 1000 slots; no HD images were rendered; tile-local key ignores neighbour context needed by ScaleFX/de-dither."
+}

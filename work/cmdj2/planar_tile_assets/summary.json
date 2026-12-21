@@ -1,0 +1,64 @@
+{
+  "source": "work\\cmdj2\\plane_capture\\hrc_planes.bin",
+  "tile_size": 8,
+  "grid": [
+    40,
+    25
+  ],
+  "slots_per_state": 1000,
+  "states": 308,
+  "first_ms": 160.0,
+  "last_ms": 57900.0,
+  "variants_total": 11386,
+  "variants_blank": 11,
+  "variants_nonblank": 11375,
+  "palettes_total": 128,
+  "occurrence_events_total": 52253,
+  "occurrence_events_initial": 1000,
+  "occurrence_events_changed": 51253,
+  "changed_slots_per_transition": {
+    "min": 0,
+    "median": 42.0,
+    "mean": 166.9,
+    "max": 1000,
+    "full_screen_changes": 5
+  },
+  "variants_singleton_occurrence": 7434,
+  "variants_reused_occurrence_ge2": 3952,
+  "max_occurrence_count": 2208,
+  "variants_seen_under_multiple_palettes": 8200,
+  "max_palettes_per_variant": 118,
+  "max_color_signatures_per_variant": 9,
+  "variants_with_multiple_color_signatures": 2798,
+  "reconstruction": {
+    "states_checked": 308,
+    "index_exact": 308,
+    "index_mismatch": 0,
+    "rgb_exact": 308,
+    "rgb_mismatch": 0,
+    "index_mismatch_states": [],
+    "rgb_mismatch_states": []
+  },
+  "hd_cache_estimate": {
+    "total_slot_instances": 308000,
+    "keys_variant_only": 11386,
+    "hit_variant_only": 0.96303,
+    "keys_variant_plus_palette_id": 114827,
+    "hit_variant_plus_palette_id": 0.62719,
+    "keys_variant_plus_local_colors": 20398,
+    "hit_variant_plus_local_colors": 0.93377,
+    "definition": {
+      "variant_only": "variant_id only (ignores colour; NOT sufficient for exact RGB HD)",
+      "variant_plus_palette_id": "variant_id + full palette_id (exact but 128 palettes)",
+      "variant_plus_local_colors": "variant_id + hash of the actual 8-bit RGB values of the indices the tile uses (tile-local backend; recommended v1 key)"
+    },
+    "note": "counts from 308 states x 1000 slots; no HD images were rendered; tile-local key ignores neighbour context needed by ScaleFX/de-dither."
+  },
+  "files": {
+    "variants": "variants_tile8.jsonl",
+    "occurrences": "occurrences_tile8.jsonl",
+    "palettes": "palettes.jsonl",
+    "plans": "render_plan/plans.jsonl",
+    "grids": "render_plan/grids/NNNN.u16.z"
+  }
+}

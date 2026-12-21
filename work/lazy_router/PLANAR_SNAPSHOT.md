@@ -135,3 +135,13 @@ churn is not catastrophic for the lightweight cache — it is a measurable
 
 Artifacts: `work/lazy_router/out/cmdj2_gameplay/plane_diff.json` (summary +
 all 307 pair records), `work/cmdj2/plane_capture/` (raw bins, git-ignored).
+
+## Follow-up: tile8 asset registry (done)
+
+The v1 block/variant/occurrence/render-plan build is in
+`work/cmdj2/planar_tile_assets/` (`README.md` there): 11,386 palette-neutral
+8×8 index variants, 52,253 occurrence events, 308 per-state 1000-slot grids,
+and **308/308 index + RGB reconstruction exact** from disk.  HD cache key
+estimates (no HD rendered): variant+full palette 62.7% hit vs variant+local
+colour signature **93.4%** hit.  Builder `build_tile_assets.py`, verifier
+`verify_planar_tile_assets.py`.
