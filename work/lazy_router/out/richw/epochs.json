@@ -1,0 +1,78 @@
+[
+  {
+    "epoch": 0,
+    "frames": 8,
+    "ms_first": 520,
+    "ms_last": 7580,
+    "native": [
+      350,
+      640
+    ],
+    "policy": {
+      "ready": true,
+      "mode": "uniform",
+      "reason": "unimodal (eta=0.734 ratio=2.14 minor=0.023)",
+      "ws_coarse": 16,
+      "ws_fine": 8,
+      "grid": [
+        44,
+        80
+      ],
+      "threshold": 7.790230185674069,
+      "threshold_log": 2.0528704084414815,
+      "eta": 0.7337042882104873,
+      "class_ratio": 2.1398849001545717,
+      "minor_frac": 0.022727272727272728,
+      "n_cells": 880,
+      "n_valid": 616,
+      "n_flat": 0,
+      "n_dynamic": 264,
+      "n_guarded": 1024,
+      "n_refined": 2324,
+      "tex_frac": 0.0,
+      "guard_ratio": 2.5,
+      "space": "linear"
+    },
+    "stability": {
+      "prefix_lengths": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "flip_rate_per_step": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_flip_rate": 0.0
+    },
+    "render": {
+      "seconds": 4.51,
+      "guarded": {
+        "tex_frac": 0.0,
+        "edge_density": 0.0,
+        "edge_density_structure_same_region": 0.0,
+        "color_drift": 0.0,
+        "structure_fidelity_maxdiff": 0.0
+      },
+      "guard_disabled": {
+        "tex_frac": 0.0,
+        "edge_density": 0.0,
+        "edge_density_structure_same_region": 0.0,
+        "color_drift": 0.0
+      },
+      "structure_only": {
+        "edge_density_whole": 0.1269,
+        "color_drift_whole": 1.224
+      },
+      "crop": {
+        "y": 0,
+        "x": 0,
+        "h": 70,
+        "w": 120,
+        "texture_coverage": 1.0
+      }
+    }
+  }
+]
