@@ -30,6 +30,15 @@ __pycache__/
 /work/cmdj2/rustdos/stdout.txt
 /work/cmdj2/rustdos/stderr.txt
 /work/cmdj2/rustdos/pid.txt
+/work/cmdj2/lazy_capture/*.bin
+/work/cmdj2/lazy_capture/*.jsonl
+/work/cmdj2/lazy_capture/stdout.txt
+/work/cmdj2/lazy_capture/stderr.txt
+/work/cmdj2/lazy_capture/pid.txt
+/work/richw/ega_capture/*.bin
+/work/richw/ega_capture/*.jsonl
+/work/richw/ega_capture/stdout.txt
+/work/richw/ega_capture/stderr.txt
 
 # local editor / OS noise
 .DS_Store

@@ -1,5 +1,12 @@
 # External validation attempt: CMDJ2
 
+> **Update (later):** EGA/planar **frame-level** support has now been added as
+> `HRC_FRAME_BINLOG` in the instrumented rust-dos. RICHW EGA mode16 and CMDJ2
+> planar gameplay frames were captured successfully. See
+> `work/ai_lab/EGA_LAZY_FRAME_ROUTER.md`. The notes below about
+> `HRC_VRAM_STREAM` (the mode13-only scalar write stream) remain true — the new
+> binlog is display-frame-level, not a planar-VRAM memory block stream.
+
 ## Boot findings (work/cmdj2, rust-dos debug server)
 
 - `assets/CMDJ2/PLAY.BAT`: `MARK` → `TITLE SEN` → `START` → main menu in `GAME.EXE`.

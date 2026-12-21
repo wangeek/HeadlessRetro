@@ -1,0 +1,349 @@
+[
+  {
+    "ms": 0,
+    "scene_epoch": 0,
+    "changed_from_prev": 0.0,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 740,
+    "scene_epoch": 1,
+    "changed_from_prev": 21.18,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 1130,
+    "scene_epoch": 1,
+    "changed_from_prev": 10.04,
+    "policy_ready": true,
+    "frames_in_scene": 2,
+    "threshold": 4.0829,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 1500,
+    "scene_epoch": 2,
+    "changed_from_prev": 30.57,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 2030,
+    "scene_epoch": 2,
+    "changed_from_prev": 7.38,
+    "policy_ready": true,
+    "frames_in_scene": 2,
+    "threshold": 4.0869,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 2300,
+    "scene_epoch": 3,
+    "changed_from_prev": 28.14,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 2550,
+    "scene_epoch": 3,
+    "changed_from_prev": 9.88,
+    "policy_ready": true,
+    "frames_in_scene": 2,
+    "threshold": 0.2497,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 2810,
+    "scene_epoch": 4,
+    "changed_from_prev": 30.97,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 3090,
+    "scene_epoch": 4,
+    "changed_from_prev": 0.38,
+    "policy_ready": true,
+    "frames_in_scene": 2,
+    "threshold": 2.5474,
+    "ground_fraction": 0.5,
+    "proxy_accuracy": 0.942
+  },
+  {
+    "ms": 3360,
+    "scene_epoch": 5,
+    "changed_from_prev": 37.49,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 3630,
+    "scene_epoch": 6,
+    "changed_from_prev": 32.01,
+    "policy_ready": false,
+    "frames_in_scene": 1
+  },
+  {
+    "ms": 3890,
+    "scene_epoch": 6,
+    "changed_from_prev": 3.31,
+    "policy_ready": true,
+    "frames_in_scene": 2,
+    "threshold": 10.02,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 4150,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.92,
+    "policy_ready": true,
+    "frames_in_scene": 3,
+    "threshold": 9.5696,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 4430,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.68,
+    "policy_ready": true,
+    "frames_in_scene": 4,
+    "threshold": 9.6634,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 4700,
+    "scene_epoch": 6,
+    "changed_from_prev": 1.35,
+    "policy_ready": true,
+    "frames_in_scene": 5,
+    "threshold": 9.5696,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 5230,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.32,
+    "policy_ready": true,
+    "frames_in_scene": 6,
+    "threshold": 9.5696,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 5510,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 7,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 6110,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 8,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 6550,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 9,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 6810,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 10,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 7370,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 11,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 7870,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 12,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 8310,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 13,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 8580,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 14,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 9180,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 15,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 9620,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 16,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 9870,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 17,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 10450,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 18,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 10960,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 19,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 11380,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 20,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 11660,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 21,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 12260,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 22,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 12700,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 23,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 12960,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 24,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 13550,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 25,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 14020,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 26,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 14460,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 27,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 14730,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 28,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 15340,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 29,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  },
+  {
+    "ms": 15770,
+    "scene_epoch": 6,
+    "changed_from_prev": 0.0,
+    "policy_ready": true,
+    "frames_in_scene": 30,
+    "threshold": 9.6338,
+    "ground_fraction": 0.5
+  }
+]

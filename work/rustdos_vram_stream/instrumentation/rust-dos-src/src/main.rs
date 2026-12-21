@@ -3017,6 +3017,55 @@ fn main() -> Result<ExitCode, String> {
                     "activity_repeats": cpu.bus.activity.repeats,
                 });
                 let _ = writeln!(hrc_log, "HRC_IMAGE_OP {hrc_record}");
+
+                // Mode-independent display-frame snapshot stream for EGA and
+                // planar-VGA games (the scalar HRC_VRAM_STREAM only covers
+                // linear mode-13h writes). Record layout:
+                //   icount u64, width u32, height u32, rgba_len u32, RGBA bytes
+                // HRC_FRAME_MIN_MS throttles (milliseconds, 30000 cycles/ms in
+                // the deterministic tests); unchanged frames are not written.
+                if let Some(frame_path) = std::env::var_os("HRC_FRAME_BINLOG") {
+                    let frame_changed = hrc_changed_range.1 > hrc_changed_range.0
+                        || hrc_changed_pixels > 0;
+                    if frame_changed {
+                        let min_ms: u64 = std::env::var("HRC_FRAME_MIN_MS")
+                            .ok()
+                            .and_then(|s| s.parse().ok())
+                            .unwrap_or(0);
+                        let now_ms = cpu.bus.clock.icount / 30_000;
+                        static HRC_LAST_FRAME_MS: std::sync::OnceLock<
+                            std::sync::Mutex<Option<u64>>,
+                        > = std::sync::OnceLock::new();
+                        let mut write_frame = false;
+                        if let Ok(mut last) = HRC_LAST_FRAME_MS.get_or_init(|| {
+                            std::sync::Mutex::new(None)
+                        }).lock() {
+                            write_frame = match *last {
+                                None => true,
+                                Some(t) => now_ms.saturating_sub(t) >= min_ms,
+                            };
+                            if write_frame {
+                                *last = Some(now_ms);
+                            }
+                        }
+                        if write_frame {
+                            let bytes = &cached_frame.rgba;
+                            let mut buf = Vec::with_capacity(20 + bytes.len());
+                            buf.extend_from_slice(&cpu.bus.clock.icount.to_le_bytes());
+                            buf.extend_from_slice(&(width as u32).to_le_bytes());
+                            buf.extend_from_slice(&(height as u32).to_le_bytes());
+                            buf.extend_from_slice(&(bytes.len() as u32).to_le_bytes());
+                            buf.extend_from_slice(bytes);
+                            if let Ok(mut f) = std::fs::OpenOptions::new()
+                                .create(true)
+                                .append(true)
+                                .open(frame_path)
+                            {
+                                let _ = f.write_all(&buf);
+                            }
+                        }
+                    }
+                }
             }
         }
         let output_scale = display.output_scale();

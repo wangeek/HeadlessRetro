@@ -32,3 +32,10 @@ Copy-Item 'D:\Lab\_tools\SDL3-devel\SDL3-3.4.20\lib\x64\SDL3.dll' 'target\debug\
 运行时环境变量（见 `run_sword_capture.py`）：
 `HRC_IMAGE_LOG`, `HRC_IMAGE_BINLOG`, `HRC_VRAM_STREAM`, `HRC_PALETTE_BINLOG`,
 `HRC_CONTENT_DUMP`。有序 stream 的记录格式见 `../sword/memory_assets/README.md`。
+
+Additional mode-independent **display frame** stream: `HRC_FRAME_BINLOG` appends
+records `icount:u64, width:u32, height:u32, rgba_len:u32, rgba` for changed
+composed frames (inside the `HRC_IMAGE_LOG` block). `HRC_FRAME_MIN_MS` throttles
+the snapshots. This covers EGA (RICHW 640×350) and planar VGA (CMDJ2 after
+TITLE), where `HRC_VRAM_STREAM`'s linear mode13 writes stop. It is a display
+snapshot, not a reconstruction of planar VRAM memory blocks.
