@@ -39,3 +39,39 @@ composed frames (inside the `HRC_IMAGE_LOG` block). `HRC_FRAME_MIN_MS` throttles
 the snapshots. This covers EGA (RICHW 640×350) and planar VGA (CMDJ2 after
 TITLE), where `HRC_VRAM_STREAM`'s linear mode13 writes stop. It is a display
 snapshot, not a reconstruction of planar VRAM memory blocks.
+
+## Planar snapshot: `HRC_PLANE_BINLOG`
+
+Set `HRC_PLANE_BINLOG=<path>` together with `HRC_FRAME_BINLOG`. On the same
+display-present tick and with the same `HRC_FRAME_MIN_MS` throttle, whenever
+`video_mode == Graphics320x200` it appends a raw four-plane VRAM snapshot plus
+the latched display registers and DAC palette. Record layout (little endian):
+
+| bytes | field |
+|---:|---|
+| 8 | `icount` u64 |
+| 4 | `canvas_w` u32 (display frame width, 640 here) |
+| 4 | `canvas_h` u32 |
+| 4 | `src_w` u32 (native width, 320) |
+| 4 | `src_h` u32 (native height, 200) |
+| 4 | `latched_start_addr` u32 |
+| 4 | `display_address_mask` u32 |
+| 2 | `stride` u16 (bytes per plane per scanline, 80) |
+| 2 | `split` u16 (`split_row()`) |
+| 1 | `pan` u8 (`pixel_panning()`) |
+| 1 | `split_pan` u8 |
+| 1 | `dac_mask` u8 |
+| 1 | `dac_8bit` u8 |
+| 4 | `plane_size` u32 (65536) |
+| 768 | raw DAC palette (256 × RGB) |
+| 4 × `plane_size` | the four VGA planes (`vram_graphics`) |
+
+This is the **intermediate path**: a raw memory snapshot at present time, not
+write-mode decoding. The Python decoder in
+`work/lazy_router/run_plane_diff.py` reconstructs the 256-colour planar index
+image exactly as `render_graphics_mode` does (`plane = px & 3`,
+`offset = (row + (px >> 2)) & mask`, with latched start/pan/split and 6-bit
+DAC) and reproduces the display frame. On the CMDJ2 replay it matched
+**308 / 308** `HRC_FRAME_BINLOG` frames exactly. `start_addr` took two values
+(0 and 17600) and changed 23 times; that is why the latched start address is
+part of the record.

@@ -1,5 +1,10 @@
 # CMDJ2 visual play session, gameplay capture, and the lightweight tile index
 
+Follow-up: `PLANAR_SNAPSHOT.md` — replays the same action timeline with
+`HRC_PLANE_BINLOG` (308 present-time 4-plane snapshots, all 308 reproduced the
+display frame exactly) and measures plane diffs; it confirms palette-only
+changes invalidate RGB tile hashes (condition c).
+
 ## What was done
 
 CMDJ2 (`GAME.EXE` directly, skipping `PLAY.BAT`/TITLE) was driven on the

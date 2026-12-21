@@ -1,0 +1,6 @@
+{"action": "launch", "pid": 27336, "min_ms": 150}
+{"action": "resume", "ms": 2000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "001_t2000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "key", "key": "enter", "hold_ms": 0}
+{"action": "resume", "ms": 3000, "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}
+{"action": "shot", "label": "002_t3000", "status": {"program": "GAME.EXE", "paused": true, "emulated_ms": null, "frames_drawn": null, "video": {"width": 320, "height": 200, "name": "Graphics320x200", "mode": 19}, "reason": null}}

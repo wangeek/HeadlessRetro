@@ -3063,6 +3063,72 @@ fn main() -> Result<ExitCode, String> {
                             {
                                 let _ = f.write_all(&buf);
                             }
+
+                            // Planar-VGA / Mode-X four-plane snapshot, written
+                            // on the same display-present tick and the same
+                            // throttle as the frame above. It is a raw memory
+                            // snapshot plus the latched display registers -
+                            // no EGA/VGA write-mode emulation is involved.
+                            // Record layout:
+                            //   icount u64, canvas_w u32, canvas_h u32,
+                            //   src_w u32, src_h u32, start_addr u32,
+                            //   address_mask u32, stride u16, split u16,
+                            //   pan u8, split_pan u8, dac_mask u8,
+                            //   dac_8bit u8, plane_size u32,
+                            //   palette 768 bytes, 4 planes (plane_size each).
+                            if let Some(plane_path) = std::env::var_os("HRC_PLANE_BINLOG") {
+                                if matches!(
+                                    cpu.bus.video_mode,
+                                    rust_dos::video::VideoMode::Graphics320x200
+                                ) {
+                                    let vga = &cpu.bus.vga;
+                                    let vram = &vga.vram_graphics;
+                                    let plane_size = vram.len() / 4;
+                                    let (src_w, src_h) = vga.graphics_size();
+                                    let offset = vga.offset_words();
+                                    let stride: u16 = if offset == 0 {
+                                        80
+                                    } else {
+                                        (offset * 2) as u16
+                                    };
+                                    let split = vga.split_row() as u16;
+                                    let pan = vga.pixel_panning() as u8;
+                                    let split_pan = if vga.attribute_regs[0x10] & 0x20 != 0 {
+                                        0u8
+                                    } else {
+                                        pan
+                                    };
+                                    let address_mask = vga.display_address_mask() as u32;
+                                    let start_addr = vga.latched_start_addr as u32;
+                                    let mut buf = Vec::with_capacity(44 + 768 + vram.len());
+                                    buf.extend_from_slice(&cpu.bus.clock.icount.to_le_bytes());
+                                    buf.extend_from_slice(&(width as u32).to_le_bytes());
+                                    buf.extend_from_slice(&(height as u32).to_le_bytes());
+                                    buf.extend_from_slice(&(src_w as u32).to_le_bytes());
+                                    buf.extend_from_slice(&(src_h as u32).to_le_bytes());
+                                    buf.extend_from_slice(&start_addr.to_le_bytes());
+                                    buf.extend_from_slice(&address_mask.to_le_bytes());
+                                    buf.extend_from_slice(&stride.to_le_bytes());
+                                    buf.extend_from_slice(&split.to_le_bytes());
+                                    buf.push(pan);
+                                    buf.push(split_pan);
+                                    buf.push(vga.dac_mask);
+                                    buf.push(vga.dac_8bit as u8);
+                                    buf.extend_from_slice(&(plane_size as u32).to_le_bytes());
+                                    let mut pal = [0u8; 768];
+                                    let n = vga.palette.len().min(768);
+                                    pal[..n].copy_from_slice(&vga.palette[..n]);
+                                    buf.extend_from_slice(&pal);
+                                    buf.extend_from_slice(vram);
+                                    if let Ok(mut f) = std::fs::OpenOptions::new()
+                                        .create(true)
+                                        .append(true)
+                                        .open(plane_path)
+                                    {
+                                        let _ = f.write_all(&buf);
+                                    }
+                                }
+                            }
                         }
                     }
                 }

@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = HERE / "gameplay_capture"
+OUT = Path(os.environ.get("CMDJ2_CAPTURE_DIR", str(HERE / "gameplay_capture")))
 GAME = HERE / "rustdos" / "c"
 EXE = Path(r"D:\Lab\_tools\rust-dos-src\target\debug\rust-dos.exe")
 PORT = 18192
@@ -84,7 +84,7 @@ def status_brief(st: dict) -> dict:
 
 def cmd_launch(args):
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("hrc_frames.bin", "hrc_image_log.jsonl", "play_log.jsonl"):
+    for f in ("hrc_frames.bin", "hrc_image_log.jsonl", "hrc_planes.bin", "play_log.jsonl"):
         p = OUT / f
         if p.exists():
             p.unlink()
@@ -92,6 +92,7 @@ def cmd_launch(args):
     env["SDL_VIDEO_DRIVER"] = "dummy"
     env["HRC_IMAGE_LOG"] = str(OUT / "hrc_image_log.jsonl")
     env["HRC_FRAME_BINLOG"] = str(OUT / "hrc_frames.bin")
+    env["HRC_PLANE_BINLOG"] = str(OUT / "hrc_planes.bin")
     env["HRC_FRAME_MIN_MS"] = str(args.min_ms)
     cmd = [str(EXE), "--no-config", "-d", str(GAME),
            "--debug-server", f"127.0.0.1:{PORT}", "--deterministic", "--cycles", "30000",

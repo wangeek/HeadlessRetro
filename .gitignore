@@ -66,3 +66,8 @@ Thumbs.db
 /work/cmdj2/gameplay_capture/pid.txt
 /work/cmdj2/gameplay_capture/stdout.txt
 /work/cmdj2/gameplay_capture/stderr.txt
+/work/cmdj2/plane_capture/*.bin
+/work/cmdj2/plane_capture/hrc_image_log.jsonl
+/work/cmdj2/plane_capture/pid.txt
+/work/cmdj2/plane_capture/stdout.txt
+/work/cmdj2/plane_capture/stderr.txt
