@@ -50,25 +50,51 @@ Output contract is the one `live_view.py` already expects:
   epochs every 8 frames on the last 64 frames (so long play does not grow
   memory or take ever longer).  Epochs with fewer than 2 frames stay
   structure-only.
-* Rendering (latest-wins coalescing):
-  - writes nearest to `frames\latest.png` immediately ("nearest first");
-  - structure = ScaleFX 9×→Lanczos 4×; if v3.1 says route, texture = masked
-    de-dither → bicubic 4× and feathered composite; writes HD to latest.png;
-  - if multiple snapshots arrive during a render, all update epoch state and
-    only the newest pending frame is rendered.
+* **Block plan, online** (same merge rule as offline `build_block_assets.py`):
+  - 4-connected components of changed 8×8 tile slots become block occurrences;
+  - block payload = post-state index pixels of the component bbox; identity =
+    `mb8_` + sha256("tile8_block_v1|" + `<u16 tw,th>` + payload)[:16];
+  - owner map (25×40) records the last block occurrence for every tile slot;
+  - difference from the offline builder: the live first snapshot and every
+    full-screen change are **one full-screen block occurrence**, not baseline
+    state, so every slot has an owner from the first frame on.
+    Replay of `plane_capture` yields 539 occurrences / 475 block variants
+    (offline with 6 baseline states: 533 / 469).
+* **HD composition (same as offline `build_block_hd.py`)**:
+  - for each visible block occurrence: crop state RGB by its bbox, get the
+    route mask crop from the current v3.1 `pol.cells["final"]` 25×40 grid;
+  - structure = ScaleFX 9×→Lanczos 4×; inside the mask texture = masked
+    de-dither → bicubic 4×; feathered composite (scale 4, sigma 1.0, feather
+    0.6).  Block-local context (no neighbouring-block halo), as offline;
+  - HD cache key = sha256("block_hd_live_v1|" + block variant + local colour
+    signature + route-mask sha + backend params)[:24].  Local colour signature
+    hashes only the actual 8-bit RGB values of the indices the block uses,
+    so a palette change that leaves those colours unchanged is a cache hit.
+    OrderedDict LRU cap 384 MiB; stats in `latest.json`/summary.
+  - the 1280×800 frame is assembled **strictly by owner map**: slot → block
+    occurrence → block HD tile (32×32 at 4×).  No full-frame ScaleFX fallback.
+  - latest-wins coalescing: all new snapshots update plan/epoch state; only
+    the newest pending frame is rendered.  If multiple arrive during a render,
+    they are ingested and the latest wins.
 
 Tested on the existing `work\cmdj2\plane_capture\hrc_planes.bin` replay:
 308 snapshots ingested, 53 actual epochs (incl. single-frame ones), final
-`latest.json`: `mode=route`, `tex_frac=.219`, `icount=1736999993`.  Replay
-coalesces to one rendered frame because the file is already complete; live
-follow reads new records as they are appended.
+`latest.json`: `mode=route`, `tex_frac=.219`, `icount=1736999993`;
+539 block occurrences / 475 block variants. Final state HD used 8 block HD
+entries (2.44 s cold compose, 7.3 MiB cached). Compared with the offline
+block-plan HD for the same state: mean abs diff 0.0065/255, max 66; compared
+with full-frame v3.1: mean abs diff 0.0556/255, >8 on 0.15% pixels (same
+order as the offline block-plan vs full-frame comparison). Replay coalesces
+to one rendered frame because the file is already complete; live follow
+reads new records as they are appended.
 
 ## Scope / caveats
 
-* This first live path renders the **full-frame v3.1 route + classic dual
-  backend** from plane snapshots.  It does not yet run the offline block-plan
-  variant/owner-map composition in real time (that path is in
-  `work\lazy_router\build_block_hd.py` and `planar_block_assets\hd\`).
+* Live now uses the **block-plan variant/owner-map composition**; the old
+  full-frame render path is gone.  Block HD is computed per
+  (variant, local colours, route-mask), so the first display of a new block /
+  colour is still ScaleFX-speed (~0.7–1 s per block) and can lag on rich
+  changes; cached blocks compose in milliseconds.
 * Live route calibration is necessarily online: short epochs get the exact
   full-epoch policy; long epochs use a sliding 64-frame window recomputed every
   8 frames, so it can differ slightly from an offline full-epoch policy.
