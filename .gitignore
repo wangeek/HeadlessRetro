@@ -71,3 +71,6 @@ Thumbs.db
 /work/cmdj2/plane_capture/pid.txt
 /work/cmdj2/plane_capture/stdout.txt
 /work/cmdj2/plane_capture/stderr.txt
+
+/work/cmdj2/live_runs/
+/work/cmdj2/live_replay_test/
