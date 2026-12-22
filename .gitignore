@@ -74,3 +74,7 @@ Thumbs.db
 
 /work/cmdj2/live_runs/
 /work/cmdj2/live_replay_test*/
+/work/cmdj2/planar_block_assets/hd_ai8_all/assets/
+/work/cmdj2/planar_block_assets/hd_ai8_all/baselines/
+/work/cmdj2/planar_block_assets/hd_ai8_all/states/
+/work/cmdj2/planar_block_assets/hd_ai8_all/route_ai8/state_*.png

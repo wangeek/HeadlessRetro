@@ -1,0 +1,15 @@
+{
+  "spec": "sfx9_to_lanczos2_then_swinir_s_x4_lightweight_img64",
+  "states": 308,
+  "block_colour_sig_assets": 530,
+  "baseline_colour_sig_assets": 28,
+  "asset_total": 558,
+  "asset_total_bytes": 284613925,
+  "asset_total_pixels": 415465472,
+  "generation_new_jobs": 537,
+  "reused_from_route_subset": 21,
+  "compose_wall_s": 112.6,
+  "state_count": 308,
+  "total_script_wall_s": 628.2,
+  "generation_before_compose_wall_s": 515.6
+}

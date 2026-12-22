@@ -112,3 +112,7 @@ AI HD8 chain: `HD_AI8.md` + `hd_ai8/` — 56 cached block assets built by
 ScaleFX 2× → SwinIR-S x4 → final 8× (2560×1600 states), composed via the
 owner map for the 11 route states; 62 requests → 56 assets, 6 cross-state
 cache hits.  Rerun from disk cache uses 0 ComfyUI jobs.
+
+All-state extension: `HD_AI8_ALL.md` + `hd_ai8_all/` — 558 color-signature
+cached assets (530 blocks + 28 baseline frames) for all 308 states, 2733
+visible block references; plus `hd_ai8_all/route_ai8/` v3.1 routed AI8 test.

@@ -1,0 +1,21 @@
+{
+  "assets_checked": 558,
+  "states_checked": 308,
+  "errors": [],
+  "error_count": 0,
+  "route_states_equal_to_palette_keyed_subset": {
+    "282": true,
+    "283": true,
+    "284": true,
+    "285": true,
+    "286": true,
+    "287": true,
+    "303": true,
+    "304": true,
+    "305": true,
+    "306": true,
+    "307": true
+  },
+  "state_event_references": 2733,
+  "states_with_baseline_pixels": 254
+}

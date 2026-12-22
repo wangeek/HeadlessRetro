@@ -1,0 +1,23 @@
+{
+  "route_states": [
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "count": 11,
+  "definition": "route=1 texture tiles -> block-plan AI8 composition; route=0 structure tiles -> ScaleFX9->Lanczos8",
+  "route_fractions": [
+    0.169,
+    0.219,
+    0.336
+  ],
+  "uniform_ai8_states": 297
+}
