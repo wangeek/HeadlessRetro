@@ -24,11 +24,13 @@ Output follows the contract expected by work/rustdos_vram_stream/live_view.py:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import struct
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -132,6 +134,7 @@ class LiveRouter:
         self.states = 0
         self.epochs = 0
         self.render_count = 0
+        self.last_render_sig = None
         self.last_write = 0.0
         self.t0 = time.time()
 
@@ -192,22 +195,50 @@ class LiveRouter:
     def _save(png: Image.Image, path: Path):
         tmp = path.with_name(".latest.tmp.png")
         png.save(tmp, compress_level=1)
-        os.replace(tmp, path)
+        # Windows: the viewer may still have the previous latest.png open for
+        # a few ms (or Virus scanning/Explorer preview may).  os.replace then
+        # raises WinError 5.  Retry briefly instead of dying or falling back to
+        # a half-written picture.
+        last_exc = None
+        for _ in range(300):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError as e:
+                last_exc = e
+                time.sleep(0.01)
+        raise last_exc
 
     def render(self, s):
         rgb = s["rgb"]
         H, W = rgb.shape[0] * SCALE, rgb.shape[1] * SCALE
-        t0 = time.time()
-        # nearest settles the viewer immediately (lazy fallback)
-        near = Image.fromarray(rgb).resize((W, H), Image.Resampling.NEAREST)
-        self._save(near, self.frames_dir / "latest.png")
-        self._write_meta(s, "nearest", 0, t0)
-
-        # structure / dual HD
-        sfx = B.structure_backend(rgb, SCALE)
         pol = self.policy
         mode = pol.mode if pol is not None else "uniform"
         mask = pol.mask if (pol is not None and pol.mode == "route") else None
+        # A snapshot can be periodically emitted for the same visible result
+        # (palette cycling, blink, identical redraw).  Never re-write the
+        # viewer's latest.png for an identical (rgb, mode, mask) input.
+        hs = hashlib.sha256()
+        hs.update(rgb.tobytes())
+        hs.update(mode.encode())
+        if mask is not None:
+            hs.update(mask.tobytes())
+        sig = hs.hexdigest()
+        if sig == self.last_render_sig:
+            self.pending = None
+            return
+        t0 = time.time()
+        # The nearest frame is only a debug artifact / first-paint.  It must
+        # never overwrite latest.png after HD exists: doing so made the viewer
+        # oscillate between nearest and ScaleFX on a static screen.
+        near = Image.fromarray(rgb).resize((W, H), Image.Resampling.NEAREST)
+        self._save(near, self.frames_dir / "latest_nearest.png")
+        if not (self.frames_dir / "latest.png").exists():
+            self._save(near, self.frames_dir / "latest.png")
+            self._write_meta(s, "nearest", 0, t0)
+
+        # structure / dual HD
+        sfx = B.structure_backend(rgb, SCALE)
         if mask is not None and mask.any():
             tex = B.texture_backend(rgb, mask, SCALE, sigma=SIGMA)
             hd, _ = B.composite(sfx, tex, mask, SCALE, feather=FEATHER)
@@ -218,6 +249,7 @@ class LiveRouter:
         self._write_meta(s, mode, time.time() - t0, t0)
         self.rendered_ic = s["icount"]
         self.render_count += 1
+        self.last_render_sig = sig
         self.pending = None
 
     def _write_meta(self, s, mode, compose_ms, t0):
@@ -266,17 +298,32 @@ def main():
     t0 = time.time()
     last_new = time.time()
     last_seen = 0
+    err_log = out / "live_errors.log"
     try:
         while True:
-            snapshots = tail.poll()
-            if snapshots:
-                for s in snapshots:
-                    eng.ingest(s)
-                last_new = time.time()
-            # latest-wins coalescing: all new snapshots update epoch state,
-            # then only the newest pending snapshot is rendered.
-            if eng.pending is not None:
-                eng.flush()
+            try:
+                snapshots = tail.poll()
+                if snapshots:
+                    for s in snapshots:
+                        eng.ingest(s)
+                    last_new = time.time()
+                # latest-wins coalescing: all new snapshots update epoch state,
+                # then only the newest pending snapshot is rendered.
+                if eng.pending is not None:
+                    eng.flush()
+            except Exception:
+                # A transient Windows file handle error must not silently
+                # freeze the live view for the rest of the session.
+                tb = traceback.format_exc()
+                print(tb, flush=True)
+                try:
+                    with err_log.open("a", encoding="utf-8") as lf:
+                        lf.write(tb + "\n")
+                except OSError:
+                    pass
+                eng.pending = None
+                time.sleep(0.2)
+                continue
             if args.follow:
                 if args.max_seconds and time.time() - t0 >= args.max_seconds:
                     break

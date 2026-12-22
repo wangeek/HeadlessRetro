@@ -78,7 +78,11 @@ class LiveViewer:
                 if sig != self.last_sig:
                     # retry briefly: writer uses atomic rename, but keep this robust
                     try:
-                        im = Image.open(p).convert("RGB")
+                        # Close the file handle immediately: on Windows an
+                        # open handle on latest.png makes os.replace() fail
+                        # with WinError 5 in the writer's live renderer.
+                        with Image.open(p) as src:
+                            im = src.convert("RGB")
                     except Exception:
                         im = None
                     if im is not None:

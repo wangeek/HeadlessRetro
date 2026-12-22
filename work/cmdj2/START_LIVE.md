@@ -77,3 +77,34 @@ follow reads new records as they are appended.
 * The SWORD live path uses its memory write stream; CMDJ2 uses the present-time
   4-plane snapshot stream (`HRC_PLANE_BINLOG`) because planar VGA has no
   linear write stream.
+
+## Fixes after first real run (Windows handle + nearest flicker)
+
+Two live-only bugs reported during real play (the offline pipeline was
+unaffected):
+
+1. **Live view froze on the start menu after starting a new game.**
+   The viewer (`live_view.py`) did `Image.open(p).convert("RGB")` without
+   closing the source image, leaving `latest.png` open on Windows while the
+   renderer tried `os.replace(tmp, latest.png)`.  That occasionally raised
+   `PermissionError: [WinError 5]` and killed the renderer.  The old minimized
+   console still showed the traceback (we read it from the console buffer).
+   Fixes:
+   - `live_view.py`: read with `with Image.open(p) as src: im = src.convert("RGB")`
+     so the file handle is closed immediately (benefits the SWORD viewer too);
+   - `cmdj2_live_render.py::_save`: retry `os.replace` on `PermissionError`
+     for up to 3 s instead of raising;
+   - live loop catches unexpected exceptions, logs traceback to
+     `<out_dir>/live_errors.log`, skips the failing frame and keeps running.
+2. **Static screens flickered between nearest and ScaleFX.**
+   On every snapshot we wrote nearest into `latest.png`, then wrote the HD
+   result ~1 s later; palette/blink snapshots keep arriving on static menus,
+   so the viewer saw each nearest→HD transition again and again.  Fixes:
+   - nearest now goes to `frames/latest_nearest.png` (debug artifact);
+   - `frames/latest.png` is replaced only by completed HD frames (nearest is
+     written there once at first paint only, before any HD exists);
+   - identical `(rgb, mode, mask)` inputs (hash signature) are skipped, so
+     repeated same-image snapshots do not touch `latest.png` at all.
+
+Restart the launcher to use the fixed scripts.  If an old live-render
+window from the failed run is still open, close it before re-running.
