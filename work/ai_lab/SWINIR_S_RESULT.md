@@ -110,3 +110,43 @@ badly.
   file is (17.2 MB, 4.17M params), though it is still tiny vs SDXL and fast.
 * This is a standalone ComfyUI probe; it is not yet wired into `lr.backends`
   or the live block-HD pipeline.
+
+## Tiled SwinIR-S samples (follow-up: the earlier probe used the direct branch)
+
+The first probe used `SwinIRRun` with **tile_size=512**, which is larger than
+all inputs (320×200; the 176×144 d61 is a block crop but still one direct
+image), so the node took the `h <= tile_size and w <= tile_size` direct
+branch. Script `work/ai_lab/run_swinir_tiled_probe.py` now runs the same
+SwinIR-S model through the node's `tile_process()` with three settings:
+
+| setting | grid on 320×200 | on 176×144 |
+|---|---|---|
+| tile 256 / overlap 64 | 2 columns | single (same as direct) |
+| tile 128 / overlap 32 | 2×3 | 2×2 |
+| tile 64 / overlap 16 | 4×6 | 4×2 |
+
+Outputs: `work/ai_lab/results/swinir_probe/tiled/`;
+comparison sheets `compare_tiled_<stem>.png` (whole SwinIR | t256/64 |
+t128/32 | t64/16); metrics `tiled/tiled_analysis.json`; amplified
+difference/images `diff_t64_vs_whole_<stem>.png`.
+
+Metric = mean absolute per-channel difference to the whole-frame SwinIR
+output over the 4× image (0–255 scale):
+
+| image | t256/64 mean / pixels>8 | t128/32 mean / >8 | t64/16 mean / >8 |
+|---|---:|---:|---:|
+| sword_frame_7040 | 0.110 / 0.26% | 0.359 / 1.12% | 1.001 / 3.64% |
+| sword_block_d61 (176×144) | 0.000 / 0% (exact) | 0.283 / 0.71% | 0.914 / 3.16% |
+| cmdj2_state0050 | 0.054 / 0.12% | 0.165 / 0.55% | 0.433 / 1.31% |
+| cmdj2_state0307 | 0.059 / 0.11% | 0.272 / 0.76% | 0.720 / 2.16% |
+
+So tiled SwinIR-S gives near-identical output at tile 256/overlap 64, and
+only tiny differences at 128/32 and 64/16 (max single-pixel 37–127 at
+64/16).  The amplified diff map shows the differences are aligned to the
+tile grid (context at tile edges) — the plugin's tile_process averages
+overlapping tile outputs uniformly with no feathering.  At normal viewing
+size the tiled samples look like the whole-frame SwinIR samples (same
+speckle/noise character), not a quality improvement; tiled runtime was
+0.55–1.17 s with client/poll noise, no clear speed win on these small inputs.
+If tiling is used on larger pages, 256/64 is the safest of the three tested
+settings.

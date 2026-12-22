@@ -1,0 +1,130 @@
+{
+  "sword_frame_7040": {
+    "whole": {
+      "path": "outputs/sword_frame_7040__swinir_s_x4.png"
+    },
+    "t256_o64": {
+      "path": "tiled/sword_frame_7040__swinir_s_x4__t256_o64.png",
+      "elapsed_s": 1.058,
+      "mean_abs_per_channel": 0.1099,
+      "max": 121,
+      "frac_maxgt8": 0.0026,
+      "frac_maxgt16": 0.0008,
+      "equal": false
+    },
+    "t128_o32": {
+      "path": "tiled/sword_frame_7040__swinir_s_x4__t128_o32.png",
+      "elapsed_s": 1.124,
+      "mean_abs_per_channel": 0.3585,
+      "max": 105,
+      "frac_maxgt8": 0.0112,
+      "frac_maxgt16": 0.0041,
+      "equal": false
+    },
+    "t64_o16": {
+      "path": "tiled/sword_frame_7040__swinir_s_x4__t64_o16.png",
+      "elapsed_s": 0.588,
+      "mean_abs_per_channel": 1.0014,
+      "max": 127,
+      "frac_maxgt8": 0.0364,
+      "frac_maxgt16": 0.013,
+      "equal": false
+    }
+  },
+  "sword_block_d61_176x144": {
+    "whole": {
+      "path": "outputs/sword_block_d61_176x144__swinir_s_x4.png"
+    },
+    "t256_o64": {
+      "path": "tiled/sword_block_d61_176x144__swinir_s_x4__t256_o64.png",
+      "elapsed_s": 0.569,
+      "mean_abs_per_channel": 0.0,
+      "max": 0,
+      "frac_maxgt8": 0.0,
+      "frac_maxgt16": 0.0,
+      "equal": true
+    },
+    "t128_o32": {
+      "path": "tiled/sword_block_d61_176x144__swinir_s_x4__t128_o32.png",
+      "elapsed_s": 0.551,
+      "mean_abs_per_channel": 0.2832,
+      "max": 67,
+      "frac_maxgt8": 0.0071,
+      "frac_maxgt16": 0.0026,
+      "equal": false
+    },
+    "t64_o16": {
+      "path": "tiled/sword_block_d61_176x144__swinir_s_x4__t64_o16.png",
+      "elapsed_s": 0.669,
+      "mean_abs_per_channel": 0.9135,
+      "max": 99,
+      "frac_maxgt8": 0.0316,
+      "frac_maxgt16": 0.0122,
+      "equal": false
+    }
+  },
+  "cmdj2_state0050": {
+    "whole": {
+      "path": "outputs/cmdj2_state0050__swinir_s_x4.png"
+    },
+    "t256_o64": {
+      "path": "tiled/cmdj2_state0050__swinir_s_x4__t256_o64.png",
+      "elapsed_s": 1.12,
+      "mean_abs_per_channel": 0.0536,
+      "max": 37,
+      "frac_maxgt8": 0.0012,
+      "frac_maxgt16": 0.0002,
+      "equal": false
+    },
+    "t128_o32": {
+      "path": "tiled/cmdj2_state0050__swinir_s_x4__t128_o32.png",
+      "elapsed_s": 0.591,
+      "mean_abs_per_channel": 0.1654,
+      "max": 94,
+      "frac_maxgt8": 0.0055,
+      "frac_maxgt16": 0.0018,
+      "equal": false
+    },
+    "t64_o16": {
+      "path": "tiled/cmdj2_state0050__swinir_s_x4__t64_o16.png",
+      "elapsed_s": 0.584,
+      "mean_abs_per_channel": 0.4327,
+      "max": 94,
+      "frac_maxgt8": 0.0131,
+      "frac_maxgt16": 0.0038,
+      "equal": false
+    }
+  },
+  "cmdj2_state0307": {
+    "whole": {
+      "path": "outputs/cmdj2_state0307__swinir_s_x4.png"
+    },
+    "t256_o64": {
+      "path": "tiled/cmdj2_state0307__swinir_s_x4__t256_o64.png",
+      "elapsed_s": 1.118,
+      "mean_abs_per_channel": 0.0589,
+      "max": 51,
+      "frac_maxgt8": 0.0011,
+      "frac_maxgt16": 0.0002,
+      "equal": false
+    },
+    "t128_o32": {
+      "path": "tiled/cmdj2_state0307__swinir_s_x4__t128_o32.png",
+      "elapsed_s": 1.173,
+      "mean_abs_per_channel": 0.2715,
+      "max": 115,
+      "frac_maxgt8": 0.0076,
+      "frac_maxgt16": 0.0016,
+      "equal": false
+    },
+    "t64_o16": {
+      "path": "tiled/cmdj2_state0307__swinir_s_x4__t64_o16.png",
+      "elapsed_s": 0.592,
+      "mean_abs_per_channel": 0.7201,
+      "max": 114,
+      "frac_maxgt8": 0.0216,
+      "frac_maxgt16": 0.0048,
+      "equal": false
+    }
+  }
+}

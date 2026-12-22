@@ -1,0 +1,98 @@
+{
+  "configs": [
+    {
+      "tile_size": 256,
+      "overlap": 64
+    },
+    {
+      "tile_size": 128,
+      "overlap": 32
+    },
+    {
+      "tile_size": 64,
+      "overlap": 16
+    }
+  ],
+  "results": {
+    "sword_frame_7040": {
+      "t256_o64": {
+        "prompt_id": "745c2275-1692-4c0f-b594-0fbc0a62097f",
+        "elapsed_s": 1.058,
+        "file": "sword_frame_7040__swinir_s_x4__t256_o64.png",
+        "bytes": 1667083
+      },
+      "t128_o32": {
+        "prompt_id": "be4ab0ea-10a6-4b07-90ef-397c9cde67df",
+        "elapsed_s": 1.124,
+        "file": "sword_frame_7040__swinir_s_x4__t128_o32.png",
+        "bytes": 1679682
+      },
+      "t64_o16": {
+        "prompt_id": "18adc8d3-ae2f-450c-966f-6f28e0ebebd6",
+        "elapsed_s": 0.588,
+        "file": "sword_frame_7040__swinir_s_x4__t64_o16.png",
+        "bytes": 1681581
+      }
+    },
+    "sword_block_d61_176x144": {
+      "t256_o64": {
+        "prompt_id": "218033f0-cc13-47d6-a9d1-6295b7861478",
+        "elapsed_s": 0.569,
+        "file": "sword_block_d61_176x144__swinir_s_x4__t256_o64.png",
+        "bytes": 644345
+      },
+      "t128_o32": {
+        "prompt_id": "f6d88284-a0da-4dc2-9306-af0658ac3a8f",
+        "elapsed_s": 0.551,
+        "file": "sword_block_d61_176x144__swinir_s_x4__t128_o32.png",
+        "bytes": 660526
+      },
+      "t64_o16": {
+        "prompt_id": "0a99fe89-d242-483b-af7e-3565ffff6ae1",
+        "elapsed_s": 0.669,
+        "file": "sword_block_d61_176x144__swinir_s_x4__t64_o16.png",
+        "bytes": 668134
+      }
+    },
+    "cmdj2_state0050": {
+      "t256_o64": {
+        "prompt_id": "ec140cbd-b39e-4db0-b40b-dc05eb6353f2",
+        "elapsed_s": 1.12,
+        "file": "cmdj2_state0050__swinir_s_x4__t256_o64.png",
+        "bytes": 1177850
+      },
+      "t128_o32": {
+        "prompt_id": "50dd3585-c3e9-440b-a50b-35c73201b5d2",
+        "elapsed_s": 0.591,
+        "file": "cmdj2_state0050__swinir_s_x4__t128_o32.png",
+        "bytes": 1179421
+      },
+      "t64_o16": {
+        "prompt_id": "f673e7cb-fa23-4892-8135-46ab8a48d70d",
+        "elapsed_s": 0.584,
+        "file": "cmdj2_state0050__swinir_s_x4__t64_o16.png",
+        "bytes": 1176800
+      }
+    },
+    "cmdj2_state0307": {
+      "t256_o64": {
+        "prompt_id": "837043ff-7d64-40de-b724-61b01d8ee2da",
+        "elapsed_s": 1.118,
+        "file": "cmdj2_state0307__swinir_s_x4__t256_o64.png",
+        "bytes": 1589257
+      },
+      "t128_o32": {
+        "prompt_id": "c3749ecc-eed8-490d-984d-f9fb3fa14a9c",
+        "elapsed_s": 1.173,
+        "file": "cmdj2_state0307__swinir_s_x4__t128_o32.png",
+        "bytes": 1587031
+      },
+      "t64_o16": {
+        "prompt_id": "de8b48f6-27e1-4089-92d3-0413575e657f",
+        "elapsed_s": 0.592,
+        "file": "cmdj2_state0307__swinir_s_x4__t64_o16.png",
+        "bytes": 1579229
+      }
+    }
+  }
+}
