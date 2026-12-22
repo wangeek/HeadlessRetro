@@ -107,3 +107,8 @@ typical blocks using each occurrence's own palette, nearest-neighbour 4×:
 block plan state (11 route states / 3 epochs), and 11 block-plan HD states
 are assembled from block local HD.  Comparison to the full-frame v3.1 route
 is 0.049–0.069 mean absolute diff per channel (99.8%+ pixels within 8).
+
+AI HD8 chain: `HD_AI8.md` + `hd_ai8/` — 56 cached block assets built by
+ScaleFX 2× → SwinIR-S x4 → final 8× (2560×1600 states), composed via the
+owner map for the 11 route states; 62 requests → 56 assets, 6 cross-state
+cache hits.  Rerun from disk cache uses 0 ComfyUI jobs.

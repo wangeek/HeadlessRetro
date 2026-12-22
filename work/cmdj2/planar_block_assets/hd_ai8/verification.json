@@ -1,0 +1,15 @@
+{
+  "assets_checked": 56,
+  "state_checked": 11,
+  "error_count": 0,
+  "errors": [],
+  "fullframe_comparison_state307": {
+    "mean_abs": 0.088,
+    "max": 148,
+    "frac_gt8": 0.00293,
+    "frac_gt16": 0.00153
+  },
+  "state_event_total": 62,
+  "cache_hits_from_earlier_states": 6,
+  "note": "state 307 block-composed vs full-frame SFX2->SwinIR x4; diff is block-context boundary effect"
+}

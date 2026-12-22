@@ -220,3 +220,12 @@ speckle/hallucination and no downscaling.  It is an upsampling-sharpening
 pass on already ScaleFX-smoothed content; the extra definition is mostly
 edge contrast.  This corrected 2×→4× pipeline is the one to compare if
 `ScaleFX 2x -> SwinIR` is the intended 8× HD chain.
+
+## Applied to CMDJ2 block assets (cached compose)
+
+The same chain is now used at block/tile granularity for the 11 v3.1 route
+states: 56 unique `(block variant, state palette)` assets generated
+(ScaleFX 2× → SwinIR-S x4 → final 8×), then composed into 11 × 2560×1600
+state frames through the owner map; 62 state-event requests reused the cache
+6 times, and a second run used 0 ComfyUI jobs for all 56 assets.  See
+`work/cmdj2/planar_block_assets/HD_AI8.md` and `hd_ai8/`.

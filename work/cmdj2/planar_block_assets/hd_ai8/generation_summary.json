@@ -1,0 +1,31 @@
+{
+  "pipeline": "sfx9_to_lanczos2_then_swinir_s_x4_lightweight_img64",
+  "route_states": [
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "state_event_requests": 62,
+  "unique_assets": 56,
+  "comfy_jobs_new": 56,
+  "comfy_jobs_from_disk_cache": 0,
+  "new_asset_comfy_seconds_sum": 62.55,
+  "new_asset_sfx2_seconds_sum": 10.42,
+  "asset_pixels_total": 97484800,
+  "asset_bytes_total": 78988350,
+  "state_count": 11,
+  "chrono_wall_seconds": 96.0,
+  "asset_key": "sha256(spec|variant_id|palette_id)[:24], spec=sfx9->lanczos2->SwinIR-S x4 (img64, tile640)",
+  "caveats": {
+    "route_policy_applied": false,
+    "note": "AI chain replaces the block-local 4x dual backend; v3.1 route is not mixed into AI assets."
+  }
+}
