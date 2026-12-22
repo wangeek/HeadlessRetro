@@ -1,0 +1,82 @@
+{
+  "model_file": "002_lightweightSR_DIV2K_s64w8_SwinIR-S_x4.pth",
+  "base": "http://172.17.10.17:8188",
+  "inputs": {
+    "sword_frame_7040": {
+      "prompt_id": "e302913f-4fdb-4a12-a40e-24a439488be8",
+      "elapsed_s": 0.626,
+      "filename": "sword_frame_7040__swinir_s_x4.png",
+      "sha256": "35ef310eaef6f46ca88bd182e6749886c49a26196073b0cc7ed714abf4651cf7",
+      "bytes": 1658255,
+      "image_item": {
+        "filename": "hrc_swinir_sword_frame_7040_00002_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1280,
+          "height": 800
+        }
+      }
+    },
+    "sword_block_d61_176x144": {
+      "prompt_id": "3c688cfe-b08f-4f16-be48-1b2e1c41db0f",
+      "elapsed_s": 0.587,
+      "filename": "sword_block_d61_176x144__swinir_s_x4.png",
+      "sha256": "d4676c1e652c3f04a235d597fee246cd7edc571f4e49a1ecc148c53d3399fbe8",
+      "bytes": 644330,
+      "image_item": {
+        "filename": "hrc_swinir_sword_block_d61_176x144_00002_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 704,
+          "height": 576
+        }
+      }
+    },
+    "cmdj2_state0050": {
+      "prompt_id": "02495119-a213-4f81-8680-94b3213954c8",
+      "elapsed_s": 0.591,
+      "filename": "cmdj2_state0050__swinir_s_x4.png",
+      "sha256": "024d8c24c7c94262ba0ce7d5018959f31996a2f8c3faf17ebbee88b1a35fcac7",
+      "bytes": 1176059,
+      "image_item": {
+        "filename": "hrc_swinir_cmdj2_state0050_00002_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1280,
+          "height": 800
+        }
+      }
+    },
+    "cmdj2_state0307": {
+      "prompt_id": "ad0ac361-0940-431d-a53a-55eaf538ae83",
+      "elapsed_s": 0.589,
+      "filename": "cmdj2_state0307__swinir_s_x4.png",
+      "sha256": "9639a1df9716d83f512983dab91f111579b96e90fa3288c9004bec71fd9e56fb",
+      "bytes": 1589420,
+      "image_item": {
+        "filename": "hrc_swinir_cmdj2_state0307_00002_.png",
+        "subfolder": "",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1280,
+          "height": 800
+        }
+      }
+    }
+  },
+  "double_run": {
+    "first": "9639a1df9716d83f512983dab91f111579b96e90fa3288c9004bec71fd9e56fb",
+    "second": "34716aae2076fd020d442d326a73d526dde7d139ffa4a844520090e58d344f58",
+    "file_hash_identical": false,
+    "pixel_identical": true,
+    "first_elapsed_s": 0.589,
+    "second_elapsed_s": 0.562
+  }
+}

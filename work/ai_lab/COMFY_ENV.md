@@ -87,3 +87,13 @@ These are prior/experimental artifacts, not part of the current tracked repo.
    issue only, API inference works. No action taken.
 4. 8 GB VRAM with `--lowvram` means run jobs sequentially; do not parallelize
    large SDXL jobs.
+
+## Update 2026-12-22: SwinIR-S x4 installed
+
+`ComfyUI-SwinIR` custom node (alexcong) was installed under
+`custom_nodes/ComfyUI-SwinIR` and official
+`002_lightweightSR_DIV2K_s64w8_SwinIR-S_x4.pth` was placed in
+`models/upscale_models/`; `systemctl --user restart comfyui.service` loaded
+`SwinIRLoader` / `SwinIRRun` (object_info node count 1160 → 1162).
+Weight: 17.2 MB / 4,173,660 params. Probe results and comparison sheets:
+`work/ai_lab/SWINIR_S_RESULT.md`, `results/swinir_probe/`.

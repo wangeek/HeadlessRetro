@@ -1,0 +1,188 @@
+{
+  "metrics": {
+    "sword_frame_7040": {
+      "nearest": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 9.614,
+        "p95_grad": 37.921,
+        "edge_density_thr12": 0.278
+      },
+      "bicubic": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 8.389,
+        "p95_grad": 25.126,
+        "edge_density_thr12": 0.2104,
+        "mean_abs_color_drift_vs_native_boxavg": 5.89
+      },
+      "scalefx": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 8.838,
+        "p95_grad": 34.731,
+        "edge_density_thr12": 0.2311,
+        "mean_abs_color_drift_vs_native_boxavg": 4.33
+      },
+      "swinir": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 18.385,
+        "p95_grad": 63.817,
+        "edge_density_thr12": 0.4407,
+        "mean_abs_color_drift_vs_native_boxavg": 4.61
+      }
+    },
+    "sword_block_d61_176x144": {
+      "nearest": {
+        "size": [
+          576,
+          704
+        ],
+        "mean_grad": 8.791,
+        "p95_grad": 24.413,
+        "edge_density_thr12": 0.308
+      },
+      "bicubic": {
+        "size": [
+          576,
+          704
+        ],
+        "mean_grad": 7.008,
+        "p95_grad": 15.258,
+        "edge_density_thr12": 0.1251,
+        "mean_abs_color_drift_vs_native_boxavg": 5.45
+      },
+      "scalefx": {
+        "size": [
+          576,
+          704
+        ],
+        "mean_grad": 7.77,
+        "p95_grad": 24.598,
+        "edge_density_thr12": 0.2254,
+        "mean_abs_color_drift_vs_native_boxavg": 4.66
+      },
+      "swinir": {
+        "size": [
+          576,
+          704
+        ],
+        "mean_grad": 15.548,
+        "p95_grad": 47.571,
+        "edge_density_thr12": 0.4208,
+        "mean_abs_color_drift_vs_native_boxavg": 3.0
+      }
+    },
+    "cmdj2_state0050": {
+      "nearest": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 4.713,
+        "p95_grad": 29.283,
+        "edge_density_thr12": 0.1243
+      },
+      "bicubic": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 4.392,
+        "p95_grad": 18.812,
+        "edge_density_thr12": 0.1171,
+        "mean_abs_color_drift_vs_native_boxavg": 2.58
+      },
+      "scalefx": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 4.36,
+        "p95_grad": 25.462,
+        "edge_density_thr12": 0.1141,
+        "mean_abs_color_drift_vs_native_boxavg": 1.74
+      },
+      "swinir": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 8.866,
+        "p95_grad": 46.553,
+        "edge_density_thr12": 0.2201,
+        "mean_abs_color_drift_vs_native_boxavg": 1.81
+      }
+    },
+    "cmdj2_state0307": {
+      "nearest": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 5.243,
+        "p95_grad": 22.533,
+        "edge_density_thr12": 0.1538
+      },
+      "bicubic": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 4.662,
+        "p95_grad": 14.221,
+        "edge_density_thr12": 0.0781,
+        "mean_abs_color_drift_vs_native_boxavg": 3.34
+      },
+      "scalefx": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 4.901,
+        "p95_grad": 20.294,
+        "edge_density_thr12": 0.124,
+        "mean_abs_color_drift_vs_native_boxavg": 2.71
+      },
+      "swinir": {
+        "size": [
+          800,
+          1280
+        ],
+        "mean_grad": 10.368,
+        "p95_grad": 36.916,
+        "edge_density_thr12": 0.3068,
+        "mean_abs_color_drift_vs_native_boxavg": 2.92
+      }
+    }
+  },
+  "swinir_client_times_s": {
+    "sword_frame_7040": 0.626,
+    "sword_block_d61_176x144": 0.587,
+    "cmdj2_state0050": 0.591,
+    "cmdj2_state0307": 0.589
+  },
+  "scalefx_local_times_s": {
+    "sword_frame_7040": 0.747,
+    "sword_block_d61_176x144": 0.284,
+    "cmdj2_state0050": 0.629,
+    "cmdj2_state0307": 0.657
+  },
+  "determinism": {
+    "first": "9639a1df9716d83f512983dab91f111579b96e90fa3288c9004bec71fd9e56fb",
+    "second": "34716aae2076fd020d442d326a73d526dde7d139ffa4a844520090e58d344f58",
+    "file_hash_identical": false,
+    "pixel_identical": true,
+    "first_elapsed_s": 0.589,
+    "second_elapsed_s": 0.562
+  }
+}
