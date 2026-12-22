@@ -100,3 +100,10 @@ typical blocks using each occurrence's own palette, nearest-neighbour 4×:
 * `samples/mb8_7a8f8e5d547e8539__occurrences.png` — action-menu block at both
   occurrences.
 * individual `<variant_id>_x4.png` files and `samples_index.json`.
+
+## Route + HD integration
+
+`ROUTE_HD.md`, `route_table/` and `hd/`: v3.1 routing is attached to the
+block plan state (11 route states / 3 epochs), and 11 block-plan HD states
+are assembled from block local HD.  Comparison to the full-frame v3.1 route
+is 0.049–0.069 mean absolute diff per channel (99.8%+ pixels within 8).

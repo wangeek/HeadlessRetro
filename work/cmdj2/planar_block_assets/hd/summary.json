@@ -1,0 +1,102 @@
+{
+  "route_states": [
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "route_epochs": [
+    22,
+    23,
+    25
+  ],
+  "hd_block_requests_state_event": 62,
+  "hd_unique_keys": 56,
+  "hd_cache_hits_in_run": 6,
+  "cache_key": "sha256(block_hd_v1|variant_id|palette_id|route_mask_sha|backend params)[:24]",
+  "backend": {
+    "structure": "ScaleFX 9x -> Lanczos 4x",
+    "texture": "masked normalised-convolution de-dither, sigma=1.0 -> bicubic 4x",
+    "composite": "feathered (0.6) bilinear mask",
+    "scale": 4
+  },
+  "state_diff_vs_fullframe_route": {
+    "282": {
+      "mean_abs_per_channel": 0.049,
+      "fraction_pixels_diff_gt8": 0.0012,
+      "fraction_pixels_diff_gt16": 0.0006,
+      "max": 102
+    },
+    "283": {
+      "mean_abs_per_channel": 0.069,
+      "fraction_pixels_diff_gt8": 0.0017,
+      "fraction_pixels_diff_gt16": 0.001,
+      "max": 125
+    },
+    "284": {
+      "mean_abs_per_channel": 0.069,
+      "fraction_pixels_diff_gt8": 0.0017,
+      "fraction_pixels_diff_gt16": 0.001,
+      "max": 125
+    },
+    "285": {
+      "mean_abs_per_channel": 0.069,
+      "fraction_pixels_diff_gt8": 0.0018,
+      "fraction_pixels_diff_gt16": 0.001,
+      "max": 125
+    },
+    "286": {
+      "mean_abs_per_channel": 0.069,
+      "fraction_pixels_diff_gt8": 0.0018,
+      "fraction_pixels_diff_gt16": 0.001,
+      "max": 125
+    },
+    "287": {
+      "mean_abs_per_channel": 0.069,
+      "fraction_pixels_diff_gt8": 0.0018,
+      "fraction_pixels_diff_gt16": 0.001,
+      "max": 125
+    },
+    "303": {
+      "mean_abs_per_channel": 0.057,
+      "fraction_pixels_diff_gt8": 0.0013,
+      "fraction_pixels_diff_gt16": 0.0007,
+      "max": 137
+    },
+    "304": {
+      "mean_abs_per_channel": 0.065,
+      "fraction_pixels_diff_gt8": 0.0015,
+      "fraction_pixels_diff_gt16": 0.0009,
+      "max": 138
+    },
+    "305": {
+      "mean_abs_per_channel": 0.065,
+      "fraction_pixels_diff_gt8": 0.0015,
+      "fraction_pixels_diff_gt16": 0.0008,
+      "max": 138
+    },
+    "306": {
+      "mean_abs_per_channel": 0.065,
+      "fraction_pixels_diff_gt8": 0.0015,
+      "fraction_pixels_diff_gt16": 0.0009,
+      "max": 138
+    },
+    "307": {
+      "mean_abs_per_channel": 0.064,
+      "fraction_pixels_diff_gt8": 0.0015,
+      "fraction_pixels_diff_gt16": 0.0008,
+      "max": 138
+    }
+  },
+  "notes": [
+    "Every state in the route epochs has 0 baseline-owned slots, so block HD composition covers all 1000 slots.",
+    "Block-local ScaleFX/de-dither does not see neighbouring blocks; this is intentional for the asset-plan path and is why we compare with the full-frame v3.1 output."
+  ]
+}

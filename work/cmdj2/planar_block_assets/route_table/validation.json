@@ -1,0 +1,15 @@
+{
+  "route_states": 11,
+  "route_epochs": [
+    22,
+    23,
+    25
+  ],
+  "states_total": 308,
+  "epochs": 26,
+  "hd_states": 11,
+  "hd_block_requests": 62,
+  "hd_unique_keys": 56,
+  "hd_cache_hits": 6,
+  "errors": []
+}
