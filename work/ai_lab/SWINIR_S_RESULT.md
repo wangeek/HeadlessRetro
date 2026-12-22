@@ -150,3 +150,73 @@ speckle/noise character), not a quality improvement; tiled runtime was
 0.55–1.17 s with client/poll noise, no clear speed win on these small inputs.
 If tiling is used on larger pages, 256/64 is the safest of the three tested
 settings.
+
+## Superseded attempt: ScaleFX 4x first, then SwinIR x4, then down to 4x
+
+| **This was a pipeline-design error, kept only as a negative control.**  It
+fed the 4× ScaleFX image to SwinIR and downscaled the 16× output back to 4×,
+so the AI stage almost cancelled itself (mean abs 0.43–0.60/255 vs ScaleFX).
+The corrected no-downscale pipeline is the next section.
+
+The raw-input SwinIR probe above fed native 320×200 straight to SwinIR.  This
+follow-up does the previously-discussed order: **Stage 1 deterministic ScaleFX
+9×→Lanczos4×, Stage 2 SwinIR-S x4 on that 4× image, Stage 3 Lanczos back to the
+4× target size**.  Scripts: `run_swinir_after_scalefx.py`,
+`analyze_swinir_after_scalefx.py`; outputs in
+`results/swinir_probe/after_scalefx/`; sheets
+`compare_after_scalefx_<stem>.png`.
+
+* The 4× image is 1280×800 (or 704×576 for the 176×144 block).  A *direct*
+  SwinIR pass on 1280×800 OOM'd on the 8 GB RTX 4060 (`torch.OutOfMemoryError`
+  in the largest self-attention window batch, tried to allocate 1.46 GiB).
+  The **tiled** SwinIRRun path (`tile_size=512, overlap=32`) succeeds,
+  **~9.0 s per 1280×800 frame** (5.8 s for the 704×576 block), output
+  **5120×3200** (16×).  This is then Lanczos-downsampled to 1280×800 for the
+  fair 4× comparison.
+* Compared to the raw-native SwinIR output, the SFX-first result is completely
+  different (mean abs 7.2–17.2/255): no speckle/hallucinated grain remains.
+* **But compared to ScaleFX itself, the SFX→SwinIR→down4 result is nearly
+  identical**: mean abs 0.43–0.60/255, max 13–15, only 0.00–0.12% pixels
+  differ by >8.  Edge density changes only ~+1–3% (e.g. state0307 .1240 →
+  .1282; sword frame .2311 → .2359).
+* Interpretation: preconditioning with ScaleFX fixes the SwinIR noise, but
+  after downsampling back to the 4× target, **the AI stage adds essentially
+  nothing** — ScaleFX has already removed the high-frequency information
+  SwinIR would use. It is not worth an extra 9 s if 1280×800 is the target.
+  The full 16×/5120×3200 outputs are stored (`*__swinir_after_scalefx_x16.png`)
+  if higher-resolution output is the actual goal; whether the added 16×
+  detail is worth it is a separate question.
+* This mirrors the earlier SDXL+Tile observation that feeding a
+  ScaleFX-preprocessed image materially changes the result: there it hurt,
+  here it removes the noise but makes the small model nearly an identity
+  after downsampling back to 4×.
+
+## Corrected pipeline: ScaleFX 2x → SwinIR-S x4 → 8x (no downsampling)
+
+Per the corrected scale plan, **Stage 1 is ScaleFX 9x → Lanczos 2x**
+(640×400 for full frames, 352×288 for the 176×144 block), Stage 2 is
+SwinIR-S x4 on that 2× image (direct branch, `tile_size=640`), and the result
+is the **final 8× native output, 2560×1600** (block: 1408×1152).  There is no
+downsampling after AI.
+
+Scripts: `run_swinir_after_scalefx2.py`, `analyze_swinir_after_scalefx2.py`.
+Outputs: `results/swinir_probe/after_scalefx2/`; preview grids
+`compare_after_scalefx2_<stem>.png` (native nearest8 | SFX2 input |
+SFX2→Lanczos4x plain interpolation | SFX2→SwinIR-S x4); 1:1 crops
+`crop_after_scalefx2_sword_title.png`, `crop_after_scalefx2_cmdj2_roof.png`.
+Plain reference at the same 2560×1600 size is `*_sfx2_lanczos4x_ref_x8.png`.
+
+| input | input→output | SwinIR client time | mean abs vs Lanczos8x | pixels>8 | grad ref→out | edge ref→out |
+|---|---|---:|---:|---:|---:|---:|
+| sword_frame_7040 | 640×400→2560×1600 | 2.155 s | 4.342 | 19.9% | 4.87→5.20 | .085→.105 |
+| sword_block_d61 | 352×288→1408×1152 | 1.085 s | 3.412 | 15.7% | 4.20→4.64 | .028→.093 |
+| cmdj2_state0050 | 640×400→2560×1600 | 2.152 s | 2.160 | 9.5% | 2.49→2.66 | .050→.054 |
+| cmdj2_state0307 | 640×400→2560×1600 | 2.119 s | 2.718 | 12.9% | 2.74→2.97 | .023→.053 |
+
+Visuals: the 8× SwinIR output is visibly crisper/higher-contrast than plain
+Lanczos interpolation from the same 2× ScaleFX input — gold title strokes,
+stone marbling, roof tiles and leaves gain definition; there is no raw-input
+speckle/hallucination and no downscaling.  It is an upsampling-sharpening
+pass on already ScaleFX-smoothed content; the extra definition is mostly
+edge contrast.  This corrected 2×→4× pipeline is the one to compare if
+`ScaleFX 2x -> SwinIR` is the intended 8× HD chain.

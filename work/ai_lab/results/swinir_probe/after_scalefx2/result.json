@@ -1,0 +1,77 @@
+{
+  "config": {
+    "model": "002_lightweightSR_DIV2K_s64w8_SwinIR-S_x4.pth",
+    "input": "ScaleFX 9x -> Lanczos 2x (generated in inputs/<stem>__scalefx2.png)",
+    "swinir_scale": 4,
+    "swinir_tile_size": 640,
+    "swinir_overlap": 32,
+    "final_scale_vs_native": 8,
+    "post_downsample": null
+  },
+  "cases": {
+    "sword_frame_7040": {
+      "prompt_id": "159e9e0c-2f8a-4a3a-9cfb-b9d2befdb1bf",
+      "elapsed_s": 2.155,
+      "input_size": [
+        640,
+        400
+      ],
+      "output_size": [
+        2560,
+        1600
+      ],
+      "output_file": "sword_frame_7040__swinir_sfx2_x4_x8.png",
+      "ref_file": "sword_frame_7040__sfx2_lanczos4x_ref_x8.png",
+      "mean_abs_diff_vs_sfx2_lanczos_x8": 4.342,
+      "frac_pixels_diff_gt8": 0.1991
+    },
+    "sword_block_d61_176x144": {
+      "prompt_id": "2376cef5-aac6-46f5-9aa2-e2838eaaecb8",
+      "elapsed_s": 1.085,
+      "input_size": [
+        352,
+        288
+      ],
+      "output_size": [
+        1408,
+        1152
+      ],
+      "output_file": "sword_block_d61_176x144__swinir_sfx2_x4_x8.png",
+      "ref_file": "sword_block_d61_176x144__sfx2_lanczos4x_ref_x8.png",
+      "mean_abs_diff_vs_sfx2_lanczos_x8": 3.412,
+      "frac_pixels_diff_gt8": 0.1571
+    },
+    "cmdj2_state0050": {
+      "prompt_id": "6055d419-6dd8-4bf1-9c37-83b3a74b8c59",
+      "elapsed_s": 2.152,
+      "input_size": [
+        640,
+        400
+      ],
+      "output_size": [
+        2560,
+        1600
+      ],
+      "output_file": "cmdj2_state0050__swinir_sfx2_x4_x8.png",
+      "ref_file": "cmdj2_state0050__sfx2_lanczos4x_ref_x8.png",
+      "mean_abs_diff_vs_sfx2_lanczos_x8": 2.16,
+      "frac_pixels_diff_gt8": 0.0954
+    },
+    "cmdj2_state0307": {
+      "prompt_id": "cca8203f-b594-4b84-8dfb-2b1fbd09e635",
+      "elapsed_s": 2.119,
+      "input_size": [
+        640,
+        400
+      ],
+      "output_size": [
+        2560,
+        1600
+      ],
+      "output_file": "cmdj2_state0307__swinir_sfx2_x4_x8.png",
+      "ref_file": "cmdj2_state0307__sfx2_lanczos4x_ref_x8.png",
+      "mean_abs_diff_vs_sfx2_lanczos_x8": 2.718,
+      "frac_pixels_diff_gt8": 0.1292
+    }
+  }
+}

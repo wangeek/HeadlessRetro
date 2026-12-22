@@ -1,0 +1,142 @@
+{
+  "sword_frame_7040": {
+    "sizes": {
+      "native": [
+        320,
+        200
+      ],
+      "sfx2": [
+        640,
+        400
+      ],
+      "output_x8": [
+        2560,
+        1600
+      ]
+    },
+    "grad": {
+      "sfx2_lanczos_x8_ref": {
+        "mean_grad": 4.867,
+        "p95_grad": 15.66,
+        "edge_density_thr12": 0.0853
+      },
+      "swinir_after_sfx2_x8": {
+        "mean_grad": 5.202,
+        "p95_grad": 20.444,
+        "edge_density_thr12": 0.105
+      }
+    },
+    "vs_ref": {
+      "mean_abs": 4.342,
+      "max": 112,
+      "frac_gt8": 0.1991,
+      "frac_gt16": 0.0915
+    },
+    "client_elapsed_s": 2.155
+  },
+  "sword_block_d61_176x144": {
+    "sizes": {
+      "native": [
+        176,
+        144
+      ],
+      "sfx2": [
+        352,
+        288
+      ],
+      "output_x8": [
+        1408,
+        1152
+      ]
+    },
+    "grad": {
+      "sfx2_lanczos_x8_ref": {
+        "mean_grad": 4.198,
+        "p95_grad": 10.308,
+        "edge_density_thr12": 0.0276
+      },
+      "swinir_after_sfx2_x8": {
+        "mean_grad": 4.637,
+        "p95_grad": 15.986,
+        "edge_density_thr12": 0.0934
+      }
+    },
+    "vs_ref": {
+      "mean_abs": 3.412,
+      "max": 128,
+      "frac_gt8": 0.1571,
+      "frac_gt16": 0.0449
+    },
+    "client_elapsed_s": 1.085
+  },
+  "cmdj2_state0050": {
+    "sizes": {
+      "native": [
+        320,
+        200
+      ],
+      "sfx2": [
+        640,
+        400
+      ],
+      "output_x8": [
+        2560,
+        1600
+      ]
+    },
+    "grad": {
+      "sfx2_lanczos_x8_ref": {
+        "mean_grad": 2.485,
+        "p95_grad": 11.976,
+        "edge_density_thr12": 0.0499
+      },
+      "swinir_after_sfx2_x8": {
+        "mean_grad": 2.655,
+        "p95_grad": 12.929,
+        "edge_density_thr12": 0.0542
+      }
+    },
+    "vs_ref": {
+      "mean_abs": 2.16,
+      "max": 98,
+      "frac_gt8": 0.0954,
+      "frac_gt16": 0.0353
+    },
+    "client_elapsed_s": 2.152
+  },
+  "cmdj2_state0307": {
+    "sizes": {
+      "native": [
+        320,
+        200
+      ],
+      "sfx2": [
+        640,
+        400
+      ],
+      "output_x8": [
+        2560,
+        1600
+      ]
+    },
+    "grad": {
+      "sfx2_lanczos_x8_ref": {
+        "mean_grad": 2.736,
+        "p95_grad": 9.157,
+        "edge_density_thr12": 0.0233
+      },
+      "swinir_after_sfx2_x8": {
+        "mean_grad": 2.968,
+        "p95_grad": 12.474,
+        "edge_density_thr12": 0.0529
+      }
+    },
+    "vs_ref": {
+      "mean_abs": 2.718,
+      "max": 83,
+      "frac_gt8": 0.1292,
+      "frac_gt16": 0.0402
+    },
+    "client_elapsed_s": 2.119
+  }
+}
