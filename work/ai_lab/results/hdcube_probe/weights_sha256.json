@@ -1,0 +1,38 @@
+{
+  "repo": "https://github.com/Venomalia/HDcube",
+  "commit": "3c54c279db572a22c80f341aeedf6639c39ad238",
+  "commit_date": "2026-10-31",
+  "license": "HDcube Model License (Copyright (c) 2026 Venomalia); outputs unrestricted; fine-tune/adapt allowed if original model files remain unaltered; modification/overwriting original weights for redistribution prohibited without permission",
+  "weights": {
+    "HDcube_4xHDCube4Compact.pth": {
+      "source_file": "4xHDCube4Compact.pth",
+      "bytes": 5003565,
+      "sha256": "f841188a346581b0e851f6306b69d50da0f5ac668498bb46a32c7c1c03589e58"
+    },
+    "HDcube_4xHDcubeDigitalCompact.pth": {
+      "source_file": "4xHDcubeDigitalCompact.pth",
+      "bytes": 45801658,
+      "sha256": "90f5120d084e37d761ba00bd0d861c20efc586d6d7857f3f0dc46fbbda33e3e2"
+    },
+    "HDcube_4xHDcubeDigital-A.pth": {
+      "source_file": "4xHDcubeDigital-A.pth",
+      "bytes": 67020037,
+      "sha256": "f3a0279812ffca9995bbce77a994231dc0144963e59b1e324b84f569e246142e"
+    },
+    "HDcube_4xHDcubeDigital-B.pth": {
+      "source_file": "4xHDcubeDigital-B.pth",
+      "bytes": 67020037,
+      "sha256": "93e613e44136c62450c932f25fb3d9a63ae42382a94497b9a03ff5101ee10759"
+    },
+    "HDcube_4xHDcube3_500k.pth": {
+      "source_file": "4xHDcube3_500k.pth",
+      "bytes": 67020101,
+      "sha256": "fdffd8999df0f99d581888f78acb29e1c32f72f791691a29fcaa421319acc131"
+    },
+    "HDcube_2xHDCubeCompact_500k.pth": {
+      "source_file": "2xHDCubeCompact 500k.pth",
+      "bytes": 4837293,
+      "sha256": "67f296d868de757b4f3daca3e35f16b61ab1ae88703776727dab212004203e57"
+    }
+  }
+}

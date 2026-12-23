@@ -1,0 +1,42 @@
+{
+  "model": "HDcube_4xHDCube4Compact.pth",
+  "input": "ScaleFX 9x -> Lanczos 2x (640x400)",
+  "cases": {
+    "sword_frame_7040": {
+      "prompt_id": "4d2ac3e9-9b29-46e5-88c0-f5d0f3d20bc9",
+      "elapsed_s": 1.137,
+      "file": "sword_frame_7040__sfx2_hdcube4compact_x8.png",
+      "size": [
+        2560,
+        1600
+      ]
+    },
+    "sword_block_d61_176x144": {
+      "prompt_id": "8cd2bf19-3902-48b7-873d-92b73bf3e546",
+      "elapsed_s": 0.614,
+      "file": "sword_block_d61_176x144__sfx2_hdcube4compact_x8.png",
+      "size": [
+        1408,
+        1152
+      ]
+    },
+    "cmdj2_state0050": {
+      "prompt_id": "84b138cf-adc7-4255-b74b-10521e2e4d97",
+      "elapsed_s": 0.572,
+      "file": "cmdj2_state0050__sfx2_hdcube4compact_x8.png",
+      "size": [
+        2560,
+        1600
+      ]
+    },
+    "cmdj2_state0307": {
+      "prompt_id": "9b084147-02a2-4052-918f-2c50326732d6",
+      "elapsed_s": 1.086,
+      "file": "cmdj2_state0307__sfx2_hdcube4compact_x8.png",
+      "size": [
+        2560,
+        1600
+      ]
+    }
+  }
+}

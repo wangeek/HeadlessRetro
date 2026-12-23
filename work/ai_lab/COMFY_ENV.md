@@ -97,3 +97,17 @@ These are prior/experimental artifacts, not part of the current tracked repo.
 `SwinIRLoader` / `SwinIRRun` (object_info node count 1160 → 1162).
 Weight: 17.2 MB / 4,173,660 params. Probe results and comparison sheets:
 `work/ai_lab/SWINIR_S_RESULT.md`, `results/swinir_probe/`.
+
+## Update 2026-12-23: HDcube weights installed for direct-use probe
+
+Uploaded Venomalia/HDcube weights (main @ `3c54c27`) to
+`models/upscale_models/HDcube_*.pth`:
+`HDcube_4xHDCube4Compact.pth`, `HDcube_4xHDcubeDigitalCompact.pth`,
+`HDcube_4xHDcubeDigital-A.pth`, `HDcube_4xHDcubeDigital-B.pth`,
+`HDcube_4xHDcube3_500k.pth`, `HDcube_2xHDCubeCompact_500k.pth`; all load
+through standard `UpscaleModelLoader` → `ImageUpscaleWithModel` (spandrel).
+For PyTorch weights_only safe load we also made plain-state-dict copies
+`HDcube_4xHDcube3_500k_safe.pth` and
+`HDcube_2xHDCubeCompact_500k_ema_safe.pth` (the latter uses `params_ema`).
+Review and measurements: `work/ai_lab/HDCUBE_REVIEW.md`,
+`results/hdcube_probe/`.

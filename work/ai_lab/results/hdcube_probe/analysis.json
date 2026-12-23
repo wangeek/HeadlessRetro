@@ -1,0 +1,266 @@
+{
+  "sword_frame_7040": {
+    "baselines": {
+      "nearest": {
+        "mean_grad": 9.614,
+        "p95_grad": 37.921,
+        "edge_density_thr12": 0.278
+      },
+      "bicubic": {
+        "mean_grad": 8.389,
+        "p95_grad": 25.126,
+        "edge_density_thr12": 0.2104
+      },
+      "scalefx": {
+        "mean_grad": 8.838,
+        "p95_grad": 34.731,
+        "edge_density_thr12": 0.2311
+      },
+      "raw_swinir": {
+        "mean_grad": 18.385,
+        "p95_grad": 63.817,
+        "edge_density_thr12": 0.4407
+      }
+    },
+    "models": {
+      "hdcube4compact": {
+        "grad": {
+          "mean_grad": 12.778,
+          "p95_grad": 54.594,
+          "edge_density_thr12": 0.2743
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 8.399
+      },
+      "hdcube4digitalcompact": {
+        "grad": {
+          "mean_grad": 12.177,
+          "p95_grad": 50.692,
+          "edge_density_thr12": 0.2574
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 11.131
+      },
+      "hdcube4digitalA": {
+        "grad": {
+          "mean_grad": 10.765,
+          "p95_grad": 42.683,
+          "edge_density_thr12": 0.2613
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 6.972
+      },
+      "hdcube4digitalB": {
+        "grad": {
+          "mean_grad": 16.104,
+          "p95_grad": 56.311,
+          "edge_density_thr12": 0.411
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 6.037
+      },
+      "hdcube3": {
+        "grad": {
+          "mean_grad": 16.323,
+          "p95_grad": 54.217,
+          "edge_density_thr12": 0.4448
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 7.958
+      }
+    }
+  },
+  "sword_block_d61_176x144": {
+    "baselines": {
+      "nearest": {
+        "mean_grad": 8.791,
+        "p95_grad": 24.413,
+        "edge_density_thr12": 0.308
+      },
+      "bicubic": {
+        "mean_grad": 7.008,
+        "p95_grad": 15.258,
+        "edge_density_thr12": 0.1251
+      },
+      "scalefx": {
+        "mean_grad": 7.77,
+        "p95_grad": 24.598,
+        "edge_density_thr12": 0.2254
+      },
+      "raw_swinir": {
+        "mean_grad": 15.548,
+        "p95_grad": 47.571,
+        "edge_density_thr12": 0.4208
+      }
+    },
+    "models": {
+      "hdcube4compact": {
+        "grad": {
+          "mean_grad": 7.852,
+          "p95_grad": 25.114,
+          "edge_density_thr12": 0.1728
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 8.402
+      },
+      "hdcube4digitalcompact": {
+        "grad": {
+          "mean_grad": 7.36,
+          "p95_grad": 21.98,
+          "edge_density_thr12": 0.1719
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 12.557
+      },
+      "hdcube4digitalA": {
+        "grad": {
+          "mean_grad": 8.716,
+          "p95_grad": 24.268,
+          "edge_density_thr12": 0.2389
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 9.199
+      },
+      "hdcube4digitalB": {
+        "grad": {
+          "mean_grad": 17.657,
+          "p95_grad": 45.739,
+          "edge_density_thr12": 0.566
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 7.028
+      },
+      "hdcube3": {
+        "grad": {
+          "mean_grad": 18.45,
+          "p95_grad": 45.325,
+          "edge_density_thr12": 0.62
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 8.922
+      }
+    }
+  },
+  "cmdj2_state0050": {
+    "baselines": {
+      "nearest": {
+        "mean_grad": 4.713,
+        "p95_grad": 29.283,
+        "edge_density_thr12": 0.1243
+      },
+      "bicubic": {
+        "mean_grad": 4.392,
+        "p95_grad": 18.812,
+        "edge_density_thr12": 0.1171
+      },
+      "scalefx": {
+        "mean_grad": 4.36,
+        "p95_grad": 25.462,
+        "edge_density_thr12": 0.1141
+      },
+      "raw_swinir": {
+        "mean_grad": 8.866,
+        "p95_grad": 46.553,
+        "edge_density_thr12": 0.2201
+      }
+    },
+    "models": {
+      "hdcube4compact": {
+        "grad": {
+          "mean_grad": 6.326,
+          "p95_grad": 34.431,
+          "edge_density_thr12": 0.1429
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 4.264
+      },
+      "hdcube4digitalcompact": {
+        "grad": {
+          "mean_grad": 7.433,
+          "p95_grad": 43.679,
+          "edge_density_thr12": 0.1629
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 5.548
+      },
+      "hdcube4digitalA": {
+        "grad": {
+          "mean_grad": 5.408,
+          "p95_grad": 31.054,
+          "edge_density_thr12": 0.1241
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 3.41
+      },
+      "hdcube4digitalB": {
+        "grad": {
+          "mean_grad": 7.415,
+          "p95_grad": 40.829,
+          "edge_density_thr12": 0.1841
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 3.199
+      },
+      "hdcube3": {
+        "grad": {
+          "mean_grad": 7.489,
+          "p95_grad": 39.817,
+          "edge_density_thr12": 0.1801
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 3.93
+      }
+    }
+  },
+  "cmdj2_state0307": {
+    "baselines": {
+      "nearest": {
+        "mean_grad": 5.243,
+        "p95_grad": 22.533,
+        "edge_density_thr12": 0.1538
+      },
+      "bicubic": {
+        "mean_grad": 4.662,
+        "p95_grad": 14.221,
+        "edge_density_thr12": 0.0781
+      },
+      "scalefx": {
+        "mean_grad": 4.901,
+        "p95_grad": 20.294,
+        "edge_density_thr12": 0.124
+      },
+      "raw_swinir": {
+        "mean_grad": 10.368,
+        "p95_grad": 36.916,
+        "edge_density_thr12": 0.3068
+      }
+    },
+    "models": {
+      "hdcube4compact": {
+        "grad": {
+          "mean_grad": 7.039,
+          "p95_grad": 31.278,
+          "edge_density_thr12": 0.1456
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 5.095
+      },
+      "hdcube4digitalcompact": {
+        "grad": {
+          "mean_grad": 11.551,
+          "p95_grad": 37.039,
+          "edge_density_thr12": 0.3449
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 5.568
+      },
+      "hdcube4digitalA": {
+        "grad": {
+          "mean_grad": 5.751,
+          "p95_grad": 22.546,
+          "edge_density_thr12": 0.1162
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 4.752
+      },
+      "hdcube4digitalB": {
+        "grad": {
+          "mean_grad": 10.837,
+          "p95_grad": 32.747,
+          "edge_density_thr12": 0.3481
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 4.164
+      },
+      "hdcube3": {
+        "grad": {
+          "mean_grad": 11.265,
+          "p95_grad": 37.363,
+          "edge_density_thr12": 0.3514
+        },
+        "mean_abs_color_drift_vs_native_boxavg": 5.86
+      }
+    }
+  }
+}
