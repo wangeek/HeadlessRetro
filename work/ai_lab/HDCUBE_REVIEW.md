@@ -180,3 +180,13 @@ mean_grad 12.78 / edge 0.274，ScaleFX 8.84 / 0.231；raw SwinIR
 * `results/hdcube_probe/compare_sfx2_swin_vs_hdcube_*.png`,
   `crop_sfx2_swin_vs_hdcube_*.png`
 * `compare_2x_stage_<stem>.png` — ScaleFX2 vs 2×Compact（目视对比）
+
+## 块级替换 ScaleFX 的后续测试（2026-12-23）
+
+在 12 个 CMDJ2 块 + 17 个 SWORD 块（10 全场景 + 7 alpha UI/文字/图标）
+上直接比较 HDcube4Compact4× 与 ScaleFX4×：HDcube4Compact **不能全局替代**
+ScaleFX——CMDJ2 有 5/12 个纹样/UI 块被抹平（grad 掉到 0.2–0.56×，
+drift 升至 19–26）；SWORD 场景块大体可用但 drift 约翻倍；SWORD 浮层更锐
+但偏色也明显。详见 `HDCUBE_BLOCK_PROBE.md` 和
+`results/hdcube_block_probe/`。若使用，必须按 block 类型混合/选择后端，
+不能简单替换全部 ScaleFX。
